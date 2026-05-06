@@ -1,0 +1,59 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:site.builder.io)",
+      "Bash(claude mcp add:*)",
+      "Bash(CLAUDECODE= claude mcp add:*)",
+      "Bash(CLAUDECODE= claude mcp:*)",
+      "Bash(python3:*)",
+      "mcp__filesystem__list_allowed_directories",
+      "mcp__filesystem__directory_tree",
+      "mcp__filesystem__read_text_file",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(claude mcp:*)",
+      "Bash(echo:*)",
+      "Bash(CLAUDECODE_BYPASS=1 claude mcp list:*)",
+      "Bash(unset:*)",
+      "Bash(node:*)",
+      "mcp__filesystem__create_directory",
+      "mcp__filesystem__write_file",
+      "Bash(npm install)",
+      "mcp__filesystem__list_directory",
+      "Bash(osascript:*)",
+      "WebSearch",
+      "Bash(claude plugin install:*)",
+      "Bash(CLAUDECODE_BYPASS=1 claude plugin install:*)",
+      "Bash(npx skills:*)",
+      "Bash(curl:*)",
+      "Bash(git clone:*)",
+      "Bash(claude plugin marketplace add:*)",
+      "Bash(gh repo view:*)",
+      "Bash(CLAUDECODE_BYPASS=1 npx skills add:*)",
+      "Bash(GIT_SSH_COMMAND=\"ssh -o ConnectTimeout=10\" npx skills add:*)",
+      "Bash(CLAUDECODE_INSTALL=1 unset:*)",
+      "Bash(env -u CLAUDECODE claude plugin marketplace add:*)",
+      "Bash(env:*)",
+      "Bash(npm info:*)",
+      "Bash(npm install:*)",
+      "Bash(unzip:*)",
+      "Bash(~/.claude/plugins/installed_plugins.json)",
+      "Bash(command:*)",
+      "Bash(command -v:*)",
+      "Bash(bash -c 'cols=$\\(stty size </dev/tty 2>/dev/null | awk ''''{print $2}''''\\); export COLUMNS=$\\(\\( ${cols:-120} > 4 ? ${cols:-120} - 4 : 1 \\)\\); plugin_dir=$\\(ls -d \"\"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\"\"/plugins/cache/*/claude-hud/*/ 2>/dev/null | awk -F/ ''''{ print $\\(NF-1\\) \"\"\\\\t\"\" $\\(0\\) }'''' | grep -E ''''^[0-9]+\\\\.[0-9]+\\\\.[0-9]+[[:space:]]'''' | sort -t. -k1,1n -k2,2n -k3,3n -k4,4n | tail -1 | cut -f2-\\); exec \"\"/opt/homebrew/bin/node\"\" \"\"${plugin_dir}dist/index.js\"\"')",
+      "mcp__filesystem__read_file",
+      "mcp__filesystem__search_files",
+      "Bash(ls:*)",
+      "Bash(chmod:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "android-studio-assistant"
+  ],
+  "disabledMcpjsonServers": [
+    "vault-assistant"
+  ]
+}

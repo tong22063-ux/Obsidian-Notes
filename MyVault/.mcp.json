@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "vault-assistant": {
+      "command": "node",
+      "args": [".mcp/vault-assistant/index.js"],
+      "env": {}
+    },
+    "android-studio-assistant": {
+      "command": "node",
+      "args": [".mcp/android-studio/index.js"],
+      "env": {}
+    }
+  }
+}
