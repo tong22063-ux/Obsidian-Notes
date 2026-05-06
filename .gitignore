@@ -1,0 +1,14 @@
+# Obsidian workspace
+.obsidian/workspace*
+.obsidian/workspace.json
+.obsidian/cache
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+*.swp
+*.swo
+*~
