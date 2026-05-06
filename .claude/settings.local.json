@@ -3,7 +3,22 @@
     "allow": [
       "Bash(git branch:*)",
       "Bash(git remote:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(gh auth status:*)",
+      "Bash(ssh -T:*)",
+      "Bash(echo:*)",
+      "Bash(GIT_SSH_COMMAND=\"ssh -p 443\" git push -u origin main)",
+      "Bash(git config:*)",
+      "Bash(git config credential.helper)",
+      "Bash(security find-internet-password -s github.com)",
+      "Bash(brew install:*)",
+      "Bash(gh auth login:*)",
+      "Bash(open:*)",
+      "Bash(gh auth setup-git:*)",
+      "Bash(git pull:*)",
+      "Bash(git checkout:*)"
     ]
   }
 }
