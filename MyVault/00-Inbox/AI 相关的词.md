@@ -133,6 +133,60 @@ Agent ──→ CLI 工具（直接调用，无需中间协议）
 **结论：** 全面 CLI 化之后，简单场景 CLI 直调更快，复杂场景 MCP 更好。两者不是谁淘汰谁，而是**分工不同、长期共存**。
 
 
+## 六、Harness & Hooks（Agent 工程约束层）
+
+### Harness Engineering
+
+Harness 是给 Agent 项目加的**工程约束体系**，不是一行代码，而是一套「脚手架」——让 Agent 在约束内工作，而不是随心所欲。
+
+| 组件 | 形式 | 作用 |
+|------|------|------|
+| **CLAUDE.md** | 项目根目录 Markdown | 系统级提示词：知识管理规则、工程约束、协作风格——Agent 每次会话自动读取 |
+| **.harness/** | 项目根目录文件夹 | 角色定义（architect/engineer/tester）+ 任务模板（feature/bugfix/refactor）+ 计划存档 |
+| **.claude/hooks/** | 项目配置目录下的脚本 | **运行时硬拦截**——Shell 脚本，在 Agent 执行命令前自动运行 |
+| **.claude/settings.json** | 项目配置文件 | 将 hooks 挂载到特定事件（PreToolUse、PostToolUse 等） |
+
+### Hooks（运行时拦截）
+
+Hooks 是 Harness 体系的**强制执行层**。CLAUDE.md 的文字约束是「建议」，Hook 是「强制」。
+
+**工作机制：**
+
+```
+Agent 准备执行命令
+        │
+        ▼
+   PreToolUse Hook 触发
+        │
+        ├── exit 0 → 放行，命令执行
+        │
+        └── exit 2 → 阻断，命令不执行
+```
+
+**支持的 Hook 事件：**
+
+| 事件 | 触发时机 | 典型用途 |
+|------|----------|----------|
+| `PreToolUse` | 工具调用**前** | 拦截危险命令（force push、.env 提交） |
+| `PostToolUse` | 工具调用**后** | 审计日志、结果校验 |
+| `SessionStart` | 会话启动时 | 环境检查、上下文注入 |
+| `PreCompact` | 上下文压缩前 | 保存关键信息防止被压缩丢弃 |
+
+**实际例子：** `.claude/hooks/block-dangerous.sh` 在每次 Bash 命令执行前检查——如果匹配 `git push --force main` 或 `git add .env` 就返回 exit 2，命令被直接拦截，不会执行。
+
+### Harness 的分层防御
+
+```
+Layer 1: CLAUDE.md          → 文字约束（Agent 自觉遵守）
+Layer 2: .harness/agents/   → 角色边界（architect/engineer/tester 各司其职）
+Layer 3: hooks/             → 硬拦截（exit 2 直接阻止危险命令）
+Layer 4: settings.json      → 权限白名单（只允许列表内的操作）
+```
+
+四层从软到硬，从建议到强制。
+
+---
+
 - **Coze（字节）**：偏「**零代码聊天机器人 / Agent 快速搭建**」，适合快速做对话类应用，内置很多插件、RAG、工作流，不用管底层 MCP/CLI，点点就能用。
 - **Dify（开源）**：偏「**企业级 LLMOps + 工作流编排**」，适合做复杂业务流程、私有化部署、RAG 知识库、多模型串联，更工程化，贴近 Harness Engineering。
 
