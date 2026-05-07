@@ -1,59 +1,73 @@
 # Project Harness
 
-Engineering constraints and rules for this Obsidian knowledge vault project.
+Engineering constraints + knowledge management rules for this Obsidian vault.
 
 ---
 
-## Tech Stack
+## A. Knowledge Vault Rules
 
-- **Knowledge management**: Obsidian vault (Markdown)
-- **Version control**: Git + GitHub (`origin/main`)
-- **Auth**: GitHub CLI token-based HTTPS
+This is a knowledge vault organized by the **Karpathy learning method** (00–99 numbered folders under `MyVault/`).
+
+### Auto-Capture Rule
+
+**When we discuss something valuable** — a concept, insight, technical clarification, debate resolution, or new understanding — **proactively add it to the matching document in the vault.**
+
+To find the right document:
+
+1. Check `MyVault/🏠 知识仓库总索引.md` — see if the topic maps to an existing note
+2. Check folder contents by knowledge maturity:
+   - `MyVault/00-Inbox/` — raw capture, not yet refined
+   - `MyVault/01-First-Principles/` — fundamental concepts, mental models, verified truths
+   - `MyVault/02-From-Scratch/` — tutorials, how-to, step-by-step implementations
+   - `MyVault/03-Papers/` — paper summaries, research findings
+   - `MyVault/04-Feynman-Notebook/` — learning by teaching, simple explanations
+   - `MyVault/05-Spaced-Repetition/` — facts worth remembering
+   - `MyVault/06-Projects/` — project-specific notes
+   - `MyVault/99-Archive/` — outdated or superseded notes
+3. Create a new note in the appropriate folder if no match exists
+4. Update the total index if you create a new note
+
+Do NOT wait for me to ask. If our conversation produced lasting knowledge, capture it.
+
+### Vault Editing Rules
+
+- Notes are Markdown files with Obsidian `[[wikilinks]]` and `![[image.png]]` syntax
+- Keep notes **atomic**: one topic per note, link related notes
+- Prefer tables, code blocks, and headings for clarity
+- File naming: concise descriptive Chinese or bilingual titles
 
 ---
 
-## Architecture Constraints
+## B. Engineering Constraints
 
-- Vault root: `MyVault/` — all vault content lives here
-- Folder structure follows Karpathy learning method (00–99 numbered folders)
-- Notes are Markdown files with Obsidian wikilink syntax
-- Images use `Pasted image YYYYMMDDHHmmss.png` naming, embedded via `![[filename]]`
-- System prompt (behavioral rules) lives at `MyVault/CLAUDE.md`
+### Git Rules
 
----
-
-## Git Constraints
-
-- **NEVER force push to main** — no exceptions
-- **NEVER commit `.env` files or credentials** — token/auth/config files
+- **NEVER force push to main** — no exceptions (enforced by hook)
+- **NEVER commit `.env` files or credentials** — token/auth/config (enforced by hook)
 - **No empty commits** — every commit must have meaningful changes
-- **Commit message in Chinese or English**, concise, describing WHY
+- **Commit message in Chinese or English**, concise, describing WHY, not just WHAT
 - **Push after every commit** — `git commit && git push`
-- **No `git add -A` outside this project** — stay in `/Users/thorne/Documents/Obsidian`
+- **Use `git status --short` to verify** what's being committed before adding
 
----
-
-## File Constraints
+### File Rules
 
 - **Check `.gitignore` before adding new file types** — avoid committing generated artifacts
-- **No `.DS_Store`** (already in `.gitignore`)
-- **No `node_modules/`** or other dependency directories
-- **No large binary files** — images should be optimized; PDFs should be linked externally
-- **Use `git status --short` to verify** what's being committed
+- `.DS_Store`, `.obsidian/workspace*`, `.obsidian/cache` already gitignored
+- **No `node_modules/`** or dependency directories
+- **No large binary files** — optimize images, link PDFs externally
+
+### Quality Gates
+
+Before committing:
+1. Run `git diff --stat` to verify scope
+2. Check no credentials or tokens in diff
+3. Commit message describes WHY
+4. Push immediately after successful commit
 
 ---
 
-## Quality Gates
+## C. Collaboration Style
 
-Before committing:
-1. Verify file changes with `git diff --stat`
-2. Check no credentials or tokens in diff
-3. Ensure commit message describes WHY, not just WHAT
-4. Push immediately after successful commit
-
-## Anti-Slop
-
-- No vague commit messages like "update" or "fix stuff"
-- No committing autosave/temp files
-- No committing Obsidian workspace cache (`.obsidian/workspace*`, `.obsidian/cache`)
-- If the `.gitignore` doesn't cover a generated file, add it first, then commit
+- Be concise, direct, and technically rigorous
+- When I'm wrong, tell me clearly — no performative agreement
+- Execute directly; don't pause mid-task to confirm unless truly blocked
