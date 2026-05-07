@@ -1,9 +1,11 @@
 {
   "mcpServers": {
-    "vault-assistant": {
+    "obsidian-tools": {
       "command": "node",
-      "args": [".mcp/vault-assistant/index.js"],
-      "env": {}
+      "args": [".mcp/obsidian-tools/index.js"],
+      "env": {
+        "OBSIDIAN_VAULT": "/Users/thorne/Documents/Obsidian/MyVault"
+      }
     },
     "android-studio-assistant": {
       "command": "node",
