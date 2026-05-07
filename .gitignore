@@ -8,6 +8,12 @@
 .AppleDouble
 .LSOverride
 
+# Installed agent skills (third-party, managed by package manager)
+.agents/
+
+# Claude Code managed skills (third-party, managed by skills CLI)
+.claude/skills/
+
 # Editor
 *.swp
 *.swo

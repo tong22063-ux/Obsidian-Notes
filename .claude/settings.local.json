@@ -22,7 +22,13 @@
       "WebSearch",
       "WebFetch(domain:github.com)",
       "WebFetch(domain:dev.to)",
-      "Bash(chmod:*)"
+      "Bash(chmod:*)",
+      "WebFetch(domain:juejin.cn)",
+      "WebFetch(domain:zhuanlan.zhihu.com)",
+      "WebFetch(domain:www.cnblogs.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(npx skills:*)",
+      "Bash(git rm:*)"
     ]
   }
 }

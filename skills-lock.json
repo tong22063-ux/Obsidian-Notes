@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "skills": {
+    "design-review": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/design-review/SKILL.md",
+      "computedHash": "c633f0e0af28a180ae114dacfef506ca03a2eb9659d4f9b90343335e1dda808d"
+    },
+    "explore": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/explore/SKILL.md",
+      "computedHash": "46dd5ddde4f2e6ccab33b9139f9ccf485d731d800697f21f168477a6b6a04cec"
+    },
+    "graph": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/graph/SKILL.md",
+      "computedHash": "f2d953d5961412922463ef7d550d2f0bba39b076761a4b8996d2bcd1114a771f"
+    },
+    "sca-ai-denoise": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/sca-ai-denoise/SKILL.md",
+      "computedHash": "2d3b6ef57fc4d2518bf7aff5495b9db63e5ba9a138ca00903b2d49fb91be8b66"
+    },
+    "security-review-skill-creator": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/security-review-skill-creator/SKILL.md",
+      "computedHash": "f3929ea52e73cb71ece60b98211a273a07927bcba45aa6f2db9fd3bbfd230481"
+    },
+    "security-review-skill-for-docker": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/security-review-skill-for-docker/SKILL.md",
+      "computedHash": "5500db9e4efe7b72324c6649563ac054b4b40414558b8962cc773e8b74515426"
+    },
+    "security-review-skill-for-terraform": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/security-review-skill-for-terraform/SKILL.md",
+      "computedHash": "825bfffbf8285c3c26569d10fed7fc3160538e3da072ecceb7434399822d0651"
+    },
+    "skill-creator": {
+      "source": "xwtro0tk1t-cloud/harness",
+      "sourceType": "github",
+      "skillPath": "bundled-skills/skill-creator/SKILL.md",
+      "computedHash": "9b03bb78ec5c81c4e0546dbb78cfc970368c72dcae5482e8c59690175abbc8e7"
+    }
+  }
+}
