@@ -33,7 +33,11 @@
       "Bash(command:*)",
       "WebSearch",
       "WebFetch(domain:*)",
-      "mcp__filesystem__*"
+      "mcp__filesystem__*",
+      "Bash(bash /Users/thorne/.claude/hooks/block-dangerous.sh echo \"Exit: $?\" echo \"\" echo \"=== Test 2: Block .env commit ===\" echo '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Bash\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"command\"\"\"\":\"\"\"\"git add .env\"\"\"\"}}')",
+      "Bash(bash /Users/thorne/.claude/hooks/block-dangerous.sh echo \"Exit: $?\" echo \"\" echo \"=== Test 3: Warn git add -A ===\" echo '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Bash\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"command\"\"\"\":\"\"\"\"git add -A\"\"\"\"}}')",
+      "Bash(bash /Users/thorne/.claude/hooks/block-dangerous.sh echo \"Exit: $?\" echo \"\" echo \"=== Test 4: Normal command allowed ===\" echo '{\"\"\"\"tool_name\"\"\"\":\"\"\"\"Bash\"\"\"\",\"\"\"\"tool_input\"\"\"\":{\"\"\"\"command\"\"\"\":\"\"\"\"git status\"\"\"\"}}')",
+      "Bash(bash /Users/thorne/.claude/hooks/block-dangerous.sh echo \"Exit: $?\")"
     ]
   }
 }
