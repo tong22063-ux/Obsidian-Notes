@@ -18,7 +18,11 @@
       "Bash(open:*)",
       "Bash(gh auth setup-git:*)",
       "Bash(git pull:*)",
-      "Bash(git checkout:*)"
+      "Bash(git checkout:*)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:dev.to)",
+      "Bash(chmod:*)"
     ]
   }
 }
