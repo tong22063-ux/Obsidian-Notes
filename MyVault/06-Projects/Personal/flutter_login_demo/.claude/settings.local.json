@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(brew:*)",
+      "Bash(curl:*)",
+      "Bash(open:*)",
+      "Bash(python3:*)",
+      "WebSearch",
+      "WebFetch(domain:pub.dev)",
+      "WebFetch(domain:api.flutter.dev)",
+      "Read(./lib/**)",
+      "Edit(./lib/**)",
+      "Write(./lib/**)",
+      "Read(./test/**)",
+      "Edit(./test/**)",
+      "Write(./test/**)"
+    ],
+    "defaultMode": "acceptEdits"
+  }
+}
