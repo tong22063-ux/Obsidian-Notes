@@ -50,6 +50,9 @@
       "Bash(CLAUDECODE_BYPASS=1 claude plugin install:*)",
       "Bash(pip3 install:*)"
     ],
-    "defaultMode": "acceptEdits"
+    "defaultMode": "acceptEdits",
+    "autoCompactEnabled": true,
+    "autoCompactWindow": 150000,
+    "autoMemoryEnabled": true
   }
 }
