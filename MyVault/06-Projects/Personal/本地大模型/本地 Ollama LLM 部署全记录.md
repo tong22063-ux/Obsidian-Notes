@@ -1,67 +1,96 @@
-# 本地 Ollama 网页聊天搭建指南
+---
+title: 本地 Ollama LLM 部署全记录
+date: 2026-05-07
+tags:
+  - Ollama
+  - LLM
+  - 本地部署
+  - 项目实战
+aliases:
+  - Ollama 部署
+  - 本地大模型
+---
 
-通过网页界面调用本地 Ollama 模型的完整步骤。
+# 本地 Ollama LLM 部署全记录
+
+在 macOS 上用 Ollama 部署大语言模型并搭建网页聊天界面的完整实战。
 
 ---
 
-## 第 1 步：确认 Ollama 已安装并运行
+## 一、安装 Ollama
 
-打开终端，检查 Ollama 是否启动：
+Ollama 是目前最流行的本地大模型运行框架，核心设计理念是**"像 Docker 管理容器一样管理大模型"**，通过高度工程化的封装让普通用户在消费级硬件上一键运行开源 LLM。
+
+> [!note] 不是 Docker
+> Ollama 不是 Docker 容器，而是**原生跨平台应用**，只是借鉴了 Docker 的镜像管理思想（提供类似 `pull`/`run` 的操作体验），而非基于 Docker 技术实现。
 
 ```bash
-curl http://localhost:11434/api/tags
+brew install ollama
 ```
 
-如果返回模型列表（包含你的 `qwen2.5:7b`），说明 Ollama 已运行，跳过本步骤。
+**目录结构：**
 
-如果提示 `Connection refused`，先启动 Ollama：
+| 内容 | 路径 |
+|------|------|
+| Ollama 程序 | `/opt/homebrew/Cellar/ollama/` |
+| 模型文件 | `~/.ollama/models/` |
+| 我的自定义模型配置 | `~/.ollama/ollama-modelfiles/` |
+| 网页聊天项目 | `~/.ollama/ollama-web-chat/` |
+
+---
+
+## 二、下载并运行模型
 
 ```bash
+# 1. 启动 Ollama 服务
 ollama serve
+
+# 2. 新建终端窗口，下载并运行模型
+ollama run qwen2.5:7b
 ```
 
-确认模型已下载：
+模型下载完会自动进入对话模式，直接输入提问即可。
 
-```bash
-ollama list
-```
+> [!info] 为什么用 Ollama？
+> 大模型可以直接运行在 macOS 上，不需要任何容器。但直接运行的门槛极高——手动配置 GPU 加速、管理模型文件、处理推理参数等。Ollama 把这些痛点全部解决了，一行命令就能跑起来。
 
-如果没有模型，先下载：
+**常用命令：**
 
-```bash
-ollama pull qwen2.5:7b
-```
+| 操作 | 命令 |
+|------|------|
+| 退出对话 | 输入 `/exit` 或按 `Ctrl+D` |
+| 查看已下载模型 | `ollama list` |
+| 删除不需要的模型 | `ollama rm qwen2.5:7b` |
+| 停止 Ollama 服务 | `brew services stop ollama` |
+| 换模型 | `ollama run llama3.1` 或 `ollama run mistral` |
+| 查看模型列表（API） | `curl http://localhost:11434/api/tags` |
 
 ---
 
-## 第 2 步：搭建项目的核心问题
+## 三、搭建网页聊天界面
 
-让浏览器直接调用 Ollama 的 `localhost:11434` 会遇到 **CORS 跨域问题**。直接打开 HTML 文件（`file://` 协议）发请求会被浏览器拦截。
+终端里只能自己用。如果想让同局域网的其他设备也能访问，需要网页界面。
 
-**解决方案：** 用一个本地代理服务器，浏览器访问代理服务器（端口 8080），代理服务器转发请求给 Ollama（端口 11434）。
+### 核心问题与架构
+
+浏览器不能直接调 `localhost:11434`，会被 CORS 策略拦截。
+
+**方案：** 写一个本地代理服务器，浏览器访问代理，代理转发给 Ollama。
 
 ```
 浏览器  →  localhost:8080（server.py）  →  localhost:11434（Ollama）
 ```
 
----
+**项目位置：**
 
-## 第 3 步：创建项目文件
-
-创建目录：
-
-```bash
-mkdir ~/ollama-web-chat
-cd ~/ollama-web-chat
+```
+~/.ollama/ollama-web-chat/
+├── server.py      # Python 代理服务器
+├── index.html     # 网页聊天界面（含模型切换功能）
+└── GUIDE.md       # 详细搭建说明
 ```
 
-### 创建 server.py（代理服务器）
-
-```bash
-nano server.py
-```
-
-粘贴以下内容，保存（Ctrl+O，Ctrl+X）：
+### server.py（代理服务器）
 
 ```python
 #!/usr/bin/env python3
@@ -141,13 +170,12 @@ if __name__ == "__main__":
     http.server.HTTPServer(("0.0.0.0", PORT), ProxyHandler).serve_forever()
 ```
 
-### 创建 index.html（网页界面）
+### index.html（聊天界面）
 
-```bash
-nano index.html
-```
+完整源码：深色主题、Markdown 渲染、多行输入、打字动画、错误Toast。
 
-粘贴以下完整内容，保存：
+<details>
+<summary>点击展开完整 HTML 源码</summary>
 
 ```html
 <!DOCTYPE html>
@@ -293,10 +321,7 @@ nano index.html
     border-radius: 4px;
     font-size: 13px;
   }
-  .message .content pre code {
-    background: none;
-    padding: 0;
-  }
+  .message .content pre code { background: none; padding: 0; }
   .message .content ul, .message .content ol { padding-left: 20px; margin: 8px 0; }
   .message .content li { margin-bottom: 4px; }
 
@@ -593,65 +618,50 @@ input.focus();
 </html>
 ```
 
----
+</details>
 
-## 第 4 步：启动服务
+### 启动服务
 
 ```bash
-cd ~/ollama-web-chat
+cd ~/.ollama/ollama-web-chat
 python3 server.py
 ```
 
-终端会显示：
+浏览器打开 `http://localhost:8080`。
 
-```
-Ollama Chat Server running at http://localhost:8080
-Using model: qwen2.5:7b
-Press Ctrl+C to stop
-```
+### 模型切换
 
-打开浏览器，访问 **http://localhost:8080**，就可以开始聊天了。
+页面顶部有下拉框，自动读取 Ollama 里所有注册的模型。切换后立即生效，选择会记住（localStorage），刷新不丢。
 
----
-
-## 常见问题排查
-
-### 1. 网页打不开（浏览器显示无法连接）
-
-检查服务器是否在运行：
+**如何添加新模型到下拉框：**
 
 ```bash
-lsof -i :8080
+# 1. 创建 Modelfile（见第四节）
+# 2. 注册到 Ollama
+ollama create 模型名 -f Modelfile路径
+# 3. 刷新网页，下拉框自动出现
 ```
 
-如果没有输出，说明 server.py 没启动，重新执行 `python3 server.py`。
-
-### 2. 网页能打开，但发消息报错
-
-先确认 Ollama 在运行：
+### 局域网访问
 
 ```bash
-curl http://localhost:11434/api/tags
+# 查看本机局域网 IP
+ipconfig getifaddr en0
 ```
 
-如果 `Connection refused`，先启动 Ollama：
+其他设备在同一 WiFi 下访问 `http://<IP>:8080`。
 
-```bash
-ollama serve
-```
+### 常见故障
 
-### 3. 模型名字不对
+| 现象 | 原因 | 解决 |
+|------|------|------|
+| `curl: (56) Recv failure` / 网页打不开 | server.py 没启动 | `python3 server.py` |
+| `Address already in use` | 8080 端口被占 | `lsof -ti :8080 \| xargs kill -9` |
+| 网页发消息报错 | Ollama 没启动 | `ollama serve` |
+| 下拉框只有一个模型 | `/api/tags` 没走代理 | server.py 的 `do_GET` 需包含 `/api/models` |
+| 页面显示旧模型名 | 浏览器缓存 | `Cmd+Shift+R` 强制刷新 |
 
-如果你用的不是 `qwen2.5:7b`，需要修改两个地方：
-
-- `server.py` 里 `OLLAMA_BASE` 不用改
-- `index.html` 里搜索 `qwen2.5:7b`，换成你的模型名（如 `llama3:8b`）
-
-### 4. 端口被占用
-
-如果 8080 端口被其他程序占用，修改 `server.py` 中的 `PORT = 8080` 为其他端口（如 `PORT = 3000`），然后访问对应端口。
-
-### 5. 想开机自启动（macOS）
+### 开机自启动（macOS）
 
 创建 LaunchAgent 配置文件：
 
@@ -659,8 +669,6 @@ ollama serve
 mkdir -p ~/Library/LaunchAgents
 nano ~/Library/LaunchAgents/com.ollama.chat.plist
 ```
-
-粘贴以下内容（注意把 `/Users/你的用户名` 换成实际路径）：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -685,38 +693,108 @@ nano ~/Library/LaunchAgents/com.ollama.chat.plist
 </plist>
 ```
 
-加载并启动：
-
 ```bash
+# 加载并启动
 launchctl load ~/Library/LaunchAgents/com.ollama.chat.plist
-launchctl start com.ollama.chat
-```
-
-停止自启动：
-
-```bash
+# 停止自启动
 launchctl unload ~/Library/LaunchAgents/com.ollama.chat.plist
 ```
 
 ---
 
-## 架构说明
+## 四、改造模型：Modelfile
 
-为什么需要一个 server.py 而不能直接用 HTML 文件？
+Modelfile 不重新训练模型，只在推理层面控制输出——**同一个 4.7G 模型文件，叠加不同参数和 SYSTEM 指令，产生不同行为**。
+
+### 原理
 
 ```
-直接打开 HTML 文件的问题：
-  浏览器（file://）──POST──✗── localhost:11434（Ollama）
-                    CORS 拦截，请求发不出去
+qwen2.5:7b  ← 原始模型（4.7G，在 ~/.ollama/models/ 里）
 
-加上代理服务器：
-  浏览器（localhost:8080）──POST──→ server.py ──转发──→ localhost:11434
-                              ←── 响应  ←──响应──
-  同源访问，没有 CORS 问题
+qwen-translator ← 同一份模型 + temperature 0.1 + 翻译 SYSTEM 指令
+qwen-coder      ← 同一份模型 + temperature 0.2 + 代码审查 SYSTEM 指令
 ```
 
-- **index.html**：聊天界面，浏览器渲染
-- **server.py**：做两件事
-  1. 提供 HTML 文件（静态文件服务）
-  2. 把 `/api/*` 的请求转发给 Ollama（反向代理）
-- **Ollama**：实际跑模型的进程（端口 11434）
+`ollama create` 只存几十字节的参数差异，不复制模型。切换瞬间完成，因为权重已经在内存里。
+
+### 我的 Modelfile
+
+位置：`~/.ollama/ollama-modelfiles/`
+
+| 文件 | 注册名 | 用途 |
+|------|--------|------|
+| `coder.Modelfile` | `qwen-coder` | 代码审查和编写，按安全>逻辑>性能排序 |
+| `translator.Modelfile` | `qwen-translator` | 中英双向翻译，只输出译文不加任何废话 |
+
+### 创建新角色
+
+```bash
+# 1. 写 Modelfile
+nano ~/.ollama/ollama-modelfiles/新角色.Modelfile
+```
+
+```dockerfile
+FROM qwen2.5:7b
+PARAMETER temperature 0.7
+PARAMETER num_ctx 8192
+
+SYSTEM """你是一个XXX。行为准则：..."""
+```
+
+```bash
+# 2. 注册
+ollama create 注册名 -f ~/.ollama/ollama-modelfiles/新角色.Modelfile
+
+# 3. 验证
+ollama list
+
+# 4. 刷新网页，下拉框里就出现了
+```
+
+### 修改已有角色
+
+```bash
+# 编辑 Modelfile 后
+ollama rm 注册名
+ollama create 注册名 -f ~/.ollama/ollama-modelfiles/xxx.Modelfile
+```
+
+### 关键参数速查
+
+| 参数 | 作用 | 建议值 |
+|------|------|--------|
+| `temperature` | 创造性。0=保守，1=发散 | 代码 0.2，聊天 0.7，创意 1.2 |
+| `top_p` | 词汇选择范围 | 0.8-0.95 |
+| `num_ctx` | 上下文窗口（token） | 4096 默认，可扩到 16384 |
+| `SYSTEM` | 角色人设和行为准则 | 最实用的改造方式 |
+
+---
+
+## 五、API 集成
+
+```bash
+curl http://localhost:11434/api/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "qwen-translator",
+    "messages": [{"role": "user", "content": "你好"}],
+    "stream": false
+  }'
+```
+
+---
+
+## 六、文件速查
+
+```
+~/.ollama/
+├── models/                         # Ollama 模型存储（4.7G）
+├── ollama-modelfiles/              # 我的角色配置
+│   ├── README.md
+│   ├── coder.Modelfile
+│   └── translator.Modelfile
+└── ollama-web-chat/                # 网页聊天
+    ├── server.py                   # 代理服务器
+    ├── index.html                  # 聊天界面
+    └── GUIDE.md                    # 搭建文档
+```

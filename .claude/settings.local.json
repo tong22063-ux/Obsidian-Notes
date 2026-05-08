@@ -45,7 +45,10 @@
       "Edit(/MyVault/**)",
       "Write(/MyVault/**)",
       "Glob(/MyVault/**)",
-      "Grep(/MyVault/**)"
+      "Grep(/MyVault/**)",
+      "Bash(claude plugin install:*)",
+      "Bash(CLAUDECODE_BYPASS=1 claude plugin install:*)",
+      "Bash(pip3 install:*)"
     ],
     "defaultMode": "acceptEdits"
   }
