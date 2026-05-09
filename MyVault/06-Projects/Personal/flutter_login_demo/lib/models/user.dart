@@ -1,16 +1,19 @@
 class User {
   final String username;
+  final String objectId;
+  final String sessionToken;
 
-  const User({required this.username});
+  const User({
+    required this.username,
+    required this.objectId,
+    required this.sessionToken,
+  });
 
-  @override
-  String toString() => 'User(username: $username)';
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is User && runtimeType == other.runtimeType && username == other.username;
-
-  @override
-  int get hashCode => username.hashCode;
+  factory User.fromBmob(Map<String, dynamic> json) {
+    return User(
+      username: json['username'] as String? ?? '',
+      objectId: json['objectId'] as String? ?? '',
+      sessionToken: json['sessionToken'] as String? ?? '',
+    );
+  }
 }

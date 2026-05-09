@@ -47,46 +47,38 @@ class _LoginFormState extends State<LoginForm> {
             controller: _usernameController,
             enabled: !widget.isLoading,
             decoration: const InputDecoration(
-              labelText: '用户名',
+              hintText: '用户名',
               prefixIcon: Icon(Icons.person_outline),
             ),
             textInputAction: TextInputAction.next,
             validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return '请输入用户名';
-              }
-              if (value.trim().length < 3) {
-                return '用户名至少 3 个字符';
-              }
+              if (value == null || value.trim().isEmpty) return '请输入用户名';
+              if (value.trim().length < 3) return '用户名至少 3 个字符';
               return null;
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 14),
           TextFormField(
             controller: _passwordController,
             enabled: !widget.isLoading,
             obscureText: _obscurePassword,
             decoration: InputDecoration(
-              labelText: '密码',
+              hintText: '密码',
               prefixIcon: const Icon(Icons.lock_outline),
               suffixIcon: IconButton(
                 icon: Icon(
                   _obscurePassword ? Icons.visibility_off : Icons.visibility,
+                  color: const Color(0xFFAFAFAF),
                 ),
-                onPressed: () {
-                  setState(() => _obscurePassword = !_obscurePassword);
-                },
+                onPressed: () =>
+                    setState(() => _obscurePassword = !_obscurePassword),
               ),
             ),
             textInputAction: TextInputAction.done,
             onFieldSubmitted: (_) => _submit(),
             validator: (value) {
-              if (value == null || value.isEmpty) {
-                return '请输入密码';
-              }
-              if (value.length < 6) {
-                return '密码至少 6 个字符';
-              }
+              if (value == null || value.isEmpty) return '请输入密码';
+              if (value.length < 6) return '密码至少 6 个字符';
               return null;
             },
           ),
@@ -102,7 +94,7 @@ class _LoginFormState extends State<LoginForm> {
                       color: Colors.white,
                     ),
                   )
-                : const Text('登录'),
+                : const Text('登  录'),
           ),
         ],
       ),
