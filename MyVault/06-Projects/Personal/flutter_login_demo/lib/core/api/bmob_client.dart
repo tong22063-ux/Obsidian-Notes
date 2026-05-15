@@ -1,86 +1,142 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../constants.dart';
 import 'api_exception.dart';
 
-/// Bmob REST API HTTP 封装。
+/// 基于 Dio 的 Bmob REST API 封装。
 ///
-/// 使用旧式简单 Header 鉴权（无需 MD5 签名）：
-///   X-Bmob-Application-Id  → App ID
-///   X-Bmob-REST-API-Key    → REST API Key
+/// ## 为什么用 Dio 而非 http 包？
+///
+/// Dio 的拦截器链让我们可以分离关注点：
+/// 1. 错误码映射 → [_BmobErrorInterceptor]
+/// 2. Session Token 注入 → [_BmobSessionInterceptor]
+///
+/// 如果用 http 包，这两段逻辑会散落在每个 API 调用点，重复且易遗漏。
+///
+/// ## Bmob API 的一个关键坑
+///
+/// Bmob 即使业务出错也返回 HTTP 200，真正的错误码藏在 body 的 `code`
+/// 字段里。所以必须在 [Interceptor.onResponse] 中检查 body['code']，
+/// 而不是在 [Interceptor.onError] 中统一处理。
 class BmobClient {
-  final http.Client _http;
+  late final Dio _dio;
+  final FlutterSecureStorage _storage;
 
-  BmobClient({http.Client? httpClient})
-      : _http = httpClient ?? http.Client();
-
-  Map<String, String> get _headers => {
+  BmobClient({FlutterSecureStorage? storage})
+      : _storage = storage ?? const FlutterSecureStorage() {
+    _dio = Dio(BaseOptions(
+      baseUrl: AppConstants.serverUrl,
+      connectTimeout: const Duration(seconds: 10),
+      receiveTimeout: const Duration(seconds: 10),
+      headers: {
         'X-Bmob-Application-Id': AppConstants.appId,
         'X-Bmob-REST-API-Key': AppConstants.restApiKey,
         'Content-Type': 'application/json',
-      };
+      },
+    ));
 
-  Map<String, String> _headersWithSession(String sessionToken) => {
-        ..._headers,
-        'X-Bmob-Session-Token': sessionToken,
-      };
+    /// 拦截器执行顺序即 add 顺序：
+    /// 1. 先转换 Bmob 错误码 → ApiException
+    /// 2. 再自动注入 Session Token
+    _dio.interceptors.addAll([
+      _BmobErrorInterceptor(),
+      _BmobSessionInterceptor(_storage),
+    ]);
+  }
 
-  Uri _uri(String path) => Uri.parse('${AppConstants.serverUrl}$path');
-
-  Future<Map<String, dynamic>> post(
+  Future<Response<Map<String, dynamic>>> post(
     String path,
     Map<String, dynamic> body,
-  ) async {
-    final uri = _uri(path);
-    try {
-      final response = await _http
-          .post(uri, headers: _headers, body: jsonEncode(body))
-          .timeout(const Duration(seconds: 10));
-      return _handleResponse(response);
-    } on http.ClientException {
-      throw const NetworkException();
-    }
+  ) =>
+      _dio.post<Map<String, dynamic>>(path, data: body);
+
+  Future<Response<Map<String, dynamic>>> get(String path) =>
+      _dio.get<Map<String, dynamic>>(path);
+
+  /// 带 session token 的 GET 请求。
+  ///
+  /// 虽然 [_BmobSessionInterceptor] 会自动注入 token，但 [getWithSession]
+  /// 还是显式读取了一次——这是因为拦截器的覆盖行为可能有延迟。保留此方法
+  /// 用于必须在请求级别确保 token 注入的场景（如 checkSession）。
+  Future<Response<Map<String, dynamic>>> getWithSession(String path) async {
+    final token = await _storage.read(key: 'bmob_session_token');
+    return _dio.get<Map<String, dynamic>>(
+      path,
+      options: Options(headers: {'X-Bmob-Session-Token': token}),
+    );
   }
 
-  Future<Map<String, dynamic>> get(
-    String path, {
-    String? sessionToken,
-  }) async {
-    final h = sessionToken != null ? _headersWithSession(sessionToken) : _headers;
-    final uri = _uri(path);
-    try {
-      final response = await _http
-          .get(uri, headers: h)
-          .timeout(const Duration(seconds: 10));
-      return _handleResponse(response);
-    } on http.ClientException {
-      throw const NetworkException();
+  void dispose() => _dio.close();
+}
+
+/// 把 Bmob 错误码映射为类型化 [ApiException]。
+///
+/// 在 [onResponse] 而非 [onError] 中处理——Bmob 即使业务失败也返回 200。
+/// 只有网络层错误（超时、断网）才会进入 [onError]。
+class _BmobErrorInterceptor extends Interceptor {
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    final body = response.data;
+    if (body is Map<String, dynamic>) {
+      final code = body['code'] as int?;
+      if (code != null && code != 200 && code != 201) {
+        final error = body['error'] as String? ?? '未知错误';
+        switch (code) {
+          case 207: // 用户不存在
+          case 210: // 密码错误
+            return handler.reject(DioException(
+              requestOptions: response.requestOptions,
+              error: const UnauthorizedException(),
+            ));
+          case 202: // 用户名已存在
+          case 203: // 邮箱已存在
+            return handler.reject(DioException(
+              requestOptions: response.requestOptions,
+              error: const ConflictException(),
+            ));
+          default:
+            return handler.reject(DioException(
+              requestOptions: response.requestOptions,
+              error: ServerException(error),
+            ));
+        }
+      }
     }
+    handler.next(response);
   }
 
-  Map<String, dynamic> _handleResponse(http.Response response) {
-    final body = jsonDecode(response.body) as Map<String, dynamic>;
-
-    if (response.statusCode == 200 || response.statusCode == 201) {
-      return body;
-    }
-
-    final error = body['error'] as String? ?? '未知错误';
-    final code = body['code'] as int? ?? response.statusCode;
-
-    switch (code) {
-      case 207:
-      case 210:
-        throw const UnauthorizedException();
-      case 202:
-      case 203:
-        throw const ConflictException();
-      default:
-        throw ServerException(error);
+  /// 网络层错误：超时、断网 → [NetworkException]。
+  @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    if (err.type == DioExceptionType.connectionTimeout ||
+        err.type == DioExceptionType.receiveTimeout ||
+        err.type == DioExceptionType.connectionError) {
+      handler.reject(DioException(
+        requestOptions: err.requestOptions,
+        error: const NetworkException(),
+      ));
+    } else {
+      handler.next(err);
     }
   }
+}
 
-  void dispose() => _http.close();
+/// 从安全存储读取 Session Token 并注入到每个请求的 Header。
+///
+/// 放在拦截器里做，上层业务代码完全不用关心 token 怎么传——
+/// 这也是从 http 包迁移到 Dio 的核心动机之一。
+class _BmobSessionInterceptor extends Interceptor {
+  final FlutterSecureStorage _storage;
+  _BmobSessionInterceptor(this._storage);
+
+  @override
+  void onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
+    final token = await _storage.read(key: 'bmob_session_token');
+    if (token != null) {
+      options.headers['X-Bmob-Session-Token'] = token;
+    }
+    handler.next(options);
+  }
 }

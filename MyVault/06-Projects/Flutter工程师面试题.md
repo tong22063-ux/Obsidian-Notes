@@ -11,7 +11,7 @@ aliases:
   - 商汤 Flutter 面试
 ---
 
-# Flutter 工程师面试题（信必优 → 商汤科技）
+# Flutter 工程师面试题
 
 > 岗位背景：信必优外包到商汤科技，地点北京海淀理想国际大厦
 > 技术栈：MVP 架构 + Swift/Flutter 混合开发，跨平台 UI + 原生底层模块

@@ -1,95 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'core/api/api_exception.dart';
-import 'core/session/session_manager.dart';
-import 'features/auth/auth_service.dart';
-import 'features/auth/login/login_page.dart';
-import 'features/home/home_page.dart';
-import 'models/user.dart';
+import 'core/router/app_router.dart';
 import 'theme/app_theme.dart';
 
+/// 应用的根 Widget。
+///
+/// [ProviderScope] 是 Riverpod 状态管理的根节点——所有 [ref.watch]/[ref.read]
+/// 调用都依赖它存在。它必须在 MaterialApp 的外层，否则 Provider 无法被
+/// Widget 树中的子孙访问。
+///
+/// [MaterialApp.router] 而非 [MaterialApp]：因为路由使用 go_router，
+/// 它通过 [routerConfig] 参数注入，接管整个导航逻辑（包括认证守卫）。
 class LoginApp extends StatelessWidget {
   const LoginApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: '背单词',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      home: const _SplashGate(),
+    final router = createAppRouter();
+
+    return ProviderScope(
+      child: MaterialApp.router(
+        title: '背单词',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        routerConfig: router,
+      ),
     );
-  }
-}
-
-class _SplashGate extends StatefulWidget {
-  const _SplashGate();
-
-  @override
-  State<_SplashGate> createState() => _SplashGateState();
-}
-
-class _SplashGateState extends State<_SplashGate> {
-  Widget? _initialRoute;
-
-  @override
-  void initState() {
-    super.initState();
-    _checkSession();
-  }
-
-  Future<void> _checkSession() async {
-    final session = SessionManager();
-    final token = await session.getSessionToken();
-    final objectId = await session.getObjectId();
-
-    if (token == null || objectId == null) {
-      if (!mounted) return;
-      setState(() => _initialRoute = const LoginPage());
-      return;
-    }
-
-    try {
-      final valid = await AuthService().checkSession(objectId, token);
-      if (!mounted) return;
-      if (valid) {
-        final username = await session.getUsername();
-        setState(() => _initialRoute = HomePage(
-              user: User(
-                username: username ?? '',
-                objectId: objectId,
-                sessionToken: token,
-              ),
-            ));
-      } else {
-        await session.clear();
-        setState(() => _initialRoute = const LoginPage());
-      }
-    } on ApiException {
-      await session.clear();
-      if (!mounted) return;
-      setState(() => _initialRoute = const LoginPage());
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return _initialRoute ??
-        Scaffold(
-          body: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.menu_book,
-                  size: 64,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(height: 16),
-                const CircularProgressIndicator(),
-              ],
-            ),
-          ),
-        );
   }
 }

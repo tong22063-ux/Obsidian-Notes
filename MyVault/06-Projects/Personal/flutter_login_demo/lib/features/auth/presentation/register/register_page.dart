@@ -1,62 +1,63 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../core/api/api_exception.dart';
-import '../../../theme/app_theme.dart';
-import '../auth_service.dart';
+import '../../../../theme/app_theme.dart';
+import '../providers/auth_provider.dart';
 
-class RegisterPage extends StatefulWidget {
+/// 注册页面。
+///
+/// 使用 [ConsumerStatefulWidget] 的原因同登录页——需要在 build()
+/// 中通过 [ref.watch] 响应 provider 状态（loading 状态禁 UI、
+/// error 展示错误信息）。
+///
+/// 注册成功后通过 [Navigator.pop] 返回用户名给登录页，实现
+/// 登录↔注册的简易联动。
+class RegisterPage extends ConsumerStatefulWidget {
   const RegisterPage({super.key});
 
   @override
-  State<RegisterPage> createState() => _RegisterPageState();
+  ConsumerState<RegisterPage> createState() => _RegisterPageState();
 }
 
-class _RegisterPageState extends State<RegisterPage> {
+class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _confirmPasswordController = TextEditingController();
-  final _authService = AuthService();
   var _obscurePassword = true;
   var _obscureConfirm = true;
-  var _isLoading = false;
-  String? _error;
 
   @override
   void dispose() {
     _usernameController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
-    _authService.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
 
-    setState(() {
-      _isLoading = true;
-      _error = null;
-    });
+    await ref
+        .read(authProvider.notifier)
+        .register(
+          _usernameController.text.trim(),
+          _passwordController.text,
+        );
 
-    try {
-      await _authService.register(
-        username: _usernameController.text.trim(),
-        password: _passwordController.text,
-      );
-      if (!mounted) return;
-      Navigator.of(context).pop(_usernameController.text.trim());
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isLoading = false;
-        _error = e.message;
-      });
+    if (!mounted) return;
+    final authState = ref.read(authProvider);
+    if (authState.error == null) {
+      context.pop(_usernameController.text.trim());
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final isLoading = ref.watch(authProvider).status == AuthStatus.loading;
+    final error = ref.watch(authProvider).error;
+
     return Scaffold(
       appBar: AppBar(title: const Text('注册')),
       body: SafeArea(
@@ -77,11 +78,8 @@ class _RegisterPageState extends State<RegisterPage> {
                         color: AppTheme.primaryGreen.withAlpha(25),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(
-                        Icons.person_add_alt_1,
-                        size: 42,
-                        color: AppTheme.primaryGreen,
-                      ),
+                      child: const Icon(Icons.person_add_alt_1,
+                          size: 42, color: AppTheme.primaryGreen),
                     ),
                     const SizedBox(height: 20),
                     Text(
@@ -96,29 +94,24 @@ class _RegisterPageState extends State<RegisterPage> {
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                     const SizedBox(height: 32),
-
                     TextFormField(
                       controller: _usernameController,
-                      enabled: !_isLoading,
+                      enabled: !isLoading,
                       decoration: const InputDecoration(
                         hintText: '用户名',
                         prefixIcon: Icon(Icons.person_outline),
                       ),
                       textInputAction: TextInputAction.next,
-                      validator: (value) {
-                        if (value == null || value.trim().isEmpty) {
-                          return '请输入用户名';
-                        }
-                        if (value.trim().length < 3) {
-                          return '用户名至少 3 个字符';
-                        }
+                      validator: (v) {
+                        if (v == null || v.trim().isEmpty) return '请输入用户名';
+                        if (v.trim().length < 3) return '用户名至少 3 个字符';
                         return null;
                       },
                     ),
                     const SizedBox(height: 14),
                     TextFormField(
                       controller: _passwordController,
-                      enabled: !_isLoading,
+                      enabled: !isLoading,
                       obscureText: _obscurePassword,
                       decoration: InputDecoration(
                         hintText: '密码',
@@ -135,16 +128,16 @@ class _RegisterPageState extends State<RegisterPage> {
                         ),
                       ),
                       textInputAction: TextInputAction.next,
-                      validator: (value) {
-                        if (value == null || value.isEmpty) return '请输入密码';
-                        if (value.length < 6) return '密码至少 6 个字符';
+                      validator: (v) {
+                        if (v == null || v.isEmpty) return '请输入密码';
+                        if (v.length < 6) return '密码至少 6 个字符';
                         return null;
                       },
                     ),
                     const SizedBox(height: 14),
                     TextFormField(
                       controller: _confirmPasswordController,
-                      enabled: !_isLoading,
+                      enabled: !isLoading,
                       obscureText: _obscureConfirm,
                       decoration: InputDecoration(
                         hintText: '确认密码',
@@ -162,16 +155,13 @@ class _RegisterPageState extends State<RegisterPage> {
                       ),
                       textInputAction: TextInputAction.done,
                       onFieldSubmitted: (_) => _submit(),
-                      validator: (value) {
-                        if (value == null || value.isEmpty) return '请确认密码';
-                        if (value != _passwordController.text) {
-                          return '两次输入的密码不一致';
-                        }
+                      validator: (v) {
+                        if (v == null || v.isEmpty) return '请确认密码';
+                        if (v != _passwordController.text) return '两次输入的密码不一致';
                         return null;
                       },
                     ),
-
-                    if (_error != null) ...[
+                    if (error != null) ...[
                       const SizedBox(height: 16),
                       Container(
                         padding: const EdgeInsets.all(14),
@@ -185,30 +175,23 @@ class _RegisterPageState extends State<RegisterPage> {
                                 color: Color(0xFFE53935), size: 20),
                             const SizedBox(width: 10),
                             Expanded(
-                              child: Text(
-                                _error!,
-                                style: const TextStyle(
-                                  color: Color(0xFFC62828),
-                                  fontSize: 14,
-                                ),
-                              ),
+                              child: Text(error,
+                                  style: const TextStyle(
+                                      color: Color(0xFFC62828), fontSize: 14)),
                             ),
                           ],
                         ),
                       ),
                     ],
-
                     const SizedBox(height: 24),
                     ElevatedButton(
-                      onPressed: _isLoading ? null : _submit,
-                      child: _isLoading
+                      onPressed: isLoading ? null : _submit,
+                      child: isLoading
                           ? const SizedBox(
                               height: 22,
                               width: 22,
                               child: CircularProgressIndicator(
-                                strokeWidth: 2.5,
-                                color: Colors.white,
-                              ),
+                                  strokeWidth: 2.5, color: Colors.white),
                             )
                           : const Text('注  册'),
                     ),
