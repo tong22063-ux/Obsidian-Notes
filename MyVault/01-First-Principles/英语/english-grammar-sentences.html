@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英语语法必学句子全集</title>
+<style>
+  :root {
+    --bg:        #f8fafc;
+    --card:      #ffffff;
+    --border:    #e2e8f0;
+    --text:      #1e293b;
+    --muted:     #64748b;
+    --accent:    #2563eb;
+    --accent2:   #7c3aed;
+    --shadow:    0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+
+    /* 句子成分颜色 */
+    --s:         #2563eb;  /* 主语 Subject       — 蓝 */
+    --s-bg:      #dbeafe;
+    --v:         #dc2626;  /* 谓语 Verb          — 红 */
+    --v-bg:      #fee2e2;
+    --o:         #16a34a;  /* 宾语 Object        — 绿 */
+    --o-bg:      #dcfce7;
+    --c:         #9333ea;  /* 补语/表语 Complement — 紫 */
+    --c-bg:      #f3e8ff;
+    --conj:      #ea580c;  /* 连词 Conjunction   — 橙 */
+    --conj-bg:   #fff7ed;
+    --aux:       #0891b2;  /* 助动/情态 Aux/Modal — 青 */
+    --aux-bg:    #cffafe;
+    --adv:       #a16207;  /* 状语 Adverbial     — 棕 */
+    --adv-bg:    #fef9c3;
+    --prep:      #be185d;  /* 介词短语 Preposition — 粉 */
+    --prep-bg:   #fce7f3;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', 'Noto Sans SC', 'PingFang SC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 2rem;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding-right: 240px; }
+
+  h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    color: #1e293b;
+    margin-bottom: .3rem;
+    font-weight: 800;
+  }
+  .subtitle {
+    text-align:center;
+    color:var(--muted);
+    margin-bottom:2rem;
+    font-size:.95rem;
+  }
+
+  /* 顶部图例 — 精简为一行 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1.2rem;
+    margin-bottom: 1.2rem;
+    font-size: .78rem;
+    color: var(--muted);
+  }
+  .legend span { display:flex; align-items:center; gap:.25rem; white-space:nowrap; }
+  .leg-dot {
+    display:inline-block;
+    width:9px; height:9px;
+    border-radius:3px;
+  }
+
+  /* ===== 右侧固定侧边栏 ===== */
+  .sidebar {
+    position: fixed;
+    top: 1rem; right: 1rem;
+    width: 210px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+    padding: 1rem;
+    z-index: 100;
+    font-size: .74rem;
+    line-height: 1.6;
+  }
+  .sidebar h3 {
+    font-size: .82rem;
+    font-weight: 700;
+    margin-bottom: .6rem;
+    color: var(--text);
+    text-align: center;
+  }
+  .sidebar .side-item {
+    display: flex;
+    align-items: flex-start;
+    gap: .4rem;
+    margin-bottom: .55rem;
+    padding-bottom: .45rem;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .sidebar .side-dot {
+    flex-shrink:0;
+    width: 10px; height: 10px;
+    border-radius: 3px;
+    margin-top: .3rem;
+  }
+  .sidebar .side-label { font-weight:700; color:var(--text); }
+  .sidebar .side-desc { color:var(--muted); font-size:.7rem; }
+  .sidebar .side-toggle {
+    display: block;
+    text-align: center;
+    margin-top: .6rem;
+    font-size: .7rem;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+  }
+  .sidebar.collapsed .side-list { display:none; }
+  .sidebar.collapsed .side-toggle::after { content:'展开 ▲'; }
+  .sidebar:not(.collapsed) .side-toggle::after { content:'收起 ▼'; }
+  .sidebar.collapsed { width: auto; padding: .4rem .7rem; }
+  .sidebar.collapsed h3 { margin:0; font-size:.72rem; }
+
+  @media (max-width: 1400px) {
+    .container { padding-right: 230px; }
+  }
+  @media (max-width: 1200px) {
+    .sidebar { position:static; width:100%; margin-bottom:1rem; }
+    .container { padding-right: 0; }
+  }
+
+  /* 分类 */
+  .category {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .cat-header {
+    padding: .9rem 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    user-select: none;
+    transition: background .15s;
+  }
+  .cat-header:hover { background: #f1f5f9; }
+  .cat-num {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: .85rem;
+    color: #fff;
+  }
+  .cat-header h2 { font-size: 1.1rem; font-weight: 700; color:#1e293b; }
+  .cat-header .count { margin-left: auto; color: var(--muted); font-size: .8rem; }
+  .cat-body { display: none; padding: 0 1.4rem 1.2rem; }
+  .category.open .cat-body { display: block; }
+  .category.open .cat-header { border-bottom: 1px solid var(--border); background:#fafbfc; }
+
+  .section { margin-top: 1rem; }
+  .section-title {
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: .5rem;
+    padding-left: .5rem;
+    border-left: 3px solid var(--accent2);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  td { padding: .5rem .65rem; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .td-en {
+    color: #0f172a;
+    font-weight: 500;
+    width: 40%;
+    font-family: 'SF Mono','Fira Code','Cascadia Code','Consolas',monospace;
+    font-size: .88rem;
+    letter-spacing: .01em;
+  }
+  .td-zh { color: var(--muted); width: 24%; font-size: .84rem; }
+  .td-note { color: #475569; font-size: .78rem; width: 36%; }
+
+  /* 句子成分 — 基础样式 + hover 彩色提示 */
+  .comp { position:relative; cursor:help; padding:0 .2rem; border-radius:3px; transition:all .15s; }
+  .comp:hover { z-index:10; transform:scale(1.04); box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .comp::after {
+    content:attr(data-tip);
+    position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%);
+    white-space:nowrap;
+    padding:.3rem .7rem;
+    border-radius:6px;
+    font-size:.7rem; font-weight:600; line-height:1.3;
+    opacity:0; pointer-events:none; transition:opacity .15s;
+    font-family:-apple-system,'Segoe UI','Noto Sans SC',sans-serif;
+    letter-spacing:.01em;
+  }
+  .comp:hover::after { opacity:1; }
+
+  /* 各成分气泡颜色 */
+  .s.comp::after  { background:var(--s);    color:#fff; }
+  .v.comp::after  { background:var(--v);    color:#fff; }
+  .o.comp::after  { background:var(--o);    color:#fff; }
+  .c.comp::after  { background:var(--c);    color:#fff; }
+  .j.comp::after  { background:var(--conj); color:#fff; }
+  .a.comp::after  { background:var(--aux);  color:#fff; }
+  .av.comp::after { background:var(--adv);  color:#fff; }
+  .p.comp::after  { background:var(--prep); color:#fff; }
+
+  .s  { color:var(--s);   font-weight:700; background:var(--s-bg);   }
+  .v  { color:var(--v);   font-weight:700; background:var(--v-bg);   }
+  .o  { color:var(--o);   font-weight:700; background:var(--o-bg);   }
+  .c  { color:var(--c);   font-weight:700; background:var(--c-bg);   }
+  .j  { color:var(--conj);font-weight:700; background:var(--conj-bg);}
+  .a  { color:var(--aux); font-weight:700; background:var(--aux-bg); }
+  .av { color:var(--adv); font-weight:600; background:var(--adv-bg); }
+  .p  { color:var(--prep);font-weight:600; background:var(--prep-bg);}
+
+  .formula {
+    display: inline-block;
+    background: #f1f5f9;
+    color: #334155;
+    padding: .1rem .5rem;
+    border-radius: 4px;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    border: 1px solid #e2e8f0;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: .1rem .4rem;
+    border-radius: 3px;
+    font-size: .72rem;
+    margin-right: .2rem;
+    font-weight: 700;
+  }
+  .tag-s      { background:#dbeafe; color:#1d4ed8; }
+  .tag-v      { background:#fee2e2; color:#b91c1c; }
+  .tag-o      { background:#dcfce7; color:#15803d; }
+  .tag-c      { background:#f3e8ff; color:#7c3aed; }
+  .tag-j      { background:#fff7ed; color:#c2410c; }
+  .tag-aux    { background:#cffafe; color:#0e7490; }
+  .tag-av     { background:#fef9c3; color:#a16207; }
+  .tag-pp     { background:#fce7f3; color:#9d174d; }
+  .tag-clause { background:#e0e7ff; color:#3730a3; font-weight:700; }
+
+  /* 按钮 */
+  .btn-bar { text-align:center; margin-bottom:1.5rem; display:flex; gap:.4rem; justify-content:center; flex-wrap:wrap; }
+  .btn {
+    padding: .4rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: #475569;
+    cursor: pointer;
+    font-size: .84rem;
+    transition: all .15s;
+    font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); background:#eff6ff; }
+  .btn.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight:700; }
+  .nce-sub-bar { text-align:center; margin-bottom:1.5rem; display:none; gap:.4rem; justify-content:center; }
+  .nce-sub-bar.show { display:flex; }
+  .btn-sub { padding: .28rem .7rem; font-size: .78rem; border:1px solid #0d9488; color:#0d9488; background:#f0fdfa; }
+  .btn-sub:hover { background:#0d9488; color:#fff; }
+  .btn-sub.active { background:#0d9488; color:#fff; font-weight:700; }
+
+  .search-wrap { text-align: center; margin-bottom: 1.5rem; }
+  .search-wrap input {
+    width: 100%;
+    max-width: 480px;
+    padding: .6rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    font-size: .92rem;
+    outline: none;
+    transition: border .15s;
+    box-shadow: var(--shadow);
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+
+  @media (max-width: 768px) {
+    body { padding: .8rem; }
+    h1 { font-size: 1.5rem; }
+    td { display:block; width:100% !important; padding:.3rem .4rem; }
+    .legend { gap:.3rem .6rem; font-size:.72rem; }
+    .container { padding-right:0; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>English Grammar · 英语语法必学句子全集</h1>
+<p class="subtitle">覆盖所有核心语法点 · 无重复 · 例句 + 中文 + 结构公式 · 句子成分分色标注</p>
+
+<div class="legend">
+  <span><span class="leg-dot" style="background:var(--s)"></span>主语</span>
+  <span><span class="leg-dot" style="background:var(--v)"></span>谓语</span>
+  <span><span class="leg-dot" style="background:var(--o)"></span>宾语</span>
+  <span><span class="leg-dot" style="background:var(--c)"></span>补语</span>
+  <span><span class="leg-dot" style="background:var(--conj)"></span>连词</span>
+  <span><span class="leg-dot" style="background:var(--aux)"></span>助动</span>
+  <span><span class="leg-dot" style="background:var(--adv)"></span>状语</span>
+  <span><span class="leg-dot" style="background:var(--prep)"></span>介词</span>
+</div>
+
+<!-- 右侧固定侧边栏：成分详解 -->
+<div class="sidebar" id="sidebar">
+  <h3>句子成分速查</h3>
+  <div class="side-list">
+    <div class="side-item"><span class="side-dot" style="background:var(--s)"></span><div><span class="side-label">主语 S</span><div class="side-desc">动作发出者 / 被描述对象</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--v)"></span><div><span class="side-label">谓语 V</span><div class="side-desc">说明主语的动作或状态</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--o)"></span><div><span class="side-label">宾语 O</span><div class="side-desc">动作的承受者</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--c)"></span><div><span class="side-label">补语/表语 C</span><div class="side-desc">补充说明主语或宾语的成分</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--conj)"></span><div><span class="side-label">连词 Conj</span><div class="side-desc">连接词/短语/从句的引导词</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--aux)"></span><div><span class="side-label">助动/情态 Aux</span><div class="side-desc">帮助构成时态、语态、语气</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--adv)"></span><div><span class="side-label">状语 Adv</span><div class="side-desc">修饰动词/形容词/副词/全句</div></div></div>
+    <div class="side-item"><span class="side-dot" style="background:var(--prep)"></span><div><span class="side-label">介词/短语 Prep</span><div class="side-desc">表时间/地点/方式等关系</div></div></div>
+  </div>
+  <span class="side-toggle" onclick="document.getElementById('sidebar').classList.toggle('collapsed')"></span>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="search" placeholder="搜索句子、中文或语法点...">
+</div>
+
+<div class="btn-bar">
+  <button class="btn active" onclick="toggleAll(true)">展开全部</button>
+  <button class="btn" onclick="toggleAll(false)">折叠全部</button>
+  <button class="btn" onclick="filterCategory('all')">全部</button>
+  <button class="btn" onclick="filterCategory('tense')">时态</button>
+  <button class="btn" onclick="filterCategory('clause')">从句</button>
+  <button class="btn" onclick="filterCategory('nonfin')">非谓语</button>
+  <button class="btn" onclick="filterCategory('special')">特殊句型</button>
+  <button class="btn" onclick="filterCategory('cond')">条件/虚拟</button>
+  <button class="btn" onclick="filterCategory('compare')">比较</button>
+  <button class="btn" id="nce-toggle" onclick="toggleNceSubs()">新概念 ▾</button>
+</div>
+<div class="nce-sub-bar" id="nce-sub-bar">
+  <button class="btn btn-sub" onclick="filterCategory('nce2')">第 2 册</button>
+  <button class="btn btn-sub" onclick="filterCategory('nce3')">第 3 册</button>
+  <button class="btn btn-sub" onclick="filterCategory('nce4')">第 4 册</button>
+</div>
+<style>
+  .nce-passage {
+    background: linear-gradient(135deg, #f0fdf4 0%, #faf5ff 100%);
+    border: 1px solid #d1d5db;
+    border-left: 4px solid #0d9488;
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.2rem;
+    margin-bottom: .8rem;
+    font-size: .86rem;
+    line-height: 2;
+    color: #1e293b;
+  }
+  .nce-passage .en { font-family: 'Georgia','Noto Serif SC',serif; font-size:.92rem; margin-bottom:.5rem; }
+  .nce-passage .zh { color: #64748b; font-size:.84rem; border-top:1px dashed #e2e8f0; padding-top:.5rem; }
+  .nce-passage h4 { font-size:.8rem; color:#0d9488; margin:0 0 .4rem; }
+  .nce-passage h4 span { color:#64748b; font-weight:400; font-size:.72rem; }
+  .nce-sub { font-size:.82rem; font-weight:700; color:#0f766e; margin:1.2rem 0 .5rem; padding-left:.4rem; border-left:3px solid #0d9488; }
+</style>
+
+<!-- ====== 1. 五大基本句型 ====== -->
+<div class="category open" data-tags="structure">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#2563eb;">1</div>
+    <h2>五大基本句型 · Five Basic Sentence Patterns</h2>
+    <span class="count">5 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">Birds</span> <span class="v">fly</span>.</td><td class="td-zh"><span class="s">鸟</span><span class="v">飞</span>。</td><td class="td-note"><span class="formula">S + Vi</span> 主谓</td></tr>
+      <tr><td class="td-en"><span class="s">She</span> <span class="v">is</span> <span class="c">a doctor</span>.</td><td class="td-zh"><span class="s">她</span><span class="v">是</span><span class="c">一名医生</span>。</td><td class="td-note"><span class="formula">S + V + P</span> 主系表</td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="v">love</span> <span class="o">music</span>.</td><td class="td-zh"><span class="s">我</span><span class="v">爱</span><span class="o">音乐</span>。</td><td class="td-note"><span class="formula">S + Vt + O</span> 主谓宾</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">gave</span> <span class="o">me</span> <span class="o">a book</span>.</td><td class="td-zh"><span class="s">他</span><span class="v">给了</span><span class="o">我</span><span class="o">一本书</span>。</td><td class="td-note"><span class="formula">S + Vt + IO + DO</span> 主谓双宾</td></tr>
+      <tr><td class="td-en"><span class="s">They</span> <span class="v">elected</span> <span class="o">him</span> <span class="c">president</span>.</td><td class="td-zh"><span class="s">他们</span><span class="v">选</span><span class="o">他</span><span class="c">当总统</span>。</td><td class="td-note"><span class="formula">S + Vt + O + OC</span> 主谓宾宾补</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 2. 时态 ====== -->
+<div class="category open" data-tags="tense">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#16a34a;">2</div>
+    <h2>时态 · Tenses（16 种）</h2>
+    <span class="count">16 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">一般时态</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">work</span> every day.</td><td class="td-zh"><span class="s">我</span>每天<span class="v">工作</span>。</td><td class="td-note"><span class="formula">do/does + V</span> 一般现在时</td></tr>
+        <tr><td class="td-en"><span class="s">She</span> <span class="v">visited</span> <span class="o">Paris</span> last year.</td><td class="td-zh"><span class="s">她</span>去年<span class="v">去了</span><span class="o">巴黎</span>。</td><td class="td-note"><span class="formula">V-ed / did</span> 一般过去时</td></tr>
+        <tr><td class="td-en"><span class="s">We</span> <span class="a">will</span> <span class="v">arrive</span> tomorrow.</td><td class="td-zh"><span class="s">我们</span>明天<span class="a">将</span><span class="v">到达</span>。</td><td class="td-note"><span class="formula">will + V</span> 一般将来时</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">said</span> <span class="s">he</span> <span class="a">would</span> <span class="v">call</span> <span class="o">me</span>.</td><td class="td-zh"><span class="s">他</span><span class="v">说</span><span class="s">他</span><span class="a">会</span><span class="v">打</span>给<span class="o">我</span>。</td><td class="td-note"><span class="formula">would + V</span> 过去将来时</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">进行时态</div>
+      <table>
+        <tr><td class="td-en"><span class="s">it</span> <span class="a">is</span> <span class="v">raining</span>.</td><td class="td-zh"><span class="s">天</span><span class="a">正</span>在<span class="v">下雨</span>。</td><td class="td-note"><span class="formula">am/is/are + V-ing</span> 现在进行时</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="a">was</span> <span class="v">sleeping</span> <span class="j">when</span> you called.</td><td class="td-zh"><span class="s">我</span><span class="a">在</span><span class="v">睡觉</span><span class="j">当</span>你打电话时。</td><td class="td-note"><span class="formula">was/were + V-ing</span> 过去进行时</td></tr>
+        <tr><td class="td-en"><span class="av">This time tomorrow</span> <span class="s">I</span> <span class="a">will be</span> <span class="v">flying</span> <span class="p">to Tokyo</span>.</td><td class="td-zh"><span class="av">明天此时</span><span class="s">我</span><span class="a">将在</span><span class="v">飞往</span><span class="p">东京</span>。</td><td class="td-note"><span class="formula">will be + V-ing</span> 将来进行时</td></tr>
+        <tr><td class="td-en"><span class="s">She</span> <span class="v">said</span> <span class="s">she</span> <span class="a">would be</span> <span class="v">waiting</span>.</td><td class="td-zh"><span class="s">她</span><span class="v">说</span><span class="s">她</span><span class="a">会</span><span class="v">等着</span>。</td><td class="td-note"><span class="formula">would be + V-ing</span> 过去将来进行时</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">完成时态</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="a">have</span> <span class="v">finished</span> <span class="o">my homework</span>.</td><td class="td-zh"><span class="s">我</span><span class="a">已经</span><span class="v">完成</span><span class="o">作业</span>了。</td><td class="td-note"><span class="formula">have/has + V-ed</span> 现在完成时</td></tr>
+        <tr><td class="td-en"><span class="s">The train</span> <span class="a">had</span> <span class="v">left</span> <span class="j">before</span> I arrived.</td><td class="td-zh"><span class="s">火车</span><span class="a">已经</span><span class="v">走了</span><span class="j">在</span>我到达之前。</td><td class="td-note"><span class="formula">had + V-ed</span> 过去完成时</td></tr>
+        <tr><td class="td-en"><span class="av">By 2030</span>, <span class="s">I</span> <span class="a">will have</span> <span class="v">lived</span> <span class="p">here for 20 years</span>.</td><td class="td-zh"><span class="av">到 2030 年</span><span class="s">我</span><span class="a">将</span><span class="v">住了</span><span class="p">这儿 20 年</span>。</td><td class="td-note"><span class="formula">will have + V-ed</span> 将来完成时</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">said</span> <span class="s">he</span> <span class="a">would have</span> <span class="v">finished</span> <span class="av">by noon</span>.</td><td class="td-zh"><span class="s">他</span><span class="v">说</span><span class="s">他</span><span class="a">会</span><span class="v">做完</span><span class="av">中午前</span>。</td><td class="td-note"><span class="formula">would have + V-ed</span> 过去将来完成时</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">完成进行时态</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="a">have been</span> <span class="v">waiting</span> <span class="av">for two hours</span>.</td><td class="td-zh"><span class="s">我</span><span class="a">已经</span><span class="v">等了</span><span class="av">两个小时</span>。</td><td class="td-note"><span class="formula">have/has been + V-ing</span> 现在完成进行时</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="a">had been</span> <span class="v">working</span> <span class="p">there</span> <span class="av">for 5 years</span> <span class="j">before</span> he quit.</td><td class="td-zh"><span class="s">他</span><span class="a">已经</span><span class="v">工作</span><span class="p">在那儿</span><span class="av">五年</span><span class="j">在</span>他辞职前。</td><td class="td-note"><span class="formula">had been + V-ing</span> 过去完成进行时</td></tr>
+        <tr><td class="td-en"><span class="av">By next month</span>, <span class="s">I</span> <span class="a">will have been</span> <span class="v">studying</span> <span class="o">English</span> <span class="av">for 3 years</span>.</td><td class="td-zh"><span class="av">到下个月</span><span class="s">我</span><span class="a">将已</span><span class="v">学了</span><span class="o">英语</span><span class="av">三年</span>。</td><td class="td-note"><span class="formula">will have been + V-ing</span> 将来完成进行时</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">said</span> <span class="s">he</span> <span class="a">would have been</span> <span class="v">living</span> <span class="p">there</span> <span class="av">for a decade</span>.</td><td class="td-zh"><span class="s">他</span><span class="v">说</span><span class="s">他</span><span class="a">将已</span><span class="v">住了</span><span class="p">那儿</span><span class="av">十年</span>。</td><td class="td-note"><span class="formula">would have been + V-ing</span> 过去将来完成进行时</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 3. 被动语态 ====== -->
+<div class="category" data-tags="voice">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#9333ea;">3</div>
+    <h2>被动语态 · Passive Voice</h2>
+    <span class="count">10 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">English</span> <span class="a">is</span> <span class="v">spoken</span> <span class="av">worldwide</span>.</td><td class="td-zh">英语在全世界被使用。</td><td class="td-note"><span class="formula">is/are + V-ed</span> 一般现在被动</td></tr>
+      <tr><td class="td-en"><span class="s">The bridge</span> <span class="a">was</span> <span class="v">built</span> <span class="av">in 1920</span>.</td><td class="td-zh">这座桥建于 1920 年。</td><td class="td-note"><span class="formula">was/were + V-ed</span> 一般过去被动</td></tr>
+      <tr><td class="td-en"><span class="s">The project</span> <span class="a">will be</span> <span class="v">completed</span> <span class="av">next week</span>.</td><td class="td-zh">项目下周会完成。</td><td class="td-note"><span class="formula">will be + V-ed</span> 一般将来被动</td></tr>
+      <tr><td class="td-en"><span class="s">The room</span> <span class="a">is being</span> <span class="v">cleaned</span> <span class="av">right now</span>.</td><td class="td-zh">房间正在被打扫。</td><td class="td-note"><span class="formula">is/are being + V-ed</span> 现在进行被动</td></tr>
+      <tr><td class="td-en"><span class="s">The car</span> <span class="a">was being</span> <span class="v">repaired</span> <span class="j">when</span> I arrived.</td><td class="td-zh">我到的时候车正在修。</td><td class="td-note"><span class="formula">was/were being + V-ed</span> 过去进行被动</td></tr>
+      <tr><td class="td-en"><span class="s">The report</span> <span class="a">has been</span> <span class="v">submitted</span>.</td><td class="td-zh">报告已经提交了。</td><td class="td-note"><span class="formula">have/has been + V-ed</span> 现在完成被动</td></tr>
+      <tr><td class="td-en"><span class="s">The decision</span> <span class="a">had been</span> <span class="v">made</span> <span class="j">before</span> <span class="av">the meeting</span>.</td><td class="td-zh">会议前决定已经做出了。</td><td class="td-note"><span class="formula">had been + V-ed</span> 过去完成被动</td></tr>
+      <tr><td class="td-en"><span class="s">The work</span> <span class="a">will have been</span> <span class="v">finished</span> <span class="av">by Friday</span>.</td><td class="td-zh">工作周五前会做完。</td><td class="td-note"><span class="formula">will have been + V-ed</span> 将来完成被动</td></tr>
+      <tr><td class="td-en"><span class="s">Mistakes</span> <span class="a">must be</span> <span class="v">corrected</span> <span class="av">immediately</span>.</td><td class="td-zh">错误必须立刻纠正。</td><td class="td-note"><span class="formula">modal + be + V-ed</span> 情态被动</td></tr>
+      <tr><td class="td-en"><span class="s">It</span> <span class="a">is</span> <span class="v">said</span> <span class="j">that</span> he is a genius.</td><td class="td-zh">据说他是个天才。</td><td class="td-note"><span class="formula">It is + V-ed + that</span> 形式主语句式</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 4. 名词性从句 ====== -->
+<div class="category" data-tags="clause">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0891b2;">4</div>
+    <h2>名词性从句 · Noun Clauses</h2>
+    <span class="count">9 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">主语从句</div>
+      <table>
+        <tr><td class="td-en"><span class="s"><span class="j">What</span> he said</span> <span class="v">surprised</span> <span class="o">everyone</span>.</td><td class="td-zh">他的话让大家吃惊。</td><td class="td-note"><span class="formula">What + clause + V</span> wh-连词引导</td></tr>
+        <tr><td class="td-en"><span class="s"><span class="j">That</span> the earth is round</span> <span class="v">is</span> <span class="c">a fact</span>.</td><td class="td-zh">地球是圆的，这是个事实。</td><td class="td-note"><span class="formula">That + clause + V</span> that 引导</td></tr>
+        <tr><td class="td-en"><span class="s"><span class="j">Whether</span> we go</span> <span class="v">depends</span> <span class="p">on the weather</span>.</td><td class="td-zh">去不去看天气。</td><td class="td-note"><span class="formula">Whether + clause + V</span> whether 引导</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">宾语从句</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">know</span> <span class="o"><span class="j">that</span> you are right</span>.</td><td class="td-zh">我知道你是对的。</td><td class="td-note"><span class="formula">Vt + that + clause</span></td></tr>
+        <tr><td class="td-en"><span class="s">She</span> <span class="v">asked</span> <span class="o"><span class="j">where</span> I lived</span>.</td><td class="td-zh">她问我住哪儿。</td><td class="td-note"><span class="formula">Vt + wh-word + clause</span></td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">wonder</span> <span class="o"><span class="j">whether</span> he will come</span>.</td><td class="td-zh">我想知道他会不会来。</td><td class="td-note"><span class="formula">Vt + whether/if + clause</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">表语从句</div>
+      <table>
+        <tr><td class="td-en"><span class="s">The question</span> <span class="v">is</span> <span class="c"><span class="j">who</span> did it</span>.</td><td class="td-zh">问题是谁干的。</td><td class="td-note"><span class="formula">be + wh-word + clause</span></td></tr>
+        <tr><td class="td-en"><span class="s">The truth</span> <span class="v">is</span> <span class="c"><span class="j">that</span> I forgot</span>.</td><td class="td-zh">事实是我忘了。</td><td class="td-note"><span class="formula">be + that + clause</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">同位语从句</div>
+      <table>
+        <tr><td class="td-en"><span class="s">The news <span class="c"><span class="j">that</span> he won</span></span> <span class="v">excited</span> <span class="o">us</span>.</td><td class="td-zh">他赢了的消息让我们兴奋。</td><td class="td-note"><span class="formula">N + that + clause（解释 N 内容）</span></td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 5. 定语从句 ====== -->
+<div class="category" data-tags="clause">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0891b2;">5</div>
+    <h2>定语从句 · Relative Clauses</h2>
+    <span class="count">12 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">关系代词</div>
+      <table>
+        <tr><td class="td-en"><span class="s">The man <span class="j">who</span> called</span> <span class="v">is</span> <span class="c">my brother</span>.</td><td class="td-zh">打电话那个男的是我兄弟。</td><td class="td-note"><span class="formula">who</span> 指人/主语</td></tr>
+        <tr><td class="td-en"><span class="s">The woman <span class="j">whom</span> I met</span> <span class="v">was</span> <span class="c">kind</span>.</td><td class="td-zh">我遇到的那位女士很友善。</td><td class="td-note"><span class="formula">whom</span> 指人/宾语</td></tr>
+        <tr><td class="td-en"><span class="s">The car <span class="j">that</span> I bought</span> <span class="v">is</span> <span class="c">fast</span>.</td><td class="td-zh">我买的那辆车很快。</td><td class="td-note"><span class="formula">that</span> 通用指代</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">lost</span> <span class="o">the ring <span class="j">which</span> he gave me</span>.</td><td class="td-zh">我丢了他给我的戒指。</td><td class="td-note"><span class="formula">which</span> 指物</td></tr>
+        <tr><td class="td-en"><span class="s">The boy <span class="j">whose</span> father is a doctor</span> <span class="v">is</span> <span class="c">smart</span>.</td><td class="td-zh">他爸是医生的那个男孩很聪明。</td><td class="td-note"><span class="formula">whose</span> 表所属</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">关系副词</div>
+      <table>
+        <tr><td class="td-en"><span class="s">This</span> <span class="v">is</span> <span class="c">the place <span class="j">where</span> I grew up</span>.</td><td class="td-zh">这是我长大的地方。</td><td class="td-note"><span class="formula">where</span> = in which 地点</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">remember</span> <span class="o">the day <span class="j">when</span> we met</span>.</td><td class="td-zh">我记得我们相遇的那天。</td><td class="td-note"><span class="formula">when</span> = on which 时间</td></tr>
+        <tr><td class="td-en"><span class="s">That</span> <span class="v">is</span> <span class="c">the reason <span class="j">why</span> I left</span>.</td><td class="td-zh">那就是我离开的原因。</td><td class="td-note"><span class="formula">why</span> = for which 原因</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">限定性 vs 非限定性</div>
+      <table>
+        <tr><td class="td-en"><span class="s">My sister <span class="j">who</span> lives in Beijing</span> <span class="v">is</span> <span class="c">a lawyer</span>.</td><td class="td-zh">我住在北京的那个姐姐是律师。</td><td class="td-note"><span class="tag tag-clause">限定</span> 我有多个姐姐</td></tr>
+        <tr><td class="td-en"><span class="s">My mother</span><span class="c">, <span class="j">who</span> lives in Beijing,</span> <span class="v">is</span> <span class="c">a lawyer</span>.</td><td class="td-zh">我妈,住在北京,是律师。</td><td class="td-note"><span class="tag tag-clause">非限定</span> 补充信息,有逗号</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">passed</span> <span class="o">the exam</span><span class="c">, <span class="j">which</span> surprised us all</span>.</td><td class="td-zh">他通过了考试,这让我们都很惊讶。</td><td class="td-note"><span class="formula">, which</span> 指代整个主句</td></tr>
+        <tr><td class="td-en"><span class="s">A friend <span class="p">of mine</span></span> <span class="v">is coming</span> <span class="av">over</span>.</td><td class="td-zh">我的一个朋友要来。</td><td class="td-note"><span class="formula">of + 所有格</span> 双重所有格</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 6. 状语从句 ====== -->
+<div class="category" data-tags="clause">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0891b2;">6</div>
+    <h2>状语从句 · Adverbial Clauses</h2>
+    <span class="count">14 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="v">Call</span> <span class="o">me</span> <span class="j">when</span> you arrive.</td><td class="td-zh">你到了就给我打电话。</td><td class="td-note"><span class="formula">when/while/as</span> 时间</td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="a">will</span> <span class="v">wait</span> <span class="av">here</span> <span class="j">until</span> you come back.</td><td class="td-zh">我会在这儿等到你回来。</td><td class="td-note"><span class="formula">until/till</span> 直到</td></tr>
+      <tr><td class="td-en"><span class="v">Strike</span> <span class="j">while</span> the iron is hot.</td><td class="td-zh">趁热打铁。</td><td class="td-note"><span class="formula">while</span> 在…期间</td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="v">left</span> <span class="j">because</span> I was tired.</td><td class="td-zh">我离开是因为累了。</td><td class="td-note"><span class="formula">because/since/as</span> 原因</td></tr>
+      <tr><td class="td-en"><span class="v">Take</span> <span class="o">an umbrella</span> <span class="j">in case</span> it rains.</td><td class="td-zh">带把伞，以防下雨。</td><td class="td-note"><span class="formula">in case</span> 以防</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">trains</span> <span class="av">hard</span> <span class="j">so that</span> he can win.</td><td class="td-zh">他刻苦训练以便能赢。</td><td class="td-note"><span class="formula">so that / in order that</span> 目的</td></tr>
+      <tr><td class="td-en"><span class="s">It</span> <span class="v">was</span> <span class="av">so</span> <span class="c">hot</span> <span class="j">that</span> I couldn't sleep.</td><td class="td-zh">太热了以至于我睡不着。</td><td class="td-note"><span class="formula">so...that / such...that</span> 结果</td></tr>
+      <tr><td class="td-en"><span class="j">Although</span> it rained, <span class="s">we</span> <span class="v">went out</span>.</td><td class="td-zh">虽然下雨了，我们还是出去了。</td><td class="td-note"><span class="formula">although/though/even though</span> 让步</td></tr>
+      <tr><td class="td-en"><span class="j">Wherever</span> you go, <span class="s">I</span> <span class="a">will</span> <span class="v">follow</span>.</td><td class="td-zh">无论你去哪，我都跟随。</td><td class="td-note"><span class="formula">wherever/where</span> 地点</td></tr>
+      <tr><td class="td-en"><span class="v">Do</span> <span class="j">as</span> I told you.</td><td class="td-zh">照我说的做。</td><td class="td-note"><span class="formula">as</span> 方式</td></tr>
+      <tr><td class="td-en"><span class="v">Work</span> <span class="av">harder</span>, <span class="j">otherwise</span> you'll fail.</td><td class="td-zh">多努力一点，否则你会失败。</td><td class="td-note"><span class="formula">otherwise/or else</span> 否则</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">speaks</span> <span class="j">as if</span> he knew everything.</td><td class="td-zh">他说起话来好像什么都知道。</td><td class="td-note"><span class="formula">as if/though + clause</span> 仿佛</td></tr>
+      <tr><td class="td-en"><span class="j">No matter what</span> happens, <span class="v">stay</span> <span class="c">calm</span>.</td><td class="td-zh">无论发生什么，保持冷静。</td><td class="td-note"><span class="formula">no matter + wh-word</span> 无论</td></tr>
+      <tr><td class="td-en"><span class="j">Once</span> <span class="s">you</span> <span class="v">start</span>, <span class="s">you</span> <span class="a">won't</span> <span class="v">want</span> <span class="o">to stop</span>.</td><td class="td-zh">一旦开始了，你就不想停。</td><td class="td-note"><span class="formula">once</span> 一旦</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 7. 非谓语动词 ====== -->
+<div class="category" data-tags="nonfin">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#ea580c;">7</div>
+    <h2>非谓语动词 · Non-finite Verbs</h2>
+    <span class="count">14 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">不定式</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">want</span> <span class="o"><span class="p">to</span> learn English</span>.</td><td class="td-zh">我想学英语。</td><td class="td-note"><span class="formula">to + V</span> 宾语</td></tr>
+        <tr><td class="td-en"><span class="s">She</span> <span class="v">came</span> <span class="av">here</span> <span class="av"><span class="p">to</span> see you</span>.</td><td class="td-zh">她来这儿是为了见你。</td><td class="td-note"><span class="formula">to + V</span> 目的状语</td></tr>
+        <tr><td class="td-en"><span class="av"><span class="p">To</span> be honest</span>, <span class="s">I</span> <span class="a">don't</span> <span class="v">like</span> <span class="o">it</span>.</td><td class="td-zh">老实说，我不喜欢。</td><td class="td-note"><span class="formula">To be + adj</span> 独立成分</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="a">don't</span> <span class="v">know</span> <span class="o"><span class="j">what</span> <span class="p">to</span> do</span>.</td><td class="td-zh">我不知道该做什么。</td><td class="td-note"><span class="formula">wh-word + to + V</span></td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">was</span> <span class="c">the first <span class="p">to</span> arrive</span>.</td><td class="td-zh">他是第一个到的。</td><td class="td-note"><span class="formula">the + 序数词 + to + V</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">动名词</div>
+      <table>
+        <tr><td class="td-en"><span class="s"><span class="v">Swimming</span></span> <span class="v">is</span> <span class="c">good exercise</span>.</td><td class="td-zh">游泳是好的锻炼。</td><td class="td-note"><span class="formula">V-ing + V</span> 主语</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">enjoy</span> <span class="o"><span class="v">reading</span> novels</span>.</td><td class="td-zh">我喜欢读小说。</td><td class="td-note"><span class="formula">Vt + V-ing</span> 宾语（enjoy/mind/finish）</td></tr>
+        <tr><td class="td-en"><span class="v">Thank</span> <span class="o">you</span> <span class="p">for</span> <span class="o"><span class="v">helping</span> me</span>.</td><td class="td-zh">谢谢你帮我。</td><td class="td-note"><span class="formula">prep + V-ing</span> 介词后</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">remember</span> <span class="o"><span class="v">locking</span> the door</span>.</td><td class="td-zh">我记得锁了门。（已做）</td><td class="td-note"><span class="formula">remember + V-ing</span> 已做 vs remember to do 未做</td></tr>
+        <tr><td class="td-en"><span class="s">The house</span> <span class="v">needs</span> <span class="o"><span class="v">cleaning</span></span>.</td><td class="td-zh">房子需要打扫。</td><td class="td-note"><span class="formula">need + V-ing</span> = need to be done</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">分词</div>
+      <table>
+        <tr><td class="td-en"><span class="av"><span class="v">Walking</span> down the street</span>, <span class="s">I</span> <span class="v">met</span> <span class="o">an old friend</span>.</td><td class="td-zh">走在街上，我偶遇一位老友。</td><td class="td-note"><span class="formula">V-ing..., S + V</span> 现在分词作状语</td></tr>
+        <tr><td class="td-en"><span class="av"><span class="v">Built</span> in 1900</span>, <span class="s">the house</span> <span class="v">is</span> <span class="c">a landmark</span>.</td><td class="td-zh">建于 1900 年，这房子是地标。</td><td class="td-note"><span class="formula">V-ed..., S + V</span> 过去分词作状语</td></tr>
+        <tr><td class="td-en"><span class="av"><span class="a">Having</span> <span class="v">finished</span> dinner</span>, <span class="s">we</span> <span class="v">went</span> <span class="p">for a walk</span>.</td><td class="td-zh">吃完晚饭后，我们去散了步。</td><td class="td-note"><span class="formula">Having + V-ed..., S + V</span> 分词完成式</td></tr>
+        <tr><td class="td-en"><span class="s">The man <span class="v">standing</span> over there</span> <span class="v">is</span> <span class="c">my boss</span>.</td><td class="td-zh">站在那边那个人是我老板。</td><td class="td-note"><span class="formula">N + V-ing</span> 分词作后置定语</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 8. 虚拟语气 ====== -->
+<div class="category" data-tags="cond mood">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#be185d;">8</div>
+    <h2>虚拟语气 · Subjunctive Mood</h2>
+    <span class="count">10 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">条件虚拟</div>
+      <table>
+        <tr><td class="td-en"><span class="j">If</span> <span class="s">I</span> <span class="v">were</span> <span class="c">you</span>, <span class="s">I</span> <span class="a">would</span> <span class="v">accept</span> <span class="o">the offer</span>.</td><td class="td-zh">如果我是你，我会接受。</td><td class="td-note"><span class="formula">If + 过去式, would + V</span> 现在虚拟</td></tr>
+        <tr><td class="td-en"><span class="j">If</span> <span class="s">I</span> <span class="a">had</span> <span class="v">known</span>, <span class="s">I</span> <span class="a">would have</span> <span class="v">told</span> <span class="o">you</span>.</td><td class="td-zh">要是我知道，我早就告诉你了。</td><td class="td-note"><span class="formula">If + had done, would have done</span> 过去虚拟</td></tr>
+        <tr><td class="td-en"><span class="j">If</span> <span class="s">it</span> <span class="a">were to</span> <span class="v">rain</span> <span class="av">tomorrow</span>, <span class="s">I</span> <span class="a">would</span> <span class="v">stay</span> <span class="av">home</span>.</td><td class="td-zh">万一明天下雨，我就待在家。</td><td class="td-note"><span class="formula">If + were to, would + V</span> 将来虚拟</td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">wish / as if / would rather</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">wish</span> <span class="s">I</span> <span class="v">were</span> <span class="c">taller</span>.</td><td class="td-zh">我希望我高一点。</td><td class="td-note"><span class="formula">wish + 过去式</span> 现在愿望</td></tr>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">wish</span> <span class="s">I</span> <span class="a">had</span> <span class="v">studied</span> <span class="av">harder</span>.</td><td class="td-zh">我真希望当初多努力点。</td><td class="td-note"><span class="formula">wish + had done</span> 过去遗憾</td></tr>
+        <tr><td class="td-en"><span class="s">He</span> <span class="v">acts</span> <span class="j">as if</span> <span class="s">he</span> <span class="v">owned</span> <span class="o">the place</span>.</td><td class="td-zh">他表现得像这地方是他的。</td><td class="td-note"><span class="formula">as if + 过去式</span></td></tr>
+        <tr><td class="td-en"><span class="s">I</span><span class="a">'d</span> <span class="v">rather</span> <span class="s">you</span> <span class="v">stayed</span> <span class="av">here</span>.</td><td class="td-zh">我宁愿你待在这儿。</td><td class="td-note"><span class="formula">would rather + sb + 过去式</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">名词性从句中的虚拟</div>
+      <table>
+        <tr><td class="td-en"><span class="s">I</span> <span class="v">suggest</span> <span class="j">that</span> <span class="s">he</span> <span class="v">go</span> <span class="av">there immediately</span>.</td><td class="td-zh">我建议他立刻去那儿。</td><td class="td-note"><span class="formula">suggest + that + (should) V</span></td></tr>
+        <tr><td class="td-en"><span class="s">It</span> <span class="v">is</span> <span class="c">essential</span> <span class="j">that</span> <span class="s">you</span> <span class="v">be</span> <span class="av">on time</span>.</td><td class="td-zh">你必须准时。</td><td class="td-note"><span class="formula">It is + adj + that + (should) V</span></td></tr>
+        <tr><td class="td-en"><span class="j">If only</span> <span class="s">I</span> <span class="a">could</span> <span class="v">fly</span>!</td><td class="td-zh">要是我能飞就好了！</td><td class="td-note"><span class="formula">If only + 虚拟</span> 感叹</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 9. 条件句 ====== -->
+<div class="category" data-tags="cond">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#be185d;">9</div>
+    <h2>条件句 · Conditional Sentences</h2>
+    <span class="count">8 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="j">If</span> <span class="s">it</span> <span class="v">rains</span>, <span class="s">I</span> <span class="a">will</span> <span class="v">stay</span> <span class="av">home</span>.</td><td class="td-zh">如果下雨，我就待在家。</td><td class="td-note"><span class="formula">If + 现在时, will + V</span> 第一条件</td></tr>
+      <tr><td class="td-en"><span class="j">If</span> <span class="s">you</span> <span class="v">heat</span> <span class="o">ice</span>, <span class="s">it</span> <span class="v">melts</span>.</td><td class="td-zh">如果你加热冰，它会融化。</td><td class="td-note"><span class="formula">If + 现在时, 现在时</span> 零条件</td></tr>
+      <tr><td class="td-en"><span class="j">If</span> <span class="s">I</span> <span class="v">had</span> <span class="o">money</span>, <span class="s">I</span> <span class="a">would</span> <span class="v">travel</span>.</td><td class="td-zh">如果我有钱，我就去旅行。</td><td class="td-note"><span class="formula">If + 过去时, would + V</span> 第二条件</td></tr>
+      <tr><td class="td-en"><span class="j">If</span> <span class="s">I</span> <span class="a">had</span> <span class="v">studied</span>, <span class="s">I</span> <span class="a">would have</span> <span class="v">passed</span>.</td><td class="td-zh">要是我学了，我本会过。</td><td class="td-note"><span class="formula">If + had done, would have done</span> 第三条件</td></tr>
+      <tr><td class="td-en"><span class="j">Unless</span> <span class="s">you</span> <span class="v">hurry</span>, <span class="s">you</span><span class="a">'ll</span> <span class="v">miss</span> <span class="o">the bus</span>.</td><td class="td-zh">除非你快点，否则赶不上公交。</td><td class="td-note"><span class="formula">Unless = If not</span></td></tr>
+      <tr><td class="td-en"><span class="j">Provided</span> (that) <span class="s">you</span> <span class="v">pay</span>, <span class="s">you</span> <span class="a">can</span> <span class="v">join</span>.</td><td class="td-zh">只要你付钱，就可以加入。</td><td class="td-note"><span class="formula">provided/providing (that)</span> 只要</td></tr>
+      <tr><td class="td-en"><span class="a">Had</span> <span class="s">I</span> <span class="v">known</span> <span class="av">earlier</span>, <span class="s">I</span> <span class="a">would have</span> <span class="v">come</span>.</td><td class="td-zh">要是我早知道，我就来了。</td><td class="td-note"><span class="formula">Had + S + done = If S had done</span> 倒装省略 if</td></tr>
+      <tr><td class="td-en"><span class="p">But for</span> <span class="o">your help</span>, <span class="s">I</span> <span class="a">would have</span> <span class="v">failed</span>.</td><td class="td-zh">要不是你帮忙，我早就失败了。</td><td class="td-note"><span class="formula">But for + N = Without + N</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 10. 倒装句 ====== -->
+<div class="category" data-tags="special">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#a16207;">10</div>
+    <h2>倒装句 · Inversion</h2>
+    <span class="count">10 句</span>
+  </div>
+  <div class="cat-body">
+    <div class="section">
+      <div class="section-title">完全倒装</div>
+      <table>
+        <tr><td class="td-en"><span class="av">Here</span> <span class="v">comes</span> <span class="s">the bus</span>.</td><td class="td-zh">公交车来了。</td><td class="td-note"><span class="formula">Here/There + V + S</span></td></tr>
+        <tr><td class="td-en"><span class="av">On the wall</span> <span class="v">hangs</span> <span class="s">a picture</span>.</td><td class="td-zh">墙上挂着一幅画。</td><td class="td-note"><span class="formula">地点状语 + V + S</span></td></tr>
+      </table>
+    </div>
+    <div class="section">
+      <div class="section-title">部分倒装</div>
+      <table>
+        <tr><td class="td-en"><span class="av">Never</span> <span class="a">have</span> <span class="s">I</span> <span class="v">seen</span> <span class="o">such beauty</span>.</td><td class="td-zh">我从未见过如此美景。</td><td class="td-note"><span class="formula">Never + 助 + S + V</span></td></tr>
+        <tr><td class="td-en"><span class="j">Not only</span> <span class="a">is</span> <span class="s">he</span> <span class="c">smart</span>, <span class="j">but</span> <span class="s">he</span> <span class="v">is</span> <span class="av">also</span> <span class="c">kind</span>.</td><td class="td-zh">他不仅聪明，还很善良。</td><td class="td-note"><span class="formula">Not only + 助 + S + V, but also...</span></td></tr>
+        <tr><td class="td-en"><span class="av">Hardly</span> <span class="a">had</span> <span class="s">I</span> <span class="v">arrived</span> <span class="j">when</span> it started raining.</td><td class="td-zh">我刚到就开始下雨了。</td><td class="td-note"><span class="formula">Hardly + had + S + done + when...</span></td></tr>
+        <tr><td class="td-en"><span class="av">No sooner</span> <span class="a">had</span> <span class="s">he</span> <span class="v">left</span> <span class="j">than</span> she called.</td><td class="td-zh">他刚走她就打来电话。</td><td class="td-note"><span class="formula">No sooner + had + S + done + than...</span></td></tr>
+        <tr><td class="td-en"><span class="av">Only then</span> <span class="a">did</span> <span class="s">I</span> <span class="v">realize</span> <span class="o">my mistake</span>.</td><td class="td-zh">直到那时我才意识到我错了。</td><td class="td-note"><span class="formula">Only + 状语 + 助 + S + V</span></td></tr>
+        <tr><td class="td-en"><span class="av">So fast</span> <span class="a">does</span> <span class="s">he</span> <span class="v">run</span> <span class="j">that</span> no one can catch him.</td><td class="td-zh">他跑得如此快以至于没人追得上。</td><td class="td-note"><span class="formula">So + adj/adv + 助 + S + V + that...</span></td></tr>
+        <tr><td class="td-en"><span class="j">Not until</span> he came back <span class="a">did</span> <span class="s">I</span> <span class="v">leave</span>.</td><td class="td-zh">直到他回来我才离开。</td><td class="td-note"><span class="formula">Not until + clause + 助 + S + V</span></td></tr>
+        <tr><td class="td-en"><span class="a">Were</span> <span class="s">I</span> <span class="c">you</span>, <span class="s">I</span> <span class="a">would</span> <span class="v">reconsider</span>.</td><td class="td-zh">如果我是你，我会重新考虑。</td><td class="td-note"><span class="formula">Were + S + ... = If S were</span> 虚拟倒装</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 11. 强调句 ====== -->
+<div class="category" data-tags="special">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#a16207;">11</div>
+    <h2>强调句 · Emphatic Sentences</h2>
+    <span class="count">6 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">It</span> <span class="v">was</span> <span class="c">Tom</span> <span class="j">who</span> <span class="v">broke</span> <span class="o">the window</span>.</td><td class="td-zh">是 Tom 打碎了窗户。</td><td class="td-note"><span class="formula">It is/was + 强调部分 + that/who...</span></td></tr>
+      <tr><td class="td-en"><span class="s">It</span> <span class="v">was</span> <span class="av">in the park</span> <span class="j">that</span> we first met.</td><td class="td-zh">就是在公园我们第一次见面。</td><td class="td-note"><span class="formula">It is/was + 地点/时间 + that...</span></td></tr>
+      <tr><td class="td-en"><span class="s"><span class="j">What</span> I need</span> <span class="v">is</span> <span class="c">a good rest</span>.</td><td class="td-zh">我需要的是一次好的休息。</td><td class="td-note"><span class="formula">What + clause + is/was + N</span></td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="a">did</span> <span class="v">finish</span> <span class="o">my homework</span>.</td><td class="td-zh">我确实做完作业了。</td><td class="td-note"><span class="formula">do/does/did + V</span> 谓语强调</td></tr>
+      <tr><td class="td-en"><span class="s">It</span> <span class="v">was</span> <span class="j">not until</span> <span class="av">midnight</span> <span class="j">that</span> <span class="s">he</span> <span class="v">came</span> <span class="av">home</span>.</td><td class="td-zh">直到半夜他才回家。</td><td class="td-note"><span class="formula">It was not until...that...</span></td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="s">himself</span> <span class="v">cooked</span> <span class="o">the meal</span>.</td><td class="td-zh">他自己做的这顿饭。</td><td class="td-note"><span class="formula">反身代词</span> 强调主语</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 12. There be 句型 ====== -->
+<div class="category" data-tags="special">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#a16207;">12</div>
+    <h2>There be 句型</h2>
+    <span class="count">7 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">is</span> <span class="s">a book</span> <span class="av">on the desk</span>.</td><td class="td-zh">桌上有本书。</td><td class="td-note"><span class="formula">There is/are + N + 地点</span> 存在</td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">was</span> <span class="s">an accident</span> <span class="av">yesterday</span>.</td><td class="td-zh">昨天发生了一场事故。</td><td class="td-note"><span class="formula">There was/were</span> 过去</td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="a">will</span> <span class="v">be</span> <span class="s">a show</span> <span class="av">tonight</span>.</td><td class="td-zh">今晚将有一场演出。</td><td class="td-note"><span class="formula">There will be</span> 将来</td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="a">must</span> <span class="v">be</span> <span class="s">a mistake</span>.</td><td class="td-zh">一定是有个错误。</td><td class="td-note"><span class="formula">There + modal + be</span> 情态</td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">is</span> <span class="o">no point</span> <span class="p">in</span> <span class="v">arguing</span>.</td><td class="td-zh">争论没有意义。</td><td class="td-note"><span class="formula">There is no point (in) + V-ing</span></td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">seems</span> <span class="p">to</span> <span class="v">be</span> <span class="s">a problem</span>.</td><td class="td-zh">似乎有一个问题。</td><td class="td-note"><span class="formula">There seems/appears to be</span></td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">stands</span> <span class="s">a temple</span> <span class="av">on the hill</span>.</td><td class="td-zh">山上有座庙。</td><td class="td-note"><span class="formula">There + V（非 be 动词）</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 13. 疑问句 ====== -->
+<div class="category" data-tags="question">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#1d4ed8;">13</div>
+    <h2>疑问句 · Question Types</h2>
+    <span class="count">10 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="a">Do</span> <span class="s">you</span> <span class="v">like</span> <span class="o">coffee</span>?</td><td class="td-zh">你喜欢咖啡吗？</td><td class="td-note"><span class="formula">Do/Does + S + V?</span> 一般疑问句</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="v">like</span> <span class="o">coffee</span><span class="j">, don't you</span>?</td><td class="td-zh">你喜欢咖啡，对吧？</td><td class="td-note"><span class="formula">..., 助动词 + 代词?</span> 反义疑问句</td></tr>
+      <tr><td class="td-en"><span class="j">What</span> <span class="a">are</span> <span class="s">you</span> <span class="v">reading</span>?</td><td class="td-zh">你在看什么？</td><td class="td-note"><span class="formula">Wh-word + 助 + S + V?</span> 特殊疑问句</td></tr>
+      <tr><td class="td-en"><span class="s"><span class="j">Who</span></span> <span class="v">called</span> <span class="o">you</span>?</td><td class="td-zh">谁打给你的？</td><td class="td-note"><span class="formula">Who + V?</span> 对主语提问</td></tr>
+      <tr><td class="td-en"><span class="o">Coffee</span> <span class="j">or</span> <span class="o">tea</span>?</td><td class="td-zh">咖啡还是茶？</td><td class="td-note"><span class="formula">A or B?</span> 选择疑问句</td></tr>
+      <tr><td class="td-en"><span class="a">Could</span> <span class="s">you</span> <span class="av">possibly</span> <span class="v">help</span> <span class="o">me</span>?</td><td class="td-zh">你能帮我一下吗？</td><td class="td-note"><span class="formula">Could/Would you...</span> 委婉请求</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">is</span> <span class="c">a doctor</span><span class="j">, isn't he</span>?</td><td class="td-zh">他是医生，不是吗？</td><td class="td-note"><span class="formula">肯定陈述 + 否定疑问</span></td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">don't</span> <span class="v">know</span> <span class="o">her</span><span class="j">, do you</span>?</td><td class="td-zh">你不认识她，对吧？</td><td class="td-note"><span class="formula">否定陈述 + 肯定疑问</span></td></tr>
+      <tr><td class="td-en"><span class="v">Let</span><span class="s">'s</span> <span class="v">go</span><span class="j">, shall we</span>?</td><td class="td-zh">我们走吧，好吗？</td><td class="td-note"><span class="formula">Let's..., shall we?</span></td></tr>
+      <tr><td class="td-en"><span class="v">Open</span> <span class="o">the door</span><span class="j">, will you</span>?</td><td class="td-zh">开一下门，好吗？</td><td class="td-note"><span class="formula">祈使句..., will you?</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 14. 比较结构 ====== -->
+<div class="category" data-tags="compare">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0e7490;">14</div>
+    <h2>比较结构 · Comparisons</h2>
+    <span class="count">12 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">She</span> <span class="v">is</span> <span class="c">taller</span> <span class="j">than</span> <span class="o">me</span>.</td><td class="td-zh">她比我高。</td><td class="td-note"><span class="formula">adj-er + than</span> 比较级</td></tr>
+      <tr><td class="td-en"><span class="s">This</span> <span class="v">is</span> <span class="c">more expensive</span> <span class="j">than</span> <span class="o">that</span>.</td><td class="td-zh">这个比那个贵。</td><td class="td-note"><span class="formula">more + adj + than</span> 多音节词</td></tr>
+      <tr><td class="td-en"><span class="s">She</span> <span class="v">is</span> <span class="c">the tallest</span> <span class="p">in her class</span>.</td><td class="td-zh">她是班上最高的。</td><td class="td-note"><span class="formula">the + adj-est</span> 最高级</td></tr>
+      <tr><td class="td-en"><span class="s">This</span> <span class="v">is</span> <span class="c">the most beautiful place</span> I've ever seen.</td><td class="td-zh">这是我见过最美的地方。</td><td class="td-note"><span class="formula">the most + adj + (that) 完成时</span></td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">is</span> <span class="c"><span class="j">as</span> tall <span class="j">as</span> his father</span>.</td><td class="td-zh">他和他爸一样高。</td><td class="td-note"><span class="formula">as + adj + as</span> 同级比较</td></tr>
+      <tr><td class="td-en"><span class="s">It</span><span class="v">'s</span> <span class="c"><span class="j">not as</span> easy <span class="j">as</span> it looks</span>.</td><td class="td-zh">这不如看起来容易。</td><td class="td-note"><span class="formula">not as/so + adj + as</span> 否定同级</td></tr>
+      <tr><td class="td-en"><span class="j">The more</span> you practice<span class="j">, the better</span> you get.</td><td class="td-zh">练得越多，你就越好。</td><td class="td-note"><span class="formula">The + 比较级, the + 比较级</span></td></tr>
+      <tr><td class="td-en"><span class="s">Things</span> <span class="v">are getting</span> <span class="c">worse <span class="j">and</span> worse</span>.</td><td class="td-zh">事情变得越来越糟。</td><td class="td-note"><span class="formula">比较级 + and + 比较级</span></td></tr>
+      <tr><td class="td-en"><span class="s">He</span><span class="v">'s</span> <span class="av">much</span> <span class="c">better</span> <span class="av">now</span>.</td><td class="td-zh">他现在好多了。</td><td class="td-note"><span class="formula">much/far/a lot + 比较级</span></td></tr>
+      <tr><td class="td-en"><span class="s">He</span><span class="v">'s</span> <span class="c"><span class="av">twice</span> <span class="j">as</span> old <span class="j">as</span> me</span>.</td><td class="td-zh">他年纪是我的两倍。</td><td class="td-note"><span class="formula">倍数 + as + adj + as</span></td></tr>
+      <tr><td class="td-en"><span class="s">This room</span> <span class="v">is</span> <span class="c"><span class="av">three times</span> the size <span class="p">of</span> that one</span>.</td><td class="td-zh">这个房间是那个的三倍大。</td><td class="td-note"><span class="formula">倍数 + the + N + of</span></td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="v">prefer</span> <span class="o">coffee</span> <span class="p">to</span> <span class="o">tea</span>.</td><td class="td-zh">比起茶我更喜欢咖啡。</td><td class="td-note"><span class="formula">prefer A to B</span> 偏好</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 15. 情态动词 ====== -->
+<div class="category" data-tags="mood">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#b91c1c;">15</div>
+    <h2>情态动词 · Modal Verbs</h2>
+    <span class="count">12 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">must</span> <span class="v">wear</span> <span class="o">a seatbelt</span>.</td><td class="td-zh">你必须系安全带。</td><td class="td-note"><span class="formula">must + V</span> 必须（主观）</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">have to</span> <span class="v">be</span> <span class="c">18</span> <span class="p">to</span> <span class="v">vote</span>.</td><td class="td-zh">你必须年满 18 才能投票。</td><td class="td-note"><span class="formula">have to + V</span> 必须（客观/规定）</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">should</span> <span class="v">exercise</span> <span class="av">regularly</span>.</td><td class="td-zh">你应该经常锻炼。</td><td class="td-note"><span class="formula">should + V</span> 建议</td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="a">can</span> <span class="v">swim</span>.</td><td class="td-zh">我会游泳。</td><td class="td-note"><span class="formula">can + V</span> 能力</td></tr>
+      <tr><td class="td-en"><span class="a">May</span> <span class="s">I</span> <span class="v">come</span> <span class="av">in</span>?</td><td class="td-zh">我可以进来吗？</td><td class="td-note"><span class="formula">May + S + V?</span> 请求许可（正式）</td></tr>
+      <tr><td class="td-en"><span class="s">It</span> <span class="a">might</span> <span class="v">rain</span> <span class="av">later</span>.</td><td class="td-zh">晚点可能会下雨。</td><td class="td-note"><span class="formula">might + V</span> 可能性（较弱）</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="a">must have been</span> <span class="c">tired</span>.</td><td class="td-zh">他当时一定很累了。</td><td class="td-note"><span class="formula">must have + V-ed</span> 对过去的肯定推测</td></tr>
+      <tr><td class="td-en"><span class="s">She</span> <span class="a">should have</span> <span class="v">called</span>.</td><td class="td-zh">她本应该打电话的。</td><td class="td-note"><span class="formula">should have + V-ed</span> 本该做而未做</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">needn't</span> <span class="a">have</span> <span class="v">worried</span>.</td><td class="td-zh">你本来不必担心的。</td><td class="td-note"><span class="formula">needn't have + V-ed</span> 本不必但做了</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="a">could have</span> <span class="v">won</span> <span class="o">the race</span>.</td><td class="td-zh">他本来可能赢的。</td><td class="td-note"><span class="formula">could have + V-ed</span> 过去本可能</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">had better</span> <span class="v">leave</span> <span class="av">now</span>.</td><td class="td-zh">你最好现在走。</td><td class="td-note"><span class="formula">had better + V</span> 最好做</td></tr>
+      <tr><td class="td-en"><span class="s">You</span> <span class="a">ought to</span> <span class="v">apologize</span>.</td><td class="td-zh">你应该道歉。</td><td class="td-note"><span class="formula">ought to + V</span> 道义上的应该</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 16. 祈使句 & 感叹句 ====== -->
+<div class="category" data-tags="mood special">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#b91c1c;">16</div>
+    <h2>祈使句 & 感叹句 · Imperatives & Exclamations</h2>
+    <span class="count">8 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="v">Sit down</span>.</td><td class="td-zh">坐下。</td><td class="td-note"><span class="formula">V + ...</span> 基本祈使</td></tr>
+      <tr><td class="td-en"><span class="a">Don't</span> <span class="v">touch</span> <span class="o">that</span>.</td><td class="td-zh">别碰那个。</td><td class="td-note"><span class="formula">Don't + V</span> 否定祈使</td></tr>
+      <tr><td class="td-en"><span class="v">Let</span> <span class="o">me</span> <span class="v">help</span> <span class="o">you</span>.</td><td class="td-zh">让我帮你。</td><td class="td-note"><span class="formula">Let + O + V</span> 建议/允许</td></tr>
+      <tr><td class="td-en"><span class="j">What</span> <span class="c">a beautiful view</span>!</td><td class="td-zh">多美的风景啊！</td><td class="td-note"><span class="formula">What + (a/an) + adj + N!</span></td></tr>
+      <tr><td class="td-en"><span class="j">How</span> <span class="c">amazing</span> <span class="s">that</span> <span class="v">is</span>!</td><td class="td-zh">那太神奇了！</td><td class="td-note"><span class="formula">How + adj/adv + S + V!</span></td></tr>
+      <tr><td class="td-en"><span class="a">Do</span> <span class="v">sit</span> <span class="av">down</span>.</td><td class="td-zh">快请坐。</td><td class="td-note"><span class="formula">Do + V</span> 强调祈使（更客气）</td></tr>
+      <tr><td class="td-en"><span class="av">Never</span> <span class="v">give up</span>.</td><td class="td-zh">永不放弃。</td><td class="td-note"><span class="formula">Never + V</span> 否定加强版</td></tr>
+      <tr><td class="td-en"><span class="s">Somebody</span> <span class="v">call</span> <span class="o">an ambulance</span>!</td><td class="td-zh">来人叫救护车！</td><td class="td-note"><span class="formula">Someone + V!</span> 带主语的祈使</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 17. 并列结构 ====== -->
+<div class="category" data-tags="structure">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#2563eb;">17</div>
+    <h2>并列结构 · Coordinating Structures</h2>
+    <span class="count">7 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">I</span> <span class="v">like</span> <span class="o">apples</span> <span class="j">and</span> <span class="o">oranges</span>.</td><td class="td-zh">我喜欢苹果和橙子。</td><td class="td-note"><span class="formula">A and B</span> 并列</td></tr>
+      <tr><td class="td-en"><span class="v">Hurry up</span><span class="j">, or</span> you'll be late.</td><td class="td-zh">快点，否则你会迟到。</td><td class="td-note"><span class="formula">..., or ...</span> 选择/否则</td></tr>
+      <tr><td class="td-en"><span class="s">I</span> <span class="v">was</span> <span class="c">tired</span><span class="j">, but</span> <span class="s">I</span> <span class="v">kept working</span>.</td><td class="td-zh">我很累，但我继续工作。</td><td class="td-note"><span class="formula">..., but ...</span> 转折</td></tr>
+      <tr><td class="td-en"><span class="s">He</span> <span class="v">is</span> <span class="j">not only</span> <span class="c">smart</span> <span class="j">but also</span> <span class="c">humble</span>.</td><td class="td-zh">他不仅聪明而且谦虚。</td><td class="td-note"><span class="formula">not only...but also...</span></td></tr>
+      <tr><td class="td-en"><span class="j">Either</span> <span class="s">you</span> <span class="v">apologize</span> <span class="j">or</span> <span class="s">I</span> <span class="v">leave</span>.</td><td class="td-zh">要么你道歉，要么我走。</td><td class="td-note"><span class="formula">either...or...</span></td></tr>
+      <tr><td class="td-en"><span class="j">Neither</span> <span class="s">he</span> <span class="j">nor</span> <span class="s">his wife</span> <span class="v">eats</span> <span class="o">meat</span>.</td><td class="td-zh">他和他妻子都不吃肉。</td><td class="td-note"><span class="formula">neither...nor...</span></td></tr>
+      <tr><td class="td-en"><span class="j">Both</span> <span class="s">Tom</span> <span class="j">and</span> <span class="s">Jerry</span> <span class="a">were</span> <span class="v">invited</span>.</td><td class="td-zh">Tom 和 Jerry 都被邀请了。</td><td class="td-note"><span class="formula">both...and...</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 18. 主谓一致 ====== -->
+<div class="category" data-tags="structure">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#2563eb;">18</div>
+    <h2>主谓一致 · Subject-Verb Agreement</h2>
+    <span class="count">8 句</span>
+  </div>
+  <div class="cat-body">
+    <table>
+      <tr><td class="td-en"><span class="s">The team</span> <span class="v">is</span> <span class="c">winning</span>.</td><td class="td-zh">团队正在赢。</td><td class="td-note"><span class="formula">集合名词 + 单数 V</span> 视为整体</td></tr>
+      <tr><td class="td-en"><span class="s">The team</span> <span class="v">are</span> <span class="c">divided</span> <span class="p">on this issue</span>.</td><td class="td-zh">队员们对此意见不一。</td><td class="td-note"><span class="formula">集合名词 + 复数 V</span> 强调个体</td></tr>
+      <tr><td class="td-en"><span class="s">The news</span> <span class="v">is</span> <span class="c">good</span>.</td><td class="td-zh">消息是好的。</td><td class="td-note"><span class="formula">news + 单数</span> 形复实单名词</td></tr>
+      <tr><td class="td-en"><span class="s">A number of students</span> <span class="v">are</span> <span class="c">absent</span> <span class="av">today</span>.</td><td class="td-zh">今天有不少学生缺席。</td><td class="td-note"><span class="formula">a number of + 复数 V</span></td></tr>
+      <tr><td class="td-en"><span class="s">The number of students</span> <span class="v">is</span> <span class="v">increasing</span>.</td><td class="td-zh">学生人数在增长。</td><td class="td-note"><span class="formula">the number of + 单数 V</span></td></tr>
+      <tr><td class="td-en"><span class="s">Tom, together with his friends</span><span class="v">, is</span> <span class="v">coming</span>.</td><td class="td-zh">Tom，还有他的朋友们，要来了。</td><td class="td-note"><span class="formula">A + with/together with + B + V(A)</span></td></tr>
+      <tr><td class="td-en"><span class="s">Each of the boys</span> <span class="v">has</span> <span class="o">a bike</span>.</td><td class="td-zh">每个男孩都有一辆自行车。</td><td class="td-note"><span class="formula">each/every + 单数 V</span></td></tr>
+      <tr><td class="td-en"><span class="av">There</span> <span class="v">is</span> <span class="s">a pen</span> <span class="j">and</span> <span class="s">two books</span> <span class="p">on the desk</span>.</td><td class="td-zh">桌上有一支笔和两本书。</td><td class="td-note"><span class="formula">There be + N1 + N2 → V(N1)</span> 就近一致</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ====== 19. 新概念英语 · Book 2 ====== -->
+<div class="category open" data-tags="nce nce2">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0d9488;">19</div>
+    <h2>新概念英语第二册 · Practice and Progress</h2>
+    <span class="count">15 篇</span>
+  </div>
+  <div class="cat-body">
+
+<div class="nce-passage">
+  <h4>Lesson 1 <span>A Private Conversation</span></h4>
+  <div class="en">Last week I went to the theatre. I had a very good seat. The play was very interesting. I did not enjoy it. A young man and a young woman were sitting behind me. They were talking loudly. I got very angry. I could not hear the actors. I turned round. I looked at the man and the woman angrily. They did not pay any attention. In the end, I could not bear it. I turned round again. <span class="s comp" data-tip="主语 · 我">I</span> <span class="v comp" data-tip="谓语 · 说">said</span>, <span class="j comp" data-tip="连词 · 我无法听到">'I can't hear</span> <span class="o comp" data-tip="宾语 · 一句话">a word</span>!' 'It's none of your business,' the young man said rudely. 'This is <span class="c comp" data-tip="表语 · 一次私人谈话">a private conversation</span>!'</div>
+  <div class="zh">上星期我去看戏。我的座位很好，戏也很有趣。但我无法欣赏。一青年男子与一青年女子坐在我身后，大声说着话。我非常生气，听不见演员在说什么。我转过身怒视他们，他们毫不理会。最后我忍无可忍，又转过身去："我一个字也听不见了！""不关你的事，"那男的毫不客气地说，"这是私人间的谈话！"</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 2 <span>Breakfast or Lunch?</span></h4>
+  <div class="en">It was Sunday. <span class="s comp" data-tip="主语 · 我">I</span> <span class="av comp" data-tip="状语 · 从不">never</span> <span class="v comp" data-tip="谓语 · 早起">get up</span> <span class="av comp" data-tip="状语 · 在星期天早早地">early on Sundays</span>. I sometimes stay in bed until lunchtime. Last Sunday I got up very late. I looked out of the window. It was dark outside. <span class="j comp" data-tip="连词 · 多么...的一天">'What a day!</span>' I thought. 'It's raining <span class="av comp" data-tip="状语 · 又">again</span>.' Just then, the telephone rang. It was my aunt Lucy. <span class="s comp" data-tip="主语 · 我">'I</span><span class="v comp" data-tip="谓语 · 刚到">'ve just arrived</span> <span class="p comp" data-tip="介词 · 乘火车">by train</span>,' she said. 'I'm coming to see you.' 'But I'm <span class="av comp" data-tip="状语 · 还在">still</span> <span class="v comp" data-tip="谓语 · 吃早饭">having breakfast</span>,' I said. 'What are you doing?' she asked. 'I'm having breakfast,' I repeated. 'Dear me,' she said. 'Do you always get up <span class="av comp" data-tip="状语 · 这么晚">so late</span>? <span class="s comp" data-tip="主语 · 现在">It</span><span class="v comp" data-tip="系动词 · 是">'s</span> <span class="c comp" data-tip="表语 · 一点钟了">one o'clock</span>!'</div>
+  <div class="zh">那是个星期天。星期天我从不早起，有时要躺到吃午饭。上个星期天我起得很晚。窗外一片昏暗。"鬼天气！"我想，"又下雨了。"正在这时电话响了，是姑母露西打来的。"我刚下火车，这就来看你。""可我还在吃早饭呢。""你在干什么？"她问。"吃早饭，"我重复道。"天哪，你总是起这么晚？现在都一点钟了！"</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 3 <span>Please Send Me a Card</span></h4>
+  <div class="en">Postcards always spoil my holidays. Last summer, I went to Italy. I visited museums and sat in public gardens. A friendly waiter taught me a few words of Italian. Then he lent me a book. I read a few lines, but I did not understand a word. Every day I thought about postcards. My holidays passed quickly, but I did not send cards to my friends. On the last day I made a big decision. I got up early and bought thirty-seven cards. I spent the whole day in my room, but <span class="s comp" data-tip="主语 · 我">I</span> <span class="v comp" data-tip="谓语 · 没有写">did not write</span> <span class="o comp" data-tip="宾语 · 一张卡片">a single card</span>!</div>
+  <div class="zh">明信片总是搅得我假日不得安宁。去年夏天我去了意大利。我参观博物馆、在公园里闲坐。一位好客的服务员教了我几句意大利语，之后借给我一本书。我读了几行，一个字也不懂。我每天都想着明信片的事。假期过得很快，但我一张也没寄出。最后一天我做了重大决定：早早起床，买了 37 张明信片。在房间待了一整天，却一张也没写成！</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 4 <span>An Exciting Trip</span></h4>
+  <div class="en"><span class="s comp" data-tip="主语 · 我">I</span> <span class="a comp" data-tip="助动词 · 已经">have</span> just <span class="v comp" data-tip="谓语 · 收到">received</span> <span class="o comp" data-tip="宾语 · 一封信">a letter</span> from my brother, Tim. He is in Australia. He has been there for six months. Tim is an engineer. He is working for a big firm and he has already visited a great number of different places in Australia. He has just bought an Australian car and has gone to Alice Springs, a small town in the centre of Australia. He will soon visit Darwin. From there, he will fly to Perth. My brother has never been abroad before, so he is finding this trip very exciting.</div>
+  <div class="zh">我刚收到弟弟蒂姆的来信。他在澳大利亚，已经待了六个月。蒂姆是工程师，在一家大公司工作，已经去过澳大利亚很多地方。他刚买了辆澳大利亚车，去了澳大利亚中部小镇艾利斯斯普林斯。他很快要去达尔文，然后飞往珀斯。我弟弟从未出过国，所以觉得这次旅行非常刺激。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 5 <span>No Wrong Numbers</span></h4>
+  <div class="en">Mr. James Scott has a garage in Silbury and now he has just bought another garage in Pinhurst. Pinhurst is only five miles from Silbury, but Mr. Scott cannot get a telephone for his new garage, so he has just bought twelve pigeons. Yesterday, a pigeon carried the first message from Pinhurst to Silbury. The bird covered the distance in three minutes. Up to now, Mr. Scott has sent a great many requests for spare parts and other urgent messages from one garage to the other. In this way, he has begun his own private 'telephone' service.</div>
+  <div class="zh">詹姆斯·斯科特先生在锡尔伯里开了个汽车修理部，现在又在平赫斯特买了另一个。平赫斯特离锡尔伯里只有五英里，但新修理部装不了电话，于是他就买了 12 只鸽子。昨天一只鸽子把第一封信从平赫斯特带到了锡尔伯里，飞完全程只用了三分钟。到目前为止，斯科特先生已经通过鸽子传递了大量备件请求和其他紧急信息。就这样，他开始了自己的私人"电话"业务。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 6 <span>Percy Buttons</span></h4>
+  <div class="en">I have just moved to a house in Bridge Street. Yesterday a beggar knocked at my door. He asked me for a meal and a glass of beer. In return for this, the beggar stood on his head and sang songs. I gave him a meal. He ate the food and drank the beer. Then he put a piece of cheese in his pocket and went away. Later a neighbour told me about him. Everybody knows him. His name is Percy Buttons. He calls at every house in the street once a month and always asks for a meal and a glass of beer.</div>
+  <div class="zh">我刚搬到桥街的一所房子。昨天一个乞丐敲我的门，问我要一顿饭和一杯啤酒。作为回报，那乞丐头顶地倒立起来，还唱了歌。我给了他一顿饭。他吃完喝完，又把一块奶酪装进口袋走了。后来邻居告诉我，大家都认识他，他叫珀西·巴顿斯。他每月拜访这条街的每户人家一次，总是要一顿饭和一杯啤酒。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 7 <span>Too Late</span></h4>
+  <div class="en">The plane was late and detectives were waiting at the airport all morning. They were expecting a valuable parcel of diamonds from South Africa. A few hours earlier, someone had told the police that thieves would try to steal the diamonds. When the plane arrived, some of the detectives were waiting inside the main building while others were waiting on the airfield. Two men took the parcel off the plane and carried it into the Customs House. While two detectives were keeping guard at the door, two others opened the parcel. To their surprise, the precious parcel was full of stones and sand!</div>
+  <div class="zh">飞机晚点了，侦探们在机场等了整整一上午。他们正期盼从南非运来的一个贵重钻石包裹。几小时前有人报警说小偷会来偷钻石。飞机到后，一些侦探守在主楼里，另一些守在停机坪上。两个人把包裹拿下飞机，搬进海关。两个侦探把着门，另外两个打开包裹。令他们吃惊的是，珍贵的包裹里全是石头和沙子！</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 8 <span>The Best and the Worst</span></h4>
+  <div class="en">Joe Sanders has the most beautiful garden in our town. Nearly everybody enters for 'The Nicest Garden Competition' each year, but Joe wins every time. Bill Frith's garden is larger than Joe's. Bill works harder than Joe and grows more flowers and vegetables, but Joe's garden is more interesting. He has made neat paths and has built a wooden bridge over a pool. I like gardens too, but I do not like hard work. Every year I enter for the garden competition too, and I always win a little prize for the worst garden in the town!</div>
+  <div class="zh">乔·桑德斯拥有全镇最美的花园。几乎人人都参加每年的"最佳花园竞赛"，但每次都是乔获胜。比尔·弗里思的花园比乔的大，他比乔更勤奋，种的花和菜也更多，但乔的花园更有趣。他修了整洁的小路，在池塘上搭了座木桥。我也喜欢花园，但不喜欢辛苦劳作。每年我也参赛，总是得全镇最差花园的小奖！</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 9 <span>A Cold Welcome</span></h4>
+  <div class="en">On Wednesday evening, we went to the Town Hall. It was the last day of the year and a large crowd of people had gathered under the Town Hall clock. It would strike twelve in twenty minutes' time. Fifteen minutes passed and then, at five to twelve, the clock stopped. The big minute hand did not move. We waited and waited, but nothing happened. Suddenly someone shouted, 'It's two minutes past twelve! The clock has stopped!' I looked at my watch. It was true. The big clock refused to welcome the New Year. At that moment, everybody began to laugh and sing.</div>
+  <div class="zh">星期三晚上我们去了市政厅。那是一年的最后一天，一大群人聚在市政厅大钟下。再过二十分钟就要敲响十二点了。十五分钟过去了，到差五分十二点时，大钟停了。巨大的分针一动不动。我们等啊等，什么也没发生。突然有人喊道："都十二点零两分啦！钟停了！"我看了下表，没错。大钟拒绝迎接新年。那一刻，大家开始笑啊唱啊。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 10 <span>Not For Jazz</span></h4>
+  <div class="en">We have an old musical instrument. It is called a clavichord. It was made in Germany in 1681. Our clavichord is kept in the living room. It has belonged to our family for a long time. The instrument was bought by my grandfather many years ago. Recently it was damaged by a visitor. She tried to play jazz on it! She struck the keys too hard and two of the strings were broken. My father was shocked. Now we are not allowed to touch it. It is being repaired by a friend of my father's.</div>
+  <div class="zh">我家有件古乐器，叫古钢琴，1681 年德国制造。它放在客厅里，属于我们家很久了，是我祖父多年前买的。最近被一位客人弄坏了——她竟想用它弹爵士乐！她按键太猛，断了两根弦。我父亲大为震惊。现在不许我们碰它，父亲的一位朋友正在修理它。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 11 <span>One Good Turn Deserves Another</span></h4>
+  <div class="en">I was having dinner at a restaurant when Tony Steele came in. Tony worked in a lawyer's office years ago, but he is now working at a bank. He gets a good salary, but he always borrows money from his friends and never pays it back. Tony saw me and came and sat at the same table. He has never borrowed money from me. While he was eating, I asked him to lend me twenty pounds. To my surprise, he gave me the money immediately. 'I have never borrowed any money from you,' Tony said, 'so now you can pay for my dinner!'</div>
+  <div class="zh">我正在餐馆吃饭，托尼·斯蒂尔进来了。托尼多年前在律师事务所工作，现在在银行上班。他工资不低，却总向朋友借钱，从来不还。托尼看见我，过来坐到同一桌。他从没向我借过钱。趁他在吃饭，我开口问他借 20 英镑。令我惊讶的是，他立刻把钱给了我。"我从没问过你借钱，"托尼说，"所以现在你可以替我付饭钱了！"</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 12 <span>Goodbye and Good Luck</span></h4>
+  <div class="en">Our neighbour, Captain Charles Alison, will sail from Portsmouth tomorrow. We shall meet him at the harbour early in the morning. He will be in his small boat, Topsail. Topsail is a famous little boat. It has sailed across the Atlantic many times. Captain Alison will set out at eight o'clock, so we shall have plenty of time. We shall see his boat and then we shall say goodbye to him. He will be away for two months. We are very proud of him. He will take part in an important race across the Atlantic.</div>
+  <div class="zh">我们的邻居查尔斯·艾利森船长明天从朴次茅斯启航。我们一早就去港口送他。他会在他的小船"Topsail"号上。这是条有名的小船，已多次横渡大西洋。艾利森船长八点出发，所以我们时间很充裕。看看他的船，然后跟他道别。他要离开两个月。我们为他感到骄傲——他将参加一场横渡大西洋的重要比赛。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 13 <span>The Greenwood Boys</span></h4>
+  <div class="en">The Greenwood Boys are a group of pop singers. At present, they are visiting all parts of the country. They will be arriving here tomorrow. They will be coming by train and most of the young people in the town will be meeting them at the station. Tomorrow evening they will be singing at the Workers' Club. The Greenwood Boys will be staying for five days. During this time, they will give five performances. As usual, the police will have a difficult time. They will be trying to keep order. It is always the same on these occasions.</div>
+  <div class="zh">"绿林少年"是一个流行演唱组合。目前他们正在全国各地巡回。明天到我们这儿，坐火车来，镇上的年轻人大多会去车站迎接。明晚他们在工人俱乐部演唱，将逗留五天，演出五场。跟往常一样，警察的日子不会好过——他们要维持秩序。每逢这种场合都是如此。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 14 <span>Do You Speak English?</span></h4>
+  <div class="en">I had an amusing experience last year. After I had left a small village in the south of France, I drove on to the next town. On the way, a young man waved to me. I stopped and he asked me for a lift. As soon as he had got into the car, I said good morning to him in French and he replied in the same language. Apart from a few words, I do not know any French at all. Neither of us spoke during the journey. I had nearly reached the town, when the young man suddenly said, very slowly, 'Do you speak English?' As I soon learnt, he was English himself!</div>
+  <div class="zh">去年我有过一次有趣的经历。在离开法国南部的一个小村庄后，我开车去下一个城镇。路上一个年轻人向我招手。我停下车，他要求搭便车。他一上车我就用法语说了"早上好"，他同样用法语回答。除了几个词外，我根本不会法语。旅途中我俩谁也没说话。快进城时，年轻人突然很慢地问："你会讲英语吗？"我很快得知，他自己就是个英国人！</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 15 <span>Good News</span></h4>
+  <div class="en">The secretary told me that Mr. Harmsworth would see me. I felt very nervous when I went into his office. He did not look up from his desk when I entered. After I had sat down, he said that business was very bad. He told me that the firm could not afford to pay such large salaries. Twenty people had already left. I knew that my turn had come. 'Mr. Harmsworth,' I said in a weak voice. 'Don't interrupt,' he said. Then he smiled and told me I would receive an extra thousand pounds a year!</div>
+  <div class="zh">秘书说哈姆斯沃斯先生要见我。走进办公室时我非常紧张。我进去时他头也没抬。我坐下后，他说生意很糟糕，公司付不起这么高的工资了。已经走了二十个人。我知道轮到我了。"哈姆斯沃斯先生，"我低声说。"别打断，"他说。然后他微微一笑，告诉我每年将多拿一千英镑！</div>
+</div>
+
+  </div>
+</div>
+
+<!-- ====== 20. 新概念英语 · Book 3 ====== -->
+<div class="category open" data-tags="nce nce3">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0d9488;">20</div>
+    <h2>新概念英语第三册 · Developing Skills</h2>
+    <span class="count">5 篇</span>
+  </div>
+  <div class="cat-body">
+<div class="nce-sub">第三册 · Developing Skills — 精选篇章（L1–L25）
+
+<div class="nce-passage">
+  <h4>Lesson 1 <span>A Puma at Large</span></h4>
+  <div class="en"><span class="s comp" data-tip="主语 · 美洲狮">Pumas</span> <span class="v comp" data-tip="系动词 · 是">are</span> <span class="c comp" data-tip="表语 · 大型猫科动物">large, cat-like animals</span> which are found in America. When reports came into London Zoo that a wild puma had been spotted forty-five miles south of London, they were not taken seriously. However, as the evidence began to accumulate, experts from the Zoo felt obliged to investigate, for the descriptions given by people who claimed to have seen the puma were extraordinarily similar. The hunt for the puma began in a small village where a woman picking blackberries saw 'a large cat' only five yards away from her. It immediately ran away when she saw it, and experts confirmed that a puma will not attack a human being unless it is cornered. The search proved difficult, for the puma was often observed at one place in the morning and at another place twenty miles away in the evening. Wherever it went, it left behind it a trail of dead deer and small animals like rabbits. Paw prints were seen in a number of places and puma fur was found clinging to bushes. Several people complained of 'cat-like noises' at night and a businessman on a fishing trip saw the puma up a tree. The experts were now fully convinced that the animal was a puma, but where had it come from? As no pumas had been reported missing from any zoo in the country, this one must have been in the possession of a private collector and somehow managed to escape. The hunt went on for several weeks, but the puma was not caught. It is disturbing to think that a dangerous wild animal is still at large in the quiet countryside.</div>
+  <div class="zh">美洲狮是产于美洲的大型猫科动物。当伦敦动物园收到报告说伦敦以南 45 英里处发现了一只野生美洲狮时，这些报告并未被当真。但随着证据越来越多，动物园专家感到有必要调查，因为声称看到美洲狮的人描述的细节惊人地相似。搜寻从一个小村庄开始——一位采黑莓的妇女看见"一只大猫"就在五码外。它一见她就跑了。专家确认美洲狮除非被逼到绝境，不会攻击人类。搜寻很困难，因为美洲狮经常早上在一个地方，晚上又在二十英里外的另一处。无论去哪，身后都留下一串死鹿和兔子之类的小动物。多处发现爪印，灌木丛上挂着美洲狮的毛。有人抱怨夜间听到"猫叫声"，一位钓鱼的商人看见美洲狮在树上。专家们现在完全确信那动物就是美洲狮——但它从哪儿来的呢？全国动物园都没有报告丢失美洲狮，所以它一定属于某个私人收藏家，设法逃了出来。搜寻持续了好几周，但美洲狮没有被捕获。想到一只危险的野兽仍在安静的乡间游荡，真令人不安。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 12 <span>Life on a Desert Island</span></h4>
+  <div class="en">Most of us have formed an unrealistic picture of life on a desert island. We sometimes imagine a desert island to be a sort of paradise where the sun always shines. Life there is simple and good. Ripe fruit falls from the trees and you never have to work. The other side of the picture is quite the opposite. Life on a desert island is wretched. You either starve to death or live like Robinson Crusoe, waiting for a boat which never comes. Perhaps there is an element of truth in both these pictures, but few of us have had the opportunity to find out. Two men who recently spent five days on a coral island wished they had stayed there longer. They were taking a badly damaged boat from the Virgin Islands to Miami to have it repaired. During the journey, their boat began to sink. They quickly loaded a small rubber dinghy with food, matches, and cans of beer and rowed for a few miles across the Caribbean until they arrived at a tiny coral island. There were hardly any trees on the island and there was no water, but this did not prove to be a problem. The men collected rainwater in the rubber dinghy. As they had brought a spear gun with them, they had plenty to eat. They caught lobster and fish every day, and, as one of them put it, 'ate like kings'. When a passing tanker rescued them five days later, both men were genuinely sorry that they had to leave.</div>
+  <div class="zh">我们大多数人对荒岛生活抱有不切实际的想象。有时我们把它想象成阳光永照的天堂，生活简单而美好：熟果从树上落下，你根本无需劳作。另一面则截然相反：荒岛生活极其悲惨，要么饿死，要么像鲁滨逊那样等一条永远不会来的船。也许两种想象都有道理，但很少有人有机会去验证。最近有两个人在珊瑚岛上待了五天，恨不得待更久。他们当时正把一条严重受损的船从维尔京群岛开到迈阿密去修。途中船开始下沉，他们迅速把食物、火柴和几罐啤酒装上小橡皮筏，在加勒比海上划了几英里，到达一座小小的珊瑚岛。岛上几乎没有树，也没有淡水，但这不成问题——他们用橡皮筏收集雨水。他们还带了鱼枪，所以吃得很丰盛：每天捕龙虾和鱼，正如其中一人所说"吃得像国王"。五天后一艘路过的油轮救起他们时，两人真心为必须离开而感到遗憾。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 18 <span>Electric Currents in Modern Art</span></h4>
+  <div class="en">Modern sculpture rarely surprises us any more. The idea that modern art can only be seen in museums is mistaken. Even people who take no interest in art cannot have failed to notice examples of modern sculpture on display in public places. Strange forms stand in gardens, and outside buildings and shops. We have got quite used to them. Some so-called 'modern' pieces have been on display for nearly eighty years. In spite of this, some people—including myself—were surprised by a recent exhibition of modern sculpture. The first thing I saw when I entered the art gallery was a notice which said: 'Do not touch the exhibits. Some of them are dangerous!' The objects on display were pieces of moving sculpture. Oddly shaped forms that are suspended from the ceiling and move in response to a gust of wind are quite familiar to everybody. These objects, however, were different. Lined up against the wall, there were long thin wires attached to metal spheres. The spheres had been magnetized and attracted or repelled each other all the time. In the centre of the hall, there were a number of tall structures which contained coloured lights. These lights flickered continuously like traffic lights which have gone mad. Sparks were emitted from small black boxes and red lamps flashed on and off angrily. It was rather like an exhibition of prehistoric electronic equipment. These peculiar forms not only seemed designed to shock people emotionally, but to give them electric shocks as well!</div>
+  <div class="zh">现代雕塑已很少令我们惊讶。那种认为现代艺术只能在博物馆看到的想法是错误的。即使对艺术毫无兴趣的人也不可能没注意到公共场所展示的现代雕塑。奇形怪状的雕塑立在花园里、建筑物和商店外面。我们已经很习惯了。有些所谓"现代"作品已经展出了近八十年。尽管如此，最近一次现代雕塑展还是让包括我在内的一些人吃了一惊。走进美术馆，我首先看到的是一则告示："请勿触摸展品，有些是危险的！"展出的都是动态雕塑。从天花板上悬下来、随风摆动的奇形雕塑大家都很熟悉。但这些展品不同。靠墙排列着细长的金属线，连着金属球——这些球已磁化，不停地互相吸引或排斥。展厅中央是一些装有彩灯的高大结构，灯光像发疯的交通灯般不停闪烁。小黑盒子里迸出火花，红灯忽明忽暗地闪着。与其说是现代艺术展，不如说像史前电子设备展。这些奇特的展品好像不仅意在给人情感冲击，而且真要给人电击！</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 23 <span>One Man's Meat Is Another Man's Poison</span></h4>
+  <div class="en">People become quite illogical when they try to decide what can be eaten and what cannot be eaten. If you lived in the Mediterranean, for instance, you would consider octopus a great delicacy. You would not be able to understand why some people find it repulsive. On the other hand, your stomach would turn at the idea of frying potatoes in animal fat—the normally accepted practice in many northern countries. The sad truth is that most of us have been brought up to eat certain foods and we stick to them all our lives. No creature has received more praise and abuse than the common garden snail. Cooked in wine, snails are a great luxury in various parts of the world. There are countless people who, ever since their early years, have learned to associate snails with food. My friend, Robert, lives in a country where snails are despised. As his flat is in a large town, he has no garden of his own. For years he has been asking me to collect snails from my garden and take them to him. The idea never appealed to me very much, but one day, after a heavy shower, I happened to be walking in my garden when I noticed a huge number of snails taking a stroll on some of my prize plants. Acting on a sudden impulse, I collected several dozen, put them in a paper bag, and took them to Robert. Robert was delighted to see me and equally pleased with my little gift. I left the bag in the hall and Robert and I went into the living room where we talked for a couple of hours. I had forgotten all about the snails when Robert suddenly said that I must stay to dinner. Snails would, of course, be the main dish. I did not fancy the idea and I reluctantly followed Robert out of the room. To our dismay, we saw that there were snails everywhere: they had escaped from the paper bag and had taken complete possession of the hall! I have never been able to look at a snail since then.</div>
+  <div class="zh">人们在决定什么能吃、什么不能吃时往往变得毫无逻辑。比如住在地中海地区的人视章鱼为美味，无法理解为什么有人觉得它恶心。反过来，想到用动物油炸土豆——这在许多北方国家是常规做法——你又觉得反胃。可悲的事实是：我们大多数人从小就养成吃特定食物的习惯，一辈子固守。没有哪种生物比普通花园蜗牛受到更多赞扬与辱骂。用酒烹制蜗牛在世界许多地方都是奢侈享受。无数人从小就把蜗牛和食物联系在一起。我的朋友罗伯特住在一个鄙视蜗牛的国家。他住在城里的大公寓里，没有自己的花园。多年来他一直要我收集花园里的蜗牛带给他。我一直不太感兴趣。但一天暴雨后，我在花园里碰巧看见大量蜗牛在我心爱的植物上散步。一时冲动，我捡了几十只，放进纸袋带给罗伯特。罗伯特见到我很高兴，对小礼物也很满意。我把袋子放在门厅，两人进客厅聊了两三个小时。我早把蜗牛忘在脑后，罗伯特突然说一定要我留下吃晚饭——蜗牛自然是主菜。我不喜欢这个主意，勉强跟着他走出房间。让我们惊恐的是，蜗牛到处都是：它们从纸袋里逃出来，完全占领了门厅！从那以后我再也无法正视蜗牛了。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 25 <span>The Cutty Sark</span></h4>
+  <div class="en">One of the most famous sailing ships of the nineteenth century, the Cutty Sark, can still be seen at Greenwich. She stands on dry land and is visited by thousands of people each year. She serves as an impressive reminder of the great ships of the past. Before they were replaced by steamships, sailing vessels like the Cutty Sark were used to carry tea from China and wool from Australia. The Cutty Sark was one of the fastest sailing ships that has ever been built. The only other ship to match her was the Thermopylae. Both these ships set out from Shanghai on June 18th, 1872 on an exciting race to England. This race, which went on for exactly four months, was the last of its kind. It marked the end of the great tradition of ships with sails and the beginning of a new era. The first of the two ships to reach Java after the race had begun was the Thermopylae, but on the Indian Ocean, the Cutty Sark took the lead. It seemed certain that she would be the first ship home, but during the race she had a lot of bad luck. In August, she was struck by a very heavy storm during which her rudder was torn away. The Cutty Sark rolled from side to side and it became impossible to steer her. A temporary rudder was made on board from spare planks and it was fitted with great difficulty. This greatly reduced her speed, for there was a danger that if she travelled too quickly, this rudder would be torn away as well. Because of this, the Cutty Sark lost her lead. After crossing the equator, the captain called in at a port to have a new rudder fitted, but by now the Thermopylae was over five hundred miles ahead. Though the new rudder was fitted at tremendous speed, it was impossible for the Cutty Sark to win. She arrived in England a week after the Thermopylae. Even this was remarkable, considering that she had had so many delays. There is no doubt that if she had not lost her rudder, she would have won the race easily.</div>
+  <div class="zh">19 世纪最著名的帆船之一"卡蒂萨克号"如今仍可在格林威治看到。它停在陆地上，每年成千上万人来参观，是伟大帆船时代的有力见证。在蒸汽船取代帆船之前，像"卡蒂萨克号"这样的帆船用于从中国运茶、从澳大利亚运羊毛。它是有史以来最快的帆船之一，唯一能与之匹敌的是"塞莫皮莱号"。1872 年 6 月 18 日，两船同时从上海出发，开始了一场激动人心的赴英比赛，持续了整整四个月。这是同类比赛的最后一次，标志着帆船伟大传统的结束和新纪元的开始。比赛开始后首先到达爪哇的是"塞莫皮莱号"，但在印度洋上"卡蒂萨克号"领先了。眼看它将是第一艘到港的船，但途中厄运连连：八月遭遇强风暴，舵被冲走了。船左右摇晃，无法操控。船员们用备用的木板临时做了个舵，费了九牛二虎之力装上。这大幅降低了船速，因为如果走得太快，临时舵也会被冲掉。因此"卡蒂萨克号"失去了领先优势。越过赤道后船长靠港换新舵，但此时"塞莫皮莱号"已领先五百多英里。虽然新舵以惊人速度装好，但"卡蒂萨克号"已不可能获胜。它比"塞莫皮莱号"晚一周到达英国。考虑到这么多延误，这本身仍是非凡的。毫无疑问：如果没有丢舵，它本可以轻松赢得比赛。</div>
+</div>
+
+  </div>
+</div>
+
+<!-- ====== 21. 新概念英语 · Book 4 ====== -->
+<div class="category open" data-tags="nce nce4">
+  <div class="cat-header" onclick="toggleCat(this)">
+    <div class="cat-num" style="background:#0d9488;">21</div>
+    <h2>新概念英语第四册 · Fluency in English</h2>
+    <span class="count">5 篇</span>
+  </div>
+  <div class="cat-body">
+<div class="nce-sub">第四册 · Fluency in English — 精选篇章（L1–L30）
+
+<div class="nce-passage">
+  <h4>Lesson 1 <span>Finding Fossil Man</span></h4>
+  <div class="en">We can read of things that happened 5,000 years ago in the Near East, where people first learned to write. But there are some parts of the world where even now people cannot write. The only way that they can preserve their history is to recount it as sagas—legends handed down from one generation of storytellers to another. These legends are useful because they can tell us something about migrations of people who lived long ago, but none could write down what they did. Anthropologists wondered where the remote ancestors of the Polynesian peoples now living in the Pacific Islands came from. The sagas of these people explain that some of them came from Indonesia about 2,000 years ago. But the first people who were like ourselves lived so long ago that even their sagas, if they had any, are forgotten. So archaeologists have neither history nor legends to help them to find out where the first 'modern men' came from. Fortunately, however, ancient men made tools of stone, especially flint, because this is easier to shape than other kinds. They may also have used wood and skins, but these have rotted away. Stone does not decay, and so the tools of long ago have remained when even the bones of the men who made them have disappeared without trace.</div>
+  <div class="zh">我们能读到五千年前近东发生的事情，那里的人最先学会了书写。但世界上有些地方至今仍有人不会写字。他们保存历史的唯一方式是把历史当作传奇——由一代代讲故事人口头相传。这些传说有用，因为它们能告诉我们远古民族的迁徙信息，虽然他们没人能把事迹写下来。人类学家想知道如今生活在太平洋群岛的波利尼西亚人的远祖来自何方。他们的传说解释说，其中一些人约两千年前来自印度尼西亚。然而最早的跟我们类似的人生活得太久远了，即使他们有传说也早已被遗忘。因此考古学家既无历史也无传说可依，来找出最早"现代人"的起源。幸运的是，古人制造了石器，特别是燧石，因为它比其他材料更容易塑形。他们也许还用过木头和兽皮，但这些早已腐烂。石头不会朽坏，因此远古的工具保留了下来，而制造它们的人连骨头都消失得无影无踪。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 2 <span>Spare That Spider</span></h4>
+  <div class="en">Why, you may wonder, should spiders be our friends? Because they destroy so many insects, and insects include some of the greatest enemies of the human race. Insects would make it impossible for us to live in the world; they would devour all our crops and kill our flocks and herds, if it were not for the protection we get from insect-eating animals. We owe a lot to the birds and beasts who eat insects but all of them put together kill only a fraction of the number destroyed by spiders. Moreover, unlike some of the other insect eaters, spiders never do the least harm to us or our belongings. Spiders are not insects, as many people think, nor even nearly related to them. One can tell the difference almost at a glance, for a spider always has eight legs and an insect never more than six. How many spiders are engaged in this work on our behalf? One authority on spiders made a census of the spiders in a grass field in the south of England, and he estimated that there were more than 2,250,000 in one acre; that is something like 6,000,000 spiders of different kinds on a football pitch. Spiders are busy for at least half the year in killing insects. It is impossible to make more than the wildest guess at how many they kill, but they are hungry creatures, not content with only three meals a day. It has been estimated that the weight of all the insects destroyed by spiders in Britain in one year would be greater than the total weight of all the human beings in the country.</div>
+  <div class="zh">你也许会纳闷，为什么蜘蛛是我们的朋友？因为它们消灭了那么多昆虫，而昆虫中包括人类的一些最大敌人。如果不是食虫动物的保护，昆虫会让我们无法生存——它们会吞噬庄稼，杀死牛羊。我们很感激吃昆虫的鸟兽，但它们杀死昆虫的总数加起来，也只是蜘蛛杀虫数量的零头。而且，与其他食虫动物不同，蜘蛛从不伤害我们或我们的财物。蜘蛛不是昆虫——很多人误以为如此——甚至与昆虫也没有近亲关系。几乎一眼就能分辨：蜘蛛总是八条腿，而昆虫不超过六条。有多少蜘蛛在做这种对我们有益的事？一位蜘蛛专家在英格兰南部一片草地上进行普查，估计每英亩有超过 225 万只蜘蛛；相当于一个足球场上有大约 600 万只不同种类的蜘蛛。蜘蛛一年中至少有半年在忙着杀虫。它们究竟杀死多少昆虫我们只能瞎猜，但它们是饥饿的生物，不满足于一日三餐。据估计，英国蜘蛛一年内消灭的昆虫总重量，要大于全国所有人的体重之和。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 5 <span>Youth</span></h4>
+  <div class="en">People are always talking about 'the problem of youth'. If there is one—which I take leave to doubt—then it is older people who create it, not the young themselves. Let us get down to fundamentals and agree that the young are after all human beings—people just like their elders. There is only one difference between an old man and a young one: the young man has a glorious future before him and the old one has a splendid future behind him: and maybe that is where the rub is. When I was a teenager, I felt that I was just young and uncertain—that I was a new boy in a huge school, and I would have been very pleased to be regarded as something so interesting as a problem. For one thing, being a problem gives you a certain identity, and that is one of the things the young are busily engaged in seeking. I find young people exciting. They have an air of freedom, and they have not a dreary commitment to mean ambitions or love of comfort. They are not anxious social climbers, and they have no devotion to material things. All this seems to me to link them with life, and the origins of things. It's as if they were in some sense cosmic beings in violent and lovely contrast with us suburban creatures. All that is in my mind when I meet a young person. He may be conceited, ill-mannered, presumptuous or fatuous, but I do not turn for protection to dreary cliches about respect for elders—as if mere age were a reason for respect. I accept that we are equals, and I will argue with him, as an equal, if I think he is wrong.</div>
+  <div class="zh">人们总在谈论"青年问题"。如果确有这个问题——我斗胆怀疑——那也是老年人制造的，不是年轻人自己。让我们回到基本点：年轻人终究是人——和长者一样的人。老人和青年之间只有一个区别：青年有光辉的未来在前，老人有辉煌的过去在后；也许这就是症结所在。我十几岁时，觉得自己只是年轻而无把握——大学校里的新生，如果被看作"问题"这么有趣的东西，我会很高兴。成为"问题"毕竟给了你某种身份认同，而这正是年轻人忙于追求的东西之一。我觉得年轻人令人振奋。他们有一种自由的气息，不囿于庸俗的野心或贪图安逸。他们不是焦虑的攀附者，也不迷恋物质。所有这些在我看来让他们与生命本身和万物之源联系在一起。似乎在某种意义上他们是宇宙生物，与我们这些郊区生物形成了鲜明而可爱的对比。每次见到年轻人，我都这么想。他也许自负、粗鲁、放肆或愚蠢，但我不会用"尊重长者"这种陈词滥调来保护自己——好像年龄本身就成了受尊敬的理由。我承认我们是平等的，如果我认为他错了，我会以平等的身份和他辩论。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 10 <span>Silicon Valley</span></h4>
+  <div class="en">Technology trends may push Silicon Valley back to the future. Carver Mead, a pioneer in integrated circuits and a professor of computer science at the California Institute of Technology, notes there are now workstations that enable engineers to design, test and produce chips right on their desks, much the way an editor creates a newsletter on a Macintosh. As the time and cost of making a chip drop to a few days and a few hundred dollars, engineers may soon be free to let their imaginations soar without being penalized by expensive failures. Mead predicts that inventors will be able to perfect powerful customized chips over a weekend at the office—spawning a new generation of garage start-ups and giving the U.S. a jump on its foreign rivals in getting new products to market fast. 'We've got more garages with smart people,' Mead observes. 'We really thrive on anarchy.' And on Asians. Already, orientals and Asian Americans constitute the majority of the engineering staffs at many Valley firms. And Chinese, Korean, Filipino and Indian engineers are graduating in droves from California's colleges. As the heads of next-generation start-ups, these Asian innovators can draw on customs and languages to forge tighter links with crucial Pacific Rim markets. For instance, Alex Au, a Stanford Ph.D. from Hong Kong, has set up a Taiwan factory to challenge Japan's near lock on the memory-chip market. India-born N. Damodar Reddy's tiny California company reopened an AT&T chip plant in Kansas City last spring with financing from the state of Missouri. Before it becomes a retirement village, Silicon Valley may prove a classroom for building a global business.</div>
+  <div class="zh">技术趋势可能把硅谷推回未来。集成电路先驱、加州理工学院计算机科学教授卡弗·米德指出，现在的工作站让工程师能在桌面上设计、测试和生产芯片，就像编辑在 Macintosh 上编一份通讯一样。随着制造芯片的时间和成本降到几天和几百美元，工程师们很快就能天马行空而不必担心昂贵的失败。米德预言发明家们能在办公室用一个周末完善功能强大的定制芯片——催生新一代车库创业公司，让美国在把产品快速推向市场方面领先外国对手。"我们有更多带聪明人的车库，"米德说，"我们真的是靠无序而繁荣。"也靠亚洲人。在许多硅谷公司，亚裔和亚裔美国人已经占工程师团队的大多数。中国、韩国、菲律宾和印度的工程师正成群从加州各大学毕业。作为下一代创业公司的领导者，这些亚洲创新者可以凭借习俗和语言与关键的环太平洋市场建立更紧密的联系。例如，来自香港的斯坦福博士 Alex Au 已设立了一家台湾工厂，挑战日本在内存芯片市场上的近乎垄断。印度出生的 N. Damodar Reddy 的加州小公司去年春天靠密苏里州的融资，在堪萨斯城重新开了一家 AT&T 芯片厂。硅谷在变成退休养老村之前，也许会被证明是一所建立全球企业的课堂。</div>
+</div>
+
+<div class="nce-passage">
+  <h4>Lesson 29 <span>The Hovercraft</span></h4>
+  <div class="en">Many strange new means of transport have been developed in our century, the strangest of them being perhaps the hovercraft. In 1953, a former electronics engineer in his fifties, Christopher Cockerell, who had turned to boat-building, suggested an idea on which he had been working for many years to the British Government and industrial circles. It was the idea of supporting a craft on a 'pad', or cushion, of low-pressure air, ringed with a curtain of higher pressure air. Ever since, people have had difficulty in deciding whether the craft should be ranged among ships, planes, or land vehicles—for it is something in between a boat and an aircraft. As a shipbuilder, Cockerell was trying to find a solution to the problem of the wave resistance which wastes a good deal of a surface ship's power and limits its speed. His answer was to lift the vessel out of the water by making it ride on a cushion of air, no more than one or two feet thick. This is done by a great number of ring-shaped air jets on the bottom of the craft. It 'flies', therefore, but it cannot fly very high because it rides on a low-pressure air cushion. The first tests on the Solent in 1959 caused a sensation. The hovercraft travelled first over the water, then mounted the beach, climbed up the dunes, and sat down on a road. Later it crossed the Channel, riding smoothly over the waves, which presented no problem. Since that time, various types of hovercraft have appeared and taken up regular service. The hovercraft is particularly useful in large areas with poor communications such as Africa or Australia; it can become a 'flying fruit-bowl', carrying bananas from the plantations to the ports; giant hovercraft liners could span the Atlantic; and the railway of the future may well be the 'hovertrain', riding on its air cushion over a single rail, which it never touches, at speeds up to 300 m.p.h.—the possibilities appear unlimited.</div>
+  <div class="zh">本世纪发展出许多奇特的新型交通工具，其中最为奇特的也许就是气垫船。1953 年，一位年过五旬、已转行造船的前电子工程师克里斯托弗·科克雷尔，向英国政府和工业界提出了一个他研究多年的构想：用一个低压空气"垫"或"衬垫"支撑船体，周围环绕一圈高压空气幕。自那以后人们一直难以决定把它归入船、飞机还是陆地车辆——因为它介于船和飞机之间。作为造船师，科克雷尔试图解决波浪阻力的问题，这种阻力消耗了水面船只大量动力并限制了速度。他的方案是把船身抬出水面，让它骑在一层仅一两英尺厚的气垫上。这是通过船底大量环形喷气口实现的。因此它在"飞"，但飞不高，因为它骑在低压气垫上。1959 年在索伦特海峡的首次试验引起轰动：气垫船先在水面行驶，然后登上沙滩，爬上沙丘，停到公路上。后来它穿越英吉利海峡，平稳地掠过海浪，毫无问题。此后各种类型的气垫船相继出现并投入定期服务。气垫船在交通不便的广阔地区非常有用，比如非洲或澳大利亚；它可以成为"会飞的水果篮"，把香蕉从种植园运到港口；大型气垫船班轮可横跨大西洋；而未来的铁路可能就是"气垫火车"，靠气垫在单轨上行驶——车轮从不接触轨道——时速可达 300 英里——一切似乎皆有可能。</div>
+</div>
+
+  </div>
+</div>
+
+<script>
+// —— 自动为所有成分 span 设置简洁 data-tip ——
+(function(){
+  const tip = {
+    s:  '主语 Subject',
+    v:  '谓语 Verb',
+    o:  '宾语 Object',
+    c:  '补语/表语 Complement',
+    j:  '连词 Conjunction',
+    a:  '助动词/情态 Aux',
+    av: '状语 Adverbial',
+    p:  '介词/短语 Prep'
+  };
+  document.querySelectorAll('.comp').forEach(el => {
+    if (el.dataset.tip) return;
+    const cls = Array.from(el.classList).find(c => tip[c]);
+    if (cls) el.dataset.tip = tip[cls];
+  });
+  document.querySelectorAll('.s:not(.comp), .v:not(.comp), .o:not(.comp), .c:not(.comp), .j:not(.comp), .a:not(.comp), .av:not(.comp), .p:not(.comp)').forEach(el => {
+    const cls = Array.from(el.classList).find(c => tip[c]);
+    if (cls && !el.dataset.tip) {
+      el.dataset.tip = tip[cls];
+      el.classList.add('comp');
+    }
+  });
+})();
+
+function toggleCat(h) { h.parentElement.classList.toggle('open'); }
+function toggleAll(o) {
+  document.querySelectorAll('.category').forEach(c => {
+    if (o) c.classList.add('open'); else c.classList.remove('open');
+  });
+}
+function toggleNceSubs() {
+  const bar = document.getElementById('nce-sub-bar');
+  const btn = document.getElementById('nce-toggle');
+  bar.classList.toggle('show');
+  btn.classList.toggle('active', bar.classList.contains('show'));
+}
+function filterCategory(tag) {
+  document.querySelectorAll('.btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  // 如果点的是子按钮，也点亮"新概念"主按钮
+  if (tag === 'nce2' || tag === 'nce3' || tag === 'nce4') {
+    document.getElementById('nce-toggle').classList.add('active');
+  } else {
+    document.getElementById('nce-sub-bar').classList.remove('show');
+  }
+  document.querySelectorAll('.category').forEach(c => {
+    if (tag === 'all') { c.style.display = ''; return; }
+    c.style.display = (c.dataset.tags || '').includes(tag) ? '' : 'none';
+  });
+}
+document.getElementById('search').addEventListener('input', function(e) {
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.category').forEach(cat => {
+    if (!q) { cat.style.display = ''; return; }
+    cat.style.display = cat.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+  if (q) document.querySelectorAll('.category:not([style*="display: none"])').forEach(c => c.classList.add('open'));
+});
+</script>
+</body>
+</html>
