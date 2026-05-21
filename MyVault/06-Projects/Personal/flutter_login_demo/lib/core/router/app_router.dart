@@ -30,15 +30,16 @@ final _rootNavigatorKey = GlobalKey<NavigatorState>();
 /// 通过 [GoRouterState.extra]——这是一个 deliberately 不序列化的通道，
 /// 适合传递不可变数据对象。[extra] 不会被 URL 编码，所以不会泄露敏感
 /// 信息到浏览器地址栏。
+/// //解释一下
 GoRouter createAppRouter() {
   return GoRouter(
-    navigatorKey: _rootNavigatorKey,
+    navigatorKey: _rootNavigatorKey,// 注
     initialLocation: '/login',
-    redirect: _authGuard,
+    redirect: _authGuard,//
     routes: [
       GoRoute(
         path: '/login',
-        builder: (context, state) => const LoginPage(),
+        builder: (context, state) => const LoginPage()
       ),
       GoRoute(
         path: '/register',

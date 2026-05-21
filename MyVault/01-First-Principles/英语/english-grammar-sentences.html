@@ -40,9 +40,9 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.8;
-    padding: 2rem;
+    padding: 2rem 2rem 2.2rem 2rem;
   }
-  .container { max-width: 1100px; margin: 0 auto; padding-right: 240px; }
+  .container { max-width: 100%; margin: 0 auto; padding: 0 1rem; }
 
   h1 {
     text-align: center;
@@ -129,9 +129,6 @@
   .sidebar.collapsed { width: auto; padding: .4rem .7rem; }
   .sidebar.collapsed h3 { margin:0; font-size:.72rem; }
 
-  @media (max-width: 1400px) {
-    .container { padding-right: 230px; }
-  }
   @media (max-width: 1200px) {
     .sidebar { position:static; width:100%; margin-bottom:1rem; }
     .container { padding-right: 0; }
@@ -210,6 +207,63 @@
     letter-spacing:.01em;
   }
   .comp:hover::after { opacity:1; }
+
+  /* ===== 单词级悬停词典 ===== */
+  .w {
+    cursor: help;
+    border-bottom: 1px dotted #94a3b8;
+    transition: all .15s;
+    position: relative;
+  }
+  .w:hover {
+    background: #fef9c3;
+    border-bottom-color: #eab308;
+    z-index: 10;
+  }
+  .zh {
+    cursor: help;
+    border-bottom: 1px dotted #14b8a6;
+    transition: all .15s;
+    position: relative;
+  }
+  .zh:hover {
+    background: #ccfbf1;
+    border-bottom-color: #0d9488;
+    z-index: 10;
+  }
+  /* JS 浮动词典弹窗 */
+  #wordTip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity .12s;
+    background: #1e293b;
+    color: #f8fafc;
+    padding: .4rem .7rem;
+    border-radius: 8px;
+    font-size: .74rem;
+    font-weight: 500;
+    line-height: 1.5;
+    max-width: 320px;
+    white-space: normal;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+    font-family: -apple-system, 'Segoe UI', 'Noto Sans SC', sans-serif;
+  }
+  #wordTip.show { opacity: 1; }
+  #wordTip .wt-phonetic { color: #94a3b8; font-size: .7rem; margin-bottom: .15rem; }
+  #wordTip .wt-pos { display:inline-block; background:#334155; color:#e2e8f0; padding:0 .3rem; border-radius:3px; font-size:.65rem; font-weight:700; margin-right:.3rem; }
+  #wordTip .wt-def { color: #f1f5f9; }
+  #wordTip .wt-loading { color: #fbbf24; }
+  #wordTip .wt-local { color: #a5f3fc; font-size: .68rem; margin-top: .15rem; padding-top: .15rem; border-top: 1px solid #334155; }
+
+  /* .comp 内的单词 */
+  .comp .w { border-bottom: none; }
+  .comp .w:hover {
+    background: rgba(255,255,255,.5);
+    outline: 1px solid rgba(0,0,0,.15);
+    border-radius: 2px;
+  }
 
   /* 各成分气泡颜色 */
   .s.comp::after  { background:var(--s);    color:#fff; }
@@ -298,12 +352,262 @@
   .search-wrap input:focus { border-color: var(--accent); }
   .search-wrap input::placeholder { color: var(--muted); }
 
+  /* 播放按钮 */
+  .play-btn {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: .82rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+    color: var(--muted);
+    line-height: 1;
+    padding: 0;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .play-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #eff6ff;
+  }
+  .play-btn.playing {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    animation: play-pulse 1.2s ease-in-out infinite;
+  }
+  .play-btn.paused {
+    background: #f59e0b;
+    color: #fff;
+    border-color: #f59e0b;
+  }
+  @keyframes play-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,.35); }
+    50% { box-shadow: 0 0 0 7px rgba(37,99,235,0); }
+  }
+  .en-row {
+    display: flex;
+    align-items: flex-start;
+    gap: .35rem;
+  }
+  .en-row .en { flex: 1; }
+
+  /* 播放全部按钮 */
+  .play-all {
+    display: inline-flex;
+    align-items: center;
+    gap: .2rem;
+    padding: .22rem .65rem;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+    background: #fff;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: .74rem;
+    font-weight: 600;
+    transition: all .15s;
+    vertical-align: middle;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .play-all:hover { background: var(--accent); color: #fff; }
+  .play-all.playing {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+    animation: play-pulse 1.2s ease-in-out infinite;
+  }
+
+  .td-en-cell {
+    display: flex;
+    align-items: flex-start;
+    gap: .25rem;
+  }
+  .td-en-cell .play-btn { margin-top: 0; }
+
+  /* 语音设置 */
+  .hud {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 24px;
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: .65rem;
+    font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 300;
+    letter-spacing: .02em;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(30,41,59,.92);
+    border-top: 1px solid #334155;
+  }
+  .gear-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 1.5rem;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    transition: all .2s;
+    z-index: 200;
+    color: var(--muted);
+  }
+  .gear-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: rotate(30deg);
+  }
+
+  /* 设置弹窗遮罩 */
+  .settings-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,.45);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  .settings-overlay.open { display: flex; }
+
+  .settings-panel {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.8rem;
+    width: 380px;
+    max-width: 92vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 16px 48px rgba(0,0,0,.18);
+    animation: slideUp .25s ease-out;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  .settings-panel h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .settings-close {
+    margin-left: auto;
+    width: 28px; height: 28px;
+    border: none;
+    background: #f1f5f9;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: .9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    transition: all .15s;
+  }
+  .settings-close:hover { background: #e2e8f0; color: var(--text); }
+
+  .setting-group {
+    margin-bottom: 1rem;
+  }
+  .setting-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: .3rem;
+  }
+  .setting-group label .val {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: .76rem;
+    background: #f1f5f9;
+    padding: .1rem .45rem;
+    border-radius: 4px;
+    min-width: 2.8em;
+    text-align: center;
+  }
+  .setting-group input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    outline: none;
+  }
+  .setting-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  }
+  .setting-group select {
+    width: 100%;
+    padding: .45rem .7rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: .82rem;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+  }
+  .setting-group select:focus { border-color: var(--accent); }
+
+  .settings-actions {
+    display: flex;
+    gap: .5rem;
+    margin-top: 1.2rem;
+  }
+  .settings-actions button {
+    flex: 1;
+    padding: .45rem .8rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 600;
+    transition: all .15s;
+  }
+  .settings-actions .btn-test { color: var(--accent); border-color: var(--accent); }
+  .settings-actions .btn-test:hover { background: var(--accent); color: #fff; }
+  .settings-actions .btn-reset { color: var(--muted); }
+  .settings-actions .btn-reset:hover { background: #f1f5f9; }
+
   @media (max-width: 768px) {
     body { padding: .8rem; }
     h1 { font-size: 1.5rem; }
     td { display:block; width:100% !important; padding:.3rem .4rem; }
     .legend { gap:.3rem .6rem; font-size:.72rem; }
     .container { padding-right:0; }
+    .gear-btn { bottom: 1rem; right: 1rem; width: 36px; height: 36px; font-size: 1rem; }
+    .settings-panel { padding: 1.2rem; }
   }
 </style>
 </head>
@@ -312,6 +616,36 @@
 
 <h1>English Grammar · 英语语法必学句子全集</h1>
 <p class="subtitle">覆盖所有核心语法点 · 无重复 · 例句 + 中文 + 结构公式 · 句子成分分色标注</p>
+
+<!-- 语音设置按钮 -->
+<button class="gear-btn" id="gearBtn" title="语音设置">⚙</button>
+
+<!-- 语音设置弹窗 -->
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-panel">
+    <h3>🔊 语音设置 <button class="settings-close" id="settingsClose">✕</button></h3>
+    <div class="setting-group">
+      <label>发音人 <span class="val" id="voiceName"></span></label>
+      <select id="voiceSelect"></select>
+    </div>
+    <div class="setting-group">
+      <label>语速 <span class="val" id="rateVal">0.9</span></label>
+      <input type="range" id="rateSlider" min="0.5" max="1.5" step="0.05" value="0.9">
+    </div>
+    <div class="setting-group">
+      <label>音高 <span class="val" id="pitchVal">1.0</span></label>
+      <input type="range" id="pitchSlider" min="0.5" max="2.0" step="0.05" value="1.0">
+    </div>
+    <div class="setting-group">
+      <label>音量 <span class="val" id="volumeVal">1.0</span></label>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="1.0">
+    </div>
+    <div class="settings-actions">
+      <button class="btn-test" id="btnTest">▶ 试听</button>
+      <button class="btn-reset" id="btnReset">恢复默认</button>
+    </div>
+  </div>
+</div>
 
 <div class="legend">
   <span><span class="leg-dot" style="background:var(--s)"></span>主语</span>
@@ -1090,6 +1424,597 @@
   });
 })();
 
+// ===== 双向词典 + API 实时查询 + 浮动弹窗 =====
+(function(){
+  // —— 英→中 本地词典（常用词快速命中）——
+  var EN_DICT = {
+"the":"art. 这/那","a":"art. 一/一个","an":"art. 一/一个",
+"be":"v. 是/在","am":"v. 是","is":"v. 是","are":"v. 是","was":"v. 是(过去)","were":"v. 是(过去)","been":"v. 是(过分)","being":"v. 是(现分)",
+"have":"v. 有","has":"v. 有(三单)","had":"v. 有(过去)","having":"v. 有(现分)",
+"do":"v. 做","does":"v. 做(三单)","did":"v. 做(过去)","done":"v. 做(过分)","doing":"v. 做(现分)",
+"say":"v. 说","says":"v. 说(三单)","said":"v. 说(过去)","saying":"v. 说(现分)",
+"go":"v. 去","goes":"v. 去(三单)","went":"v. 去(过去)","gone":"v. 去(过分)","going":"v. 去(现分)",
+"make":"v. 制作","makes":"v. 制作(三单)","made":"v. 制作(过去)","making":"v. 制作(现分)",
+"take":"v. 拿","takes":"v. 拿(三单)","took":"v. 拿(过去)","taken":"v. 拿(过分)","taking":"v. 拿(现分)",
+"see":"v. 看见","sees":"v. 看见(三单)","saw":"v. 看见(过去)","seen":"v. 看见(过分)","seeing":"v. 看见(现分)",
+"come":"v. 来","comes":"v. 来(三单)","came":"v. 来(过去)","coming":"v. 来(现分)",
+"know":"v. 知道","knows":"v. 知道(三单)","knew":"v. 知道(过去)","known":"v. 知道(过分)",
+"get":"v. 得到","gets":"v. 得到(三单)","got":"v. 得到(过去)","gotten":"v. 得到(过分)","getting":"v. 得到(现分)",
+"give":"v. 给","gives":"v. 给(三单)","gave":"v. 给(过去)","given":"v. 给(过分)","giving":"v. 给(现分)",
+"find":"v. 发现","finds":"v. 发现(三单)","found":"v. 发现(过去)","finding":"v. 发现(现分)",
+"think":"v. 想","thinks":"v. 想(三单)","thought":"v. 想(过去)","thinking":"v. 想(现分)",
+"tell":"v. 告诉","tells":"v. 告诉(三单)","told":"v. 告诉(过去)","telling":"v. 告诉(现分)",
+"become":"v. 成为","becomes":"v. 成为(三单)","became":"v. 成为(过去)","becoming":"v. 成为(现分)",
+"leave":"v. 离开","leaves":"v. 离开(三单)","left":"v. 离开(过去)","leaving":"v. 离开(现分)",
+"feel":"v. 感觉","feels":"v. 感觉(三单)","felt":"v. 感觉(过去)","feeling":"v. 感觉(现分)",
+"put":"v. 放","puts":"v. 放(三单)","putting":"v. 放(现分)",
+"bring":"v. 带来","brings":"v. 带来(三单)","brought":"v. 带来(过去)","bringing":"v. 带来(现分)",
+"begin":"v. 开始","begins":"v. 开始(三单)","began":"v. 开始(过去)","begun":"v. 开始(过分)","beginning":"v. 开始(现分)",
+"keep":"v. 保持","keeps":"v. 保持(三单)","kept":"v. 保持(过去)","keeping":"v. 保持(现分)",
+"hold":"v. 握/举行","holds":"v. 握(三单)","held":"v. 握(过去)","holding":"v. 握(现分)",
+"write":"v. 写","writes":"v. 写(三单)","wrote":"v. 写(过去)","written":"v. 写(过分)","writing":"v. 写(现分)",
+"stand":"v. 站立","stands":"v. 站(三单)","stood":"v. 站(过去)","standing":"v. 站(现分)",
+"hear":"v. 听见","hears":"v. 听见(三单)","heard":"v. 听见(过去)","hearing":"v. 听见(现分)",
+"let":"v. 让","lets":"v. 让(三单)","letting":"v. 让(现分)",
+"mean":"v. 意思是","means":"v. 意思是(三单)","meant":"v. 意思是(过去)",
+"set":"v. 设置","sets":"v. 设置(三单)","setting":"v. 设置(现分)",
+"meet":"v. 遇见","meets":"v. 遇见(三单)","met":"v. 遇见(过去)","meeting":"v. 遇见(现分)",
+"run":"v. 跑","runs":"v. 跑(三单)","ran":"v. 跑(过去)","running":"v. 跑(现分)",
+"pay":"v. 支付","pays":"v. 支付(三单)","paid":"v. 支付(过去)","paying":"v. 支付(现分)",
+"speak":"v. 说话","speaks":"v. 说话(三单)","spoke":"v. 说话(过去)","spoken":"v. 说话(过分)","speaking":"v. 说话(现分)",
+"read":"v. 读","reads":"v. 读(三单)","reading":"v. 读(现分)",
+"win":"v. 赢","wins":"v. 赢(三单)","won":"v. 赢(过去)","winning":"v. 赢(现分)",
+"show":"v. 展示","shows":"v. 展示(三单)","showed":"v. 展示(过去)","shown":"v. 展示(过分)","showing":"v. 展示(现分)",
+"try":"v. 尝试","tries":"v. 尝试(三单)","tried":"v. 尝试(过去)","trying":"v. 尝试(现分)",
+"ask":"v. 问","asks":"v. 问(三单)","asked":"v. 问(过去)","asking":"v. 问(现分)",
+"need":"v. 需要","needs":"v. 需要(三单)","needed":"v. 需要(过去)","needing":"v. 需要(现分)",
+"want":"v. 想要","wants":"v. 想要(三单)","wanted":"v. 想要(过去)","wanting":"v. 想要(现分)",
+"look":"v. 看","looks":"v. 看(三单)","looked":"v. 看(过去)","looking":"v. 看(现分)",
+"use":"v. 使用","uses":"v. 使用(三单)","used":"v. 使用(过去)","using":"v. 使用(现分)",
+"work":"v./n. 工作","works":"v. 工作(三单)","worked":"v. 工作(过去)","working":"v. 工作(现分)",
+"call":"v. 叫/打电话","calls":"v. 叫(三单)","called":"v. 叫(过去)","calling":"v. 叫(现分)",
+"turn":"v. 转","turns":"v. 转(三单)","turned":"v. 转(过去)","turning":"v. 转(现分)",
+"help":"v./n. 帮助","helps":"v. 帮助(三单)","helped":"v. 帮助(过去)","helping":"v. 帮助(现分)",
+"live":"v. 住/生活","lives":"v. 住(三单)","lived":"v. 住(过去)","living":"v. 住(现分)",
+"move":"v. 移动","moves":"v. 移动(三单)","moved":"v. 移动(过去)","moving":"v. 移动(现分)",
+"like":"v./prep. 喜欢/像","likes":"v. 喜欢(三单)","liked":"v. 喜欢(过去)",
+"believe":"v. 相信","believes":"v. 相信(三单)","believed":"v. 相信(过去)","believing":"v. 相信(现分)",
+"happen":"v. 发生","happens":"v. 发生(三单)","happened":"v. 发生(过去)","happening":"v. 发生(现分)",
+"seem":"v. 似乎","seems":"v. 似乎(三单)","seemed":"v. 似乎(过去)",
+"play":"v. 玩/播放","plays":"v. 玩(三单)","played":"v. 玩(过去)","playing":"v. 玩(现分)",
+"talk":"v. 谈话","talks":"v. 谈话(三单)","talked":"v. 谈话(过去)","talking":"v. 谈话(现分)",
+"start":"v. 开始","starts":"v. 开始(三单)","started":"v. 开始(过去)","starting":"v. 开始(现分)",
+"stop":"v. 停止","stops":"v. 停止(三单)","stopped":"v. 停止(过去)","stopping":"v. 停止(现分)",
+"open":"v. 打开","opens":"v. 打开(三单)","opened":"v. 打开(过去)","opening":"v. 打开(现分)",
+"close":"v. 关","closes":"v. 关(三单)","closed":"v. 关(过去)","closing":"v. 关(现分)",
+"walk":"v. 走","walks":"v. 走(三单)","walked":"v. 走(过去)","walking":"v. 走(现分)",
+"learn":"v. 学习","learns":"v. 学习(三单)","learned":"v. 学习(过去)","learning":"v. 学习(现分)",
+"change":"v. 改变","changes":"v. 改变(三单)","changed":"v. 改变(过去)","changing":"v. 改变(现分)",
+"watch":"v. 观看","watches":"v. 观看(三单)","watched":"v. 观看(过去)","watching":"v. 观看(现分)",
+"follow":"v. 跟随","follows":"v. 跟随(三单)","followed":"v. 跟随(过去)","following":"v. 跟随(现分)",
+"eat":"v. 吃","eats":"v. 吃(三单)","ate":"v. 吃(过去)","eaten":"v. 吃(过分)","eating":"v. 吃(现分)",
+"drink":"v. 喝","drinks":"v. 喝(三单)","drank":"v. 喝(过去)","drunk":"v. 喝(过分)","drinking":"v. 喝(现分)",
+"sit":"v. 坐","sits":"v. 坐(三单)","sat":"v. 坐(过去)","sitting":"v. 坐(现分)",
+"sell":"v. 卖","sells":"v. 卖(三单)","sold":"v. 卖(过去)","selling":"v. 卖(现分)",
+"buy":"v. 买","buys":"v. 买(三单)","bought":"v. 买(过去)","buying":"v. 买(现分)",
+"catch":"v. 抓住","catches":"v. 抓住(三单)","caught":"v. 抓住(过去)","catching":"v. 抓住(现分)",
+"teach":"v. 教","teaches":"v. 教(三单)","taught":"v. 教(过去)","teaching":"v. 教(现分)",
+"send":"v. 发送","sends":"v. 发送(三单)","sent":"v. 发送(过去)","sending":"v. 发送(现分)",
+"build":"v. 建造","builds":"v. 建造(三单)","built":"v. 建造(过去)","building":"v. 建造(现分)",
+"fall":"v. 落下","falls":"v. 落下(三单)","fell":"v. 落下(过去)","fallen":"v. 落下(过分)","falling":"v. 落下(现分)",
+"cut":"v. 切","cuts":"v. 切(三单)","cutting":"v. 切(现分)",
+"grow":"v. 生长","grows":"v. 生长(三单)","grew":"v. 生长(过去)","grown":"v. 生长(过分)","growing":"v. 生长(现分)",
+"draw":"v. 画","draws":"v. 画(三单)","drew":"v. 画(过去)","drawn":"v. 画(过分)","drawing":"v. 画(现分)",
+"lose":"v. 失去","loses":"v. 失去(三单)","lost":"v. 失去(过去)","losing":"v. 失去(现分)",
+"choose":"v. 选择","chooses":"v. 选择(三单)","chose":"v. 选择(过去)","chosen":"v. 选择(过分)","choosing":"v. 选择(现分)",
+"lead":"v. 带领","leads":"v. 带领(三单)","led":"v. 带领(过去)","leading":"v. 带领(现分)",
+"understand":"v. 理解","understands":"v. 理解(三单)","understood":"v. 理解(过去)",
+"break":"v. 打破","breaks":"v. 打破(三单)","broke":"v. 打破(过去)","broken":"v. 打破(过分)","breaking":"v. 打破(现分)",
+"spend":"v. 花费","spends":"v. 花费(三单)","spent":"v. 花费(过去)","spending":"v. 花费(现分)",
+"agree":"v. 同意","agrees":"v. 同意(三单)","agreed":"v. 同意(过去)",
+"allow":"v. 允许","allows":"v. 允许(三单)","allowed":"v. 允许(过去)","allowing":"v. 允许(现分)",
+"answer":"v./n. 回答","answers":"v. 回答(三单)","answered":"v. 回答(过去)","answering":"v. 回答(现分)",
+"appear":"v. 出现","appears":"v. 出现(三单)","appeared":"v. 出现(过去)","appearing":"v. 出现(现分)",
+"arrive":"v. 到达","arrives":"v. 到达(三单)","arrived":"v. 到达(过去)","arriving":"v. 到达(现分)",
+"i":"pron. 我","you":"pron. 你/你们","he":"pron. 他","she":"pron. 她","it":"pron. 它","we":"pron. 我们","they":"pron. 他们",
+"my":"adj. 我的","your":"adj. 你的","his":"adj. 他的","her":"adj. 她的","its":"adj. 它的","our":"adj. 我们的","their":"adj. 他们的",
+"me":"pron. 我(宾)","him":"pron. 他(宾)","us":"pron. 我们(宾)","them":"pron. 他们(宾)",
+"this":"pron./adj. 这个","that":"pron./adj. 那个","these":"pron./adj. 这些","those":"pron./adj. 那些",
+"and":"conj. 和","or":"conj. 或者","but":"conj. 但是","so":"conj./adv. 所以/如此","if":"conj. 如果","because":"conj. 因为",
+"when":"adv./conj. 何时/当…时","where":"adv./conj. 哪里","who":"pron. 谁","whom":"pron. 谁(宾)","whose":"pron. 谁的","which":"pron./adj. 哪个","what":"pron./adj. 什么",
+"how":"adv. 怎样","why":"adv. 为什么",
+"in":"prep. 在…里","on":"prep. 在…上","at":"prep. 在","to":"prep. 到/向","for":"prep. 为了","from":"prep. 从","of":"prep. …的","with":"prep. 和/用","without":"prep. 没有","by":"prep. 通过/被",
+"about":"prep. 关于","between":"prep. 在…之间","through":"prep. 通过","over":"prep. 在…上方","under":"prep. 在…下方",
+"up":"adv./prep. 向上","down":"adv./prep. 向下","out":"adv. 出/外","off":"adv./prep. 离开","back":"adv./n. 回/背部",
+"no":"adv./adj. 不/没有","not":"adv. 不","never":"adv. 从不","always":"adv. 总是","often":"adv. 经常","sometimes":"adv. 有时",
+"now":"adv. 现在","then":"adv. 那么/然后","here":"adv. 这里","there":"adv. 那里",
+"very":"adv. 非常","more":"adv./adj. 更多","most":"adv./adj. 最多","much":"adj./adv. 很多","many":"adj. 许多","some":"adj. 一些","any":"adj. 任何",
+"all":"adj./adv. 全部","both":"adj./pron. 两者","each":"adj./pron. 每个","every":"adj. 每个","few":"adj. 少","little":"adj. 小/少",
+"good":"adj. 好","bad":"adj. 坏","new":"adj. 新","old":"adj. 老/旧","big":"adj. 大","small":"adj. 小","high":"adj. 高","low":"adj. 低",
+"first":"adj./adv. 第一","last":"adj./adv. 最后","next":"adj./adv. 下一个","same":"adj. 同样的","different":"adj. 不同的",
+"right":"adj./adv. 正确/右边","left":"adj./adv. 左边","long":"adj. 长","short":"adj. 短","young":"adj. 年轻","great":"adj. 伟大",
+"just":"adv. 刚刚/只是","only":"adv./adj. 只有/唯一","also":"adv. 也","too":"adv. 也/太","well":"adv./adj. 好/健康",
+"even":"adv. 甚至","still":"adv. 仍然",
+"can":"aux. 能够","could":"aux. 能够(过去)","will":"aux. 将","would":"aux. 将(过去)","shall":"aux. 应当","should":"aux. 应该",
+"may":"aux. 可能","might":"aux. 可能(过去)","must":"aux. 必须","ought":"aux. 应该",
+"man":"n. 男人","woman":"n. 女人","child":"n. 孩子","people":"n. 人们","person":"n. 人",
+"time":"n. 时间","day":"n. 天/日","night":"n. 夜晚","week":"n. 周","month":"n. 月","year":"n. 年",
+"world":"n. 世界","life":"n. 生活/生命","way":"n. 路/方式","thing":"n. 东西/事情","part":"n. 部分","place":"n. 地方",
+"end":"n./v. 结束","hand":"n./v. 手","eye":"n. 眼睛","face":"n./v. 脸/面对","head":"n. 头","number":"n. 数字",
+"one":"num./pron. 一","two":"num. 二","three":"num. 三","four":"num. 四","five":"num. 五","six":"num. 六",
+"water":"n./v. 水","air":"n. 空气","fire":"n./v. 火","earth":"n. 地球/土",
+"book":"n. 书","word":"n. 词","name":"n./v. 名字","friend":"n. 朋友","family":"n. 家庭",
+"money":"n. 钱","home":"n./adv. 家","car":"n. 汽车","school":"n. 学校","door":"n. 门",
+"love":"v./n. 爱","hate":"v. 讨厌","happy":"adj. 快乐","sad":"adj. 悲伤","angry":"adj. 生气",
+"beautiful":"adj. 美丽","ugly":"adj. 丑","simple":"adj. 简单","hard":"adj./adv. 困难/努力",
+"true":"adj. 真实","false":"adj. 虚假","real":"adj. 真的",
+"important":"adj. 重要","possible":"adj. 可能的","necessary":"adj. 必要的",
+  };
+
+  // —— 不规则动词 → 原形 ——
+  var IRREGULAR = {
+"was":"be","were":"be","been":"be","being":"be","am":"be","is":"are",
+"had":"have","has":"have","having":"have",
+"did":"do","done":"do","does":"do","doing":"do",
+"said":"say","says":"say","saying":"say",
+"went":"go","gone":"go","goes":"go","going":"go",
+"made":"make","makes":"make","making":"make",
+"took":"take","taken":"take","takes":"take","taking":"take",
+"seen":"see","sees":"see","saw":"see","seeing":"see",
+"came":"come","comes":"come","coming":"come",
+"knew":"know","known":"know","knows":"know",
+"got":"get","gotten":"get","gets":"get","getting":"get",
+"gave":"give","given":"give","gives":"give","giving":"give",
+"found":"find","finds":"find","finding":"find",
+"thought":"think","thinks":"think","thinking":"think",
+"told":"tell","tells":"tell","telling":"tell",
+"became":"become","becomes":"become","becoming":"become",
+"left":"leave","leaves":"leave","leaving":"leave",
+"felt":"feel","feels":"feel","feeling":"feel",
+"put":"put","puts":"put","putting":"put",
+"brought":"bring","brings":"bring","bringing":"bring",
+"began":"begin","begun":"begin","begins":"begin","beginning":"begin",
+"kept":"keep","keeps":"keep","keeping":"keep",
+"held":"hold","holds":"hold","holding":"hold",
+"wrote":"write","written":"write","writes":"write","writing":"write",
+"stood":"stand","stands":"stand","standing":"stand",
+"heard":"hear","hears":"hear","hearing":"hear",
+"meant":"mean","means":"mean",
+"met":"meet","meets":"meet","meeting":"meet",
+"ran":"run","runs":"run","running":"run",
+"paid":"pay","pays":"pay","paying":"pay",
+"spoke":"speak","spoken":"speak","speaks":"speak","speaking":"speak",
+"read":"read","reads":"read","reading":"read",
+"ate":"eat","eaten":"eat","eats":"eat","eating":"eat",
+"drank":"drink","drunk":"drink","drinks":"drink","drinking":"drink",
+"sold":"sell","sells":"sell","selling":"sell",
+"bought":"buy","buys":"buy","buying":"buy",
+"caught":"catch","catches":"catch","catching":"catch",
+"taught":"teach","teaches":"teach","teaching":"teach",
+"sent":"send","sends":"send","sending":"send",
+"built":"build","builds":"build","building":"build",
+"fell":"fall","fallen":"fall","falls":"fall","falling":"fall",
+"grew":"grow","grown":"grow","grows":"grow","growing":"grow",
+"drew":"draw","drawn":"draw","draws":"draw","drawing":"draw",
+"lost":"lose","loses":"lose","losing":"lose",
+"chose":"choose","chosen":"choose","chooses":"choose","choosing":"choose",
+"led":"lead","leads":"lead","leading":"lead",
+"understood":"understand","understands":"understand",
+"broke":"break","broken":"break","breaks":"break","breaking":"break",
+"spent":"spend","spends":"spend","spending":"spend",
+"flew":"fly","flown":"fly","flies":"fly","flying":"fly",
+"forgot":"forget","forgotten":"forget","forgets":"forget","forgetting":"forget",
+"rose":"rise","risen":"rise","rises":"rise","rising":"rise",
+"sang":"sing","sung":"sing","sings":"sing","singing":"sing",
+"slept":"sleep","sleeps":"sleep","sleeping":"sleep",
+"threw":"throw","thrown":"throw","throws":"throw","throwing":"throw",
+"woke":"wake","woken":"wake","wakes":"wake","waking":"wake",
+"wore":"wear","worn":"wear","wears":"wear","wearing":"wear",
+"sank":"sink","sunk":"sink","sinks":"sink","sinking":"sink",
+"shook":"shake","shaken":"shake","shakes":"shake","shaking":"shake",
+"shot":"shoot","shoots":"shoot","shooting":"shoot",
+"shut":"shut","shuts":"shut","shutting":"shut",
+"hung":"hang","hangs":"hang","hanging":"hang",
+"hid":"hide","hidden":"hide","hides":"hide","hiding":"hide",
+"rode":"ride","ridden":"ride","rides":"ride","riding":"ride",
+"drove":"drive","driven":"drive","drives":"drive","driving":"drive",
+"swam":"swim","swum":"swim","swims":"swim","swimming":"swim",
+"blew":"blow","blown":"blow","blows":"blow","blowing":"blow",
+"bit":"bite","bitten":"bite","bites":"bite","biting":"bite",
+"struck":"strike","strikes":"strike","striking":"strike",
+"hurt":"hurt","hurts":"hurt","hurting":"hurt",
+"cost":"cost","costs":"cost","costing":"cost",
+"fit":"fit","fits":"fit","fitting":"fit",
+"burst":"burst","bursts":"burst","bursting":"burst",
+"spread":"spread","spreads":"spread","spreading":"spread",
+"split":"split","splits":"split","splitting":"split",
+"won":"win","wins":"win","winning":"win",
+"shown":"show","shows":"show","showed":"show","showing":"show",
+  };
+
+  // —— 中→英 本地词典 ——
+  var ZH_DICT = {
+"我":"I / me","你":"you","他":"he / him","她":"she / her","它":"it","我们":"we / us","你们":"you (pl.)","他们":"they / them","她们":"they / them (f.)",
+"我的":"my / mine","你的":"your / yours","他的":"his","她的":"her / hers","它的":"its","我们的":"our / ours","他们的":"their / theirs",
+"这":"this","那":"that","这些":"these","那些":"those",
+"是":"be / is / am / are","有":"have / has / there is","在":"at / in / on / be at","不":"no / not","没":"no / not / have not",
+"很":"very","会":"can / will / able to","能":"can / able to","可以":"can / may / allowed to","要":"want / will / need to","想":"think / want / would like",
+"说":"say / speak","看":"look / see / watch","去":"go","来":"come","做":"do / make","用":"use / with","给":"give / for","让":"let / make / allow",
+"为":"for / because of","从":"from / since","到":"to / arrive","和":"and / with","的":"of / ~'s","了":"(past particle)","着":"(continuous)","过":"(past experience)",
+"就":"just / then","也":"also / too","都":"all / both","还":"still / also / yet","只":"only","最":"most / -est","很":"very","更":"more / -er","比":"than / compare",
+"把":"(object marker)","被":"by / (passive)","吗":"(question)","呢":"(question)","吧":"(suggestion)","啊":"(exclamation)",
+"上":"up / above / on","下":"down / under / below","里":"in / inside","外":"out / outside","前":"front / before","后":"back / after",
+"现在":"now","然后":"then","这里":"here","那里":"there","今天":"today","明天":"tomorrow","昨天":"yesterday",
+"为什么":"why","什么":"what","谁":"who","哪里":"where","什么时候":"when","怎么":"how","多少":"how many / how much",
+"一":"one","二":"two","三":"three","四":"four","五":"five","六":"six","七":"seven","八":"eight","九":"nine","十":"ten",
+"时间":"time","天":"day / sky","年":"year","月":"month / moon","日":"day / sun","周":"week",
+"人":"person / people","男人":"man","女人":"woman","孩子":"child","朋友":"friend","家庭":"family",
+"东西":"thing","地方":"place","方式":"way / method","名字":"name","话":"word / speech",
+"好":"good / well","坏":"bad","大":"big / large","小":"small","新":"new","旧":"old","高":"high / tall","低":"low",
+"快":"fast / quick","慢":"slow","多":"many / much","少":"few / little","长":"long","短":"short",
+"对":"correct / right / to","错":"wrong","真":"true / real","假":"false / fake",
+"喜欢":"like / enjoy","爱":"love","恨":"hate","高兴":"happy / glad","难过":"sad","生气":"angry",
+"觉得":"feel / think","知道":"know","明白":"understand","记得":"remember","忘记":"forget","相信":"believe",
+"说":"say / speak / talk","问":"ask","回答":"answer","告诉":"tell","叫":"call / shout",
+"开始":"start / begin","结束":"end / finish","打开":"open","关闭":"close / shut",
+"工作":"work / job","学习":"study / learn","生活":"life / live","帮助":"help","使用":"use","改变":"change",
+"因为":"because","所以":"so / therefore","但是":"but / however","虽然":"although","如果":"if","或者":"or",
+"但是":"but","而且":"and / moreover","然后":"then / afterwards","因为":"because","所以":"so / therefore",
+"重要":"important","可能":"possible / maybe","必要":"necessary","简单":"simple / easy","困难":"difficult / hard",
+"每":"every / each","全":"all / whole","另":"other / another","同样":"same",
+"水":"water","火":"fire","空气":"air","地球":"earth","世界":"world",
+"书":"book","字":"word / character","门":"door","车":"car / vehicle","家":"home / family","学校":"school",
+"钱":"money","颜色":"color","声音":"sound",
+"主语":"subject","谓语":"predicate","宾语":"object","表语":"complement","定语":"attribute","状语":"adverbial","补语":"complement",
+"时态":"tense","语态":"voice","句子":"sentence","词性":"part of speech","名词":"noun","动词":"verb","形容词":"adjective","副词":"adverb",
+"代词":"pronoun","介词":"preposition","连词":"conjunction","冠词":"article","感叹词":"interjection",
+"过去":"past","现在":"present","将来":"future","完成":"perfect","进行":"continuous","一般":"simple",
+"主动":"active","被动":"passive","肯定":"affirmative","否定":"negative","疑问":"interrogative",
+"翻译":"translate / translation","意思":"meaning","例如":"for example","注意":"note / pay attention",
+"练习":"practice / exercise","答案":"answer","问题":"question / problem",
+  };
+
+  // —— POS 中英映射 ——
+  var POS_MAP = {
+    "noun":"名词","verb":"动词","adjective":"形容词","adverb":"副词",
+    "pronoun":"代词","preposition":"介词","conjunction":"连词",
+    "interjection":"感叹词","article":"冠词","numeral":"数词",
+    "auxiliary":"助动词","modal":"情态动词","determiner":"限定词",
+    "particle":"小品词","abbreviation":"缩写","idiom":"习语"
+  };
+
+  // —— 缓存 ——
+  var EN_CACHE_KEY = 'eng-dict-en';
+  var ZH_CACHE_KEY = 'eng-dict-zh';
+  var enCache = {};
+  var zhCache = {};
+  try {
+    var raw1 = localStorage.getItem(EN_CACHE_KEY);
+    if (raw1) enCache = JSON.parse(raw1);
+  } catch(e) {}
+  try {
+    var raw2 = localStorage.getItem(ZH_CACHE_KEY);
+    if (raw2) zhCache = JSON.parse(raw2);
+  } catch(e) {}
+
+  function saveCache(key, cache) {
+    try {
+      var keys = Object.keys(cache);
+      if (keys.length > 500) {
+        var oldest = keys.slice(0, keys.length - 400);
+        oldest.forEach(function(k) { delete cache[k]; });
+      }
+      localStorage.setItem(key, JSON.stringify(cache));
+    } catch(e) {}
+  }
+
+  // —— 英文：词形还原 + 本地查询 ——
+  function lookupEn(raw) {
+    var lower = raw.toLowerCase().replace(/[.,!?;:'\")}\]>]+$/,'').replace(/^[\[<('\"{]+/,'');
+    if (!lower || lower.length < 2) return null;
+    if (/^[0-9.,:;!?%$£€¥#@&*()\[\]{}<>+\-=\/\\|~`^_]+$/.test(lower)) return null;
+    if (EN_DICT[lower]) return EN_DICT[lower];
+    if (IRREGULAR[lower]) {
+      var base = IRREGULAR[lower];
+      var be = EN_DICT[base];
+      if (be) return be + ' ← ' + base;
+    }
+    if (lower.length > 5 && lower.slice(-3) === 'ing') {
+      var s = lower.slice(0, -3);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 现分';
+      if (EN_DICT[s + 'e']) return EN_DICT[s + 'e'] + ' · 现分';
+    }
+    if (lower.length > 4 && lower.slice(-2) === 'ed') {
+      var s = lower.slice(0, -2);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 过去式';
+      if (EN_DICT[s + 'e']) return EN_DICT[s + 'e'] + ' · 过去式';
+      if (s.slice(-1) === 'i' && EN_DICT[s.slice(0,-1) + 'y']) return EN_DICT[s.slice(0,-1) + 'y'] + ' · 过去式';
+    }
+    if (lower.length > 3 && lower.slice(-1) === 's' && lower.slice(-2) !== 'ss') {
+      var s = lower.slice(0, -1);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 三单';
+    }
+    if (lower.length > 4 && lower.slice(-2) === 'es') {
+      var s = lower.slice(0, -2);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 三单';
+    }
+    if (lower.length > 5 && lower.slice(-2) === 'ly') {
+      var s = lower.slice(0, -2);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 副词';
+      if (s.slice(-1) === 'i' && EN_DICT[s.slice(0,-1) + 'y']) return EN_DICT[s.slice(0,-1) + 'y'] + ' · 副词';
+    }
+    if (lower.length > 4 && lower.slice(-2) === 'er') {
+      var s = lower.slice(0, -2);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 比较级';
+      if (EN_DICT[s + 'e']) return EN_DICT[s + 'e'] + ' · 比较级';
+    }
+    if (lower.length > 5 && lower.slice(-3) === 'est') {
+      var s = lower.slice(0, -3);
+      if (EN_DICT[s]) return EN_DICT[s] + ' · 最高级';
+      if (EN_DICT[s + 'e']) return EN_DICT[s + 'e'] + ' · 最高级';
+    }
+    return null;
+  }
+
+  // —— 中文：本地查询 ——
+  function lookupZh(raw) {
+    var clean = raw.trim();
+    if (!clean || clean.length < 1) return null;
+    if (ZH_DICT[clean]) return ZH_DICT[clean];
+    // 逐步缩短查找
+    for (var len = clean.length; len >= 1; len--) {
+      var sub = clean.substring(0, len);
+      if (ZH_DICT[sub]) {
+        var rest = clean.substring(len);
+        var result = ZH_DICT[sub];
+        if (rest && ZH_DICT[rest]) result += ' ; ' + ZH_DICT[rest];
+        return result;
+      }
+    }
+    return null;
+  }
+
+  // —— 浮动弹窗 ——
+  var tipEl = document.createElement('div');
+  tipEl.id = 'wordTip';
+  document.body.appendChild(tipEl);
+  var tipTarget = null;
+  var tipTimer = null;
+
+  function showTip(el, html) {
+    tipTarget = el;
+    tipEl.innerHTML = html;
+    tipEl.classList.add('show');
+    positionTip();
+  }
+
+  function hideTip() {
+    tipEl.classList.remove('show');
+    tipTarget = null;
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = null; }
+  }
+
+  function positionTip() {
+    if (!tipTarget) return;
+    var r = tipTarget.getBoundingClientRect();
+    var top = r.top - tipEl.offsetHeight - 6;
+    var left = r.left + r.width / 2 - tipEl.offsetWidth / 2;
+    if (top < 4) top = r.bottom + 6;
+    if (left < 4) left = 4;
+    if (left + tipEl.offsetWidth > window.innerWidth - 4) left = window.innerWidth - tipEl.offsetWidth - 4;
+    tipEl.style.top = top + 'px';
+    tipEl.style.left = left + 'px';
+  }
+
+  // —— 英→中 API (Free Dictionary) ——
+  function fetchEnWordInfo(word, el) {
+    var clean = word.toLowerCase().replace(/[.,!?;:'\")}\]>]+$/,'').replace(/^[\[<('\"{]+/,'');
+    if (enCache.hasOwnProperty(clean)) {
+      renderEnTip(el, clean, enCache[clean]);
+      return;
+    }
+    showTip(el, '<span class="wt-loading">查询中…</span>');
+    var url = 'https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(clean);
+    fetch(url)
+      .then(function(r) {
+        if (!r.ok) throw new Error('not found');
+        return r.json();
+      })
+      .then(function(data) {
+        var info = parseEnDictResult(data);
+        enCache[clean] = info;
+        saveCache(EN_CACHE_KEY, enCache);
+        if (tipTarget === el) renderEnTip(el, clean, info);
+      })
+      .catch(function() {
+        enCache[clean] = null;
+        saveCache(EN_CACHE_KEY, enCache);
+        if (tipTarget === el) showTip(el, '<span class="wt-def">未找到释义</span>');
+      });
+  }
+
+  function parseEnDictResult(data) {
+    if (!data || !data.length) return null;
+    var entry = data[0];
+    var info = { phonetic: entry.phonetic || '', meanings: [] };
+    (entry.meanings || []).forEach(function(m) {
+      var posEn = m.partOfSpeech || '';
+      var posZh = POS_MAP[posEn] || posEn;
+      (m.definitions || []).forEach(function(d) {
+        info.meanings.push({ posEn: posEn, posZh: posZh, def: d.definition, example: d.example || '' });
+      });
+    });
+    return info;
+  }
+
+  function renderEnTip(el, word, info) {
+    if (!info) { showTip(el, '<span class="wt-def">未找到</span>'); return; }
+    var html = '';
+    if (info.phonetic) html += '<div class="wt-phonetic">' + escHtml(info.phonetic) + '</div>';
+    if (info.meanings && info.meanings.length) {
+      var shown = 0;
+      info.meanings.forEach(function(m) {
+        if (shown >= 2) return;
+        var posLabel = m.posZh || m.posEn;
+        html += '<div style="margin-bottom:.15rem"><span class="wt-pos">' + escHtml(posLabel) + '</span> <span class="wt-def">' + escHtml(m.def) + '</span></div>';
+        if (m.example) html += '<div style="color:#94a3b8;font-size:.65rem;margin-bottom:.15rem">例: ' + escHtml(m.example) + '</div>';
+        shown++;
+      });
+    }
+    var local = lookupEn(word);
+    if (local) html += '<div class="wt-local">本地: ' + escHtml(local) + '</div>';
+    if (!html) html = '<span class="wt-def">未找到</span>';
+    showTip(el, html);
+  }
+
+  // —— 中→英 API (MyMemory 翻译) ——
+  function fetchZhWordInfo(word, el) {
+    var clean = word.trim();
+    if (zhCache.hasOwnProperty(clean)) {
+      renderZhTip(el, clean, zhCache[clean]);
+      return;
+    }
+    showTip(el, '<span class="wt-loading">翻译中…</span>');
+    var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=zh|en&de=yourname@test.com';
+    fetch(url)
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var translated = (data.responseData && data.responseData.translatedText) ? data.responseData.translatedText : '';
+        zhCache[clean] = translated;
+        saveCache(ZH_CACHE_KEY, zhCache);
+        if (tipTarget === el) renderZhTip(el, clean, translated);
+      })
+      .catch(function() {
+        zhCache[clean] = '';
+        saveCache(ZH_CACHE_KEY, zhCache);
+        if (tipTarget === el) showTip(el, '<span class="wt-def">翻译失败</span>');
+      });
+  }
+
+  function renderZhTip(el, word, translated) {
+    var html = '<div style="color:#5eead4;font-size:.65rem;margin-bottom:.15rem">中文 → English</div>';
+    if (translated) {
+      html += '<div class="wt-def" style="font-size:.85rem;font-weight:600">' + escHtml(translated) + '</div>';
+    }
+    var local = lookupZh(word);
+    if (local && local !== translated) {
+      html += '<div class="wt-local">本地: ' + escHtml(local) + '</div>';
+    }
+    if (!translated && !local) {
+      html = '<span class="wt-def">未找到翻译</span>';
+    }
+    showTip(el, html);
+  }
+
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  // —— 悬停事件（委托） ——
+  document.addEventListener('mouseover', function(e) {
+    var el = e.target;
+    var isEn = el.classList && el.classList.contains('w');
+    var isZh = el.classList && el.classList.contains('zh');
+    if (!isEn && !isZh) return;
+    if (tipTarget === el) return;
+    if (tipTimer) clearTimeout(tipTimer);
+
+    tipTimer = setTimeout(function() {
+      if (isEn) {
+        var word = el.getAttribute('data-w') || el.textContent.trim();
+        var clean = word.toLowerCase().replace(/[.,!?;:'\")}\]>]+$/,'').replace(/^[\[<('\"{]+/,'');
+        if (enCache.hasOwnProperty(clean)) {
+          renderEnTip(el, clean, enCache[clean]);
+          return;
+        }
+        var local = lookupEn(word);
+        if (local) {
+          showTip(el, '<span class="wt-def">' + escHtml(local) + '</span>');
+          return;
+        }
+        fetchEnWordInfo(word, el);
+      } else {
+        var word = el.getAttribute('data-zh') || el.textContent.trim();
+        if (zhCache.hasOwnProperty(word)) {
+          renderZhTip(el, word, zhCache[word]);
+          return;
+        }
+        var local = lookupZh(word);
+        if (local) {
+          showTip(el, '<div style="color:#5eead4;font-size:.65rem;margin-bottom:.15rem">中文 → English</div><div class="wt-def" style="font-size:.85rem;font-weight:600">' + escHtml(local) + '</div>');
+          return;
+        }
+        fetchZhWordInfo(word, el);
+      }
+    }, 80);
+  }, true);
+
+  document.addEventListener('mouseout', function(e) {
+    var el = e.target;
+    if (!el.classList || (!el.classList.contains('w') && !el.classList.contains('zh'))) return;
+    if (tipTimer) clearTimeout(tipTimer);
+    hideTip();
+  }, true);
+
+  // 滚动时重定位
+  window.addEventListener('scroll', function() {
+    if (tipTarget) positionTip();
+  }, { passive: true });
+
+  // —— 单词包裹处理 ——
+  var EN_RE = /([a-zA-Z]+(?:'[a-zA-Z]+)?(?:-[a-zA-Z]+)*)|([^a-zA-Z一-鿿㐀-䶿]+)|([一-鿿㐀-䶿]+)/g;
+
+  function processContainer(root) {
+    root.normalize();
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        var p = node.parentElement;
+        while (p && p !== root) {
+          if (p.classList.contains('comp')) return NodeFilter.FILTER_REJECT;
+          if (p.classList.contains('w')) return NodeFilter.FILTER_REJECT;
+          if (p.classList.contains('zh')) return NodeFilter.FILTER_REJECT;
+          p = p.parentElement;
+        }
+        return node.textContent.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(function(tn) {
+      var tokens = [];
+      var m;
+      var txt = tn.textContent;
+      EN_RE.lastIndex = 0;
+      while ((m = EN_RE.exec(txt)) !== null) {
+        if (m[1] !== undefined) tokens.push({text: m[1], type: 'en'});
+        else if (m[3] !== undefined) tokens.push({text: m[3], type: 'zh'});
+        else if (m[2] !== undefined) tokens.push({text: m[2], type: 'other'});
+      }
+      if (!tokens.length) return;
+      var frag = document.createDocumentFragment();
+      tokens.forEach(function(tk) {
+        if (tk.type === 'en') {
+          var sp = document.createElement('span');
+          sp.className = 'w';
+          sp.setAttribute('data-w', tk.text.toLowerCase());
+          sp.textContent = tk.text;
+          frag.appendChild(sp);
+        } else if (tk.type === 'zh') {
+          var sp = document.createElement('span');
+          sp.className = 'zh';
+          sp.setAttribute('data-zh', tk.text);
+          sp.textContent = tk.text;
+          frag.appendChild(sp);
+        } else {
+          frag.appendChild(document.createTextNode(tk.text));
+        }
+      });
+      tn.parentNode.replaceChild(frag, tn);
+    });
+  }
+
+  document.querySelectorAll('.en, .td-en').forEach(processContainer);
+})();
+
 function toggleCat(h) { h.parentElement.classList.toggle('open'); }
 function toggleAll(o) {
   document.querySelectorAll('.category').forEach(c => {
@@ -1124,6 +2049,310 @@ document.getElementById('search').addEventListener('input', function(e) {
   });
   if (q) document.querySelectorAll('.category:not([style*="display: none"])').forEach(c => c.classList.add('open'));
 });
+
+// ===== 语音设置 =====
+(function(){
+  if (!window.speechSynthesis) return;
+
+  const DEFAULTS = { rate: 0.9, pitch: 1.0, volume: 1.0, voiceURI: '' };
+  const STORAGE_KEY = 'eng-grammar-speech-settings';
+
+  function loadSettings() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? Object.assign({}, DEFAULTS, JSON.parse(raw)) : Object.assign({}, DEFAULTS);
+    } catch(e) { return Object.assign({}, DEFAULTS); }
+  }
+
+  function saveSettings(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch(e) {}
+  }
+
+  let settings = loadSettings();
+
+  function getVoice(uri) {
+    if (!uri) return null;
+    return speechSynthesis.getVoices().find(function(v) { return v.voiceURI === uri; }) || null;
+  }
+
+  function applySettings(u) {
+    u.lang = 'en-US';
+    u.rate = settings.rate;
+    u.pitch = settings.pitch;
+    u.volume = settings.volume;
+    var voice = getVoice(settings.voiceURI);
+    if (voice) u.voice = voice;
+  }
+
+  // ---- UI ----
+  var overlay = document.getElementById('settingsOverlay');
+  var gearBtn = document.getElementById('gearBtn');
+  var closeBtn = document.getElementById('settingsClose');
+  var voiceSelect = document.getElementById('voiceSelect');
+  var voiceName = document.getElementById('voiceName');
+  var rateSlider = document.getElementById('rateSlider');
+  var pitchSlider = document.getElementById('pitchSlider');
+  var volumeSlider = document.getElementById('volumeSlider');
+  var rateVal = document.getElementById('rateVal');
+  var pitchVal = document.getElementById('pitchVal');
+  var volumeVal = document.getElementById('volumeVal');
+  var btnTest = document.getElementById('btnTest');
+  var btnReset = document.getElementById('btnReset');
+
+  function populateVoices() {
+    var voices = speechSynthesis.getVoices().filter(function(v) { return v.lang.startsWith('en'); });
+    if (voices.length === 0) voices = speechSynthesis.getVoices();
+    voiceSelect.innerHTML = '';
+    voices.forEach(function(v) {
+      var opt = document.createElement('option');
+      opt.value = v.voiceURI;
+      opt.textContent = v.name + ' (' + v.lang + ')' + (v.default ? ' *' : '');
+      if (v.voiceURI === settings.voiceURI) opt.selected = true;
+      voiceSelect.appendChild(opt);
+    });
+    if (!settings.voiceURI && voices.length > 0) {
+      settings.voiceURI = voices[0].voiceURI;
+      voiceSelect.value = settings.voiceURI;
+    }
+    updateVoiceLabel();
+  }
+
+  function updateVoiceLabel() {
+    var sel = voiceSelect.selectedOptions[0];
+    voiceName.textContent = sel ? sel.textContent.split(' (')[0] : '默认';
+  }
+
+  function syncUI() {
+    rateSlider.value = settings.rate;
+    pitchSlider.value = settings.pitch;
+    volumeSlider.value = settings.volume;
+    rateVal.textContent = settings.rate.toFixed(2);
+    pitchVal.textContent = settings.pitch.toFixed(2);
+    volumeVal.textContent = settings.volume.toFixed(2);
+    updateVoiceLabel();
+  }
+
+  function openPanel() {
+    populateVoices();
+    syncUI();
+    overlay.classList.add('open');
+  }
+
+  function closePanel() { overlay.classList.remove('open'); }
+
+  gearBtn.addEventListener('click', openPanel);
+  closeBtn.addEventListener('click', closePanel);
+  overlay.addEventListener('click', function(e) { if (e.target === overlay) closePanel(); });
+
+  rateSlider.addEventListener('input', function() {
+    settings.rate = parseFloat(this.value);
+    rateVal.textContent = settings.rate.toFixed(2);
+    saveSettings(settings);
+  });
+  pitchSlider.addEventListener('input', function() {
+    settings.pitch = parseFloat(this.value);
+    pitchVal.textContent = settings.pitch.toFixed(2);
+    saveSettings(settings);
+  });
+  volumeSlider.addEventListener('input', function() {
+    settings.volume = parseFloat(this.value);
+    volumeVal.textContent = settings.volume.toFixed(2);
+    saveSettings(settings);
+  });
+  voiceSelect.addEventListener('change', function() {
+    settings.voiceURI = this.value;
+    updateVoiceLabel();
+    saveSettings(settings);
+  });
+
+  btnTest.addEventListener('click', function() {
+    var u = new SpeechSynthesisUtterance('Hello, this is a test of the English voice settings.');
+    applySettings(u);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  });
+
+  btnReset.addEventListener('click', function() {
+    settings = Object.assign({}, DEFAULTS);
+    saveSettings(settings);
+    syncUI();
+    populateVoices();
+  });
+
+  // 页面加载时预加载 voices
+  speechSynthesis.getVoices();
+  speechSynthesis.onvoiceschanged = function() {
+    if (overlay.classList.contains('open')) populateVoices();
+  };
+
+  // Esc 关闭
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay.classList.contains('open')) closePanel();
+  });
+
+  // ===== 语音播放 =====
+  let currentUtterance = null;
+  let currentBtn = null;
+  let playAllBtn = null;
+  let isPaused = false;
+
+  function stopAll() {
+    speechSynthesis.cancel();
+    if (currentBtn) { currentBtn.classList.remove('playing','paused'); currentBtn.textContent = '🔊'; }
+    if (playAllBtn) { playAllBtn.classList.remove('playing'); playAllBtn.textContent = '▶ 朗读本段'; }
+    currentBtn = null;
+    playAllBtn = null;
+    isPaused = false;
+  }
+
+  function getText(el) {
+    return (el.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function speak(text, btn, onEnd) {
+    stopAll();
+    const u = new SpeechSynthesisUtterance(text);
+    applySettings(u);
+    u.onstart = function() {
+      currentUtterance = u;
+      currentBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '⏸';
+    };
+    u.onend = function() {
+      btn.classList.remove('playing','paused');
+      btn.textContent = '🔊';
+      currentUtterance = null;
+      currentBtn = null;
+      if (onEnd) onEnd();
+    };
+    u.onerror = function(e) {
+      if (e.error === 'canceled' || e.error === 'interrupted') return;
+      btn.classList.remove('playing','paused');
+      btn.textContent = '🔊';
+      currentUtterance = null;
+      currentBtn = null;
+    };
+    speechSynthesis.speak(u);
+  }
+
+  function togglePlay(el, btn) {
+    if (btn.classList.contains('playing') && !btn.classList.contains('paused')) {
+      speechSynthesis.pause();
+      btn.classList.add('paused');
+      btn.classList.remove('playing');
+      isPaused = true;
+    } else if (btn.classList.contains('paused')) {
+      speechSynthesis.resume();
+      btn.classList.add('playing');
+      btn.classList.remove('paused');
+      isPaused = false;
+    } else {
+      speak(getText(el), btn);
+    }
+  }
+
+  function createPlayBtn(el) {
+    const btn = document.createElement('button');
+    btn.className = 'play-btn';
+    btn.textContent = '🔊';
+    btn.title = '朗读英文';
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      e.preventDefault();
+      togglePlay(el, btn);
+    });
+    return btn;
+  }
+
+  // 为所有 .en div 添加播放按钮
+  document.querySelectorAll('.en').forEach(function(enDiv) {
+    if (enDiv.closest('.en-row')) return;
+    const wrapper = document.createElement('div');
+    wrapper.className = 'en-row';
+    const btn = createPlayBtn(enDiv);
+    enDiv.parentNode.insertBefore(wrapper, enDiv);
+    wrapper.appendChild(btn);
+    wrapper.appendChild(enDiv);
+  });
+
+  // 为表格中的 .td-en 添加播放按钮
+  document.querySelectorAll('.td-en').forEach(function(td) {
+    if (td.querySelector('.play-btn')) return;
+    const btn = createPlayBtn(td);
+    const textSpan = document.createElement('span');
+    while (td.firstChild) textSpan.appendChild(td.firstChild);
+    td.appendChild(btn);
+    td.appendChild(textSpan);
+    td.style.display = 'flex';
+    td.style.alignItems = 'flex-start';
+    td.style.gap = '.25rem';
+    btn.style.flexShrink = '0';
+  });
+
+  // 为每个 .nce-passage 添加"朗读本段"按钮
+  document.querySelectorAll('.nce-passage').forEach(function(passage) {
+    const h4 = passage.querySelector('h4');
+    if (!h4) return;
+    const btn = document.createElement('button');
+    btn.className = 'play-all';
+    btn.textContent = '▶ 朗读本段';
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      if (btn.classList.contains('playing')) { stopAll(); return; }
+      stopAll();
+      playAllBtn = btn;
+      btn.classList.add('playing');
+      btn.textContent = '⏸ 停止';
+
+      const enDivs = passage.querySelectorAll('.en');
+      let idx = 0;
+      function next() {
+        if (idx >= enDivs.length) { stopAll(); return; }
+        const en = enDivs[idx];
+        const playBtn = en.closest('.en-row') ? en.parentNode.querySelector('.play-btn') : null;
+        idx++;
+        const u = new SpeechSynthesisUtterance(getText(en));
+        applySettings(u);
+        u.onstart = function() {
+          currentUtterance = u;
+          if (playBtn) { playBtn.classList.add('playing'); playBtn.textContent = '⏸'; }
+        };
+        u.onend = function() {
+          if (playBtn) { playBtn.classList.remove('playing','paused'); playBtn.textContent = '🔊'; }
+          next();
+        };
+        u.onerror = function(e) {
+          if (e.error === 'canceled' || e.error === 'interrupted') return;
+          if (playBtn) { playBtn.classList.remove('playing','paused'); playBtn.textContent = '🔊'; }
+          next();
+        };
+        speechSynthesis.speak(u);
+      }
+      next();
+    });
+    h4.appendChild(btn);
+  });
+
+  // 空格键暂停/继续
+  document.addEventListener('keydown', function(e) {
+    if (e.key === ' ' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      if (currentUtterance) {
+        if (speechSynthesis.speaking && !speechSynthesis.paused) {
+          speechSynthesis.pause();
+          if (currentBtn) { currentBtn.classList.add('paused'); currentBtn.classList.remove('playing'); }
+          isPaused = true;
+        } else if (speechSynthesis.paused) {
+          speechSynthesis.resume();
+          if (currentBtn) { currentBtn.classList.add('playing'); currentBtn.classList.remove('paused'); }
+          isPaused = false;
+        }
+      }
+    }
+  });
+})();
 </script>
+<div class="hud">📄 /Users/a58/Obsidian/MyVault/01-First-Principles/英语/english-grammar-sentences.html</div>
 </body>
 </html>
