@@ -1,0 +1,221 @@
+{
+  "main": {
+    "id": "c6269ebe7c5ca405",
+    "type": "split",
+    "children": [
+      {
+        "id": "0d4f5f35f698c4d1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eece27479506444b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "面试中最常见的问题？.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "面试中最常见的问题？"
+            }
+          },
+          {
+            "id": "29d06bc22bbd163a",
+            "type": "leaf",
+            "state": {
+              "type": "pdf",
+              "state": {
+                "file": "童科强-Android.pdf"
+              },
+              "icon": "lucide-file-text",
+              "title": "童科强-Android"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "953eca82cf8c19a8",
+    "type": "split",
+    "children": [
+      {
+        "id": "757ec98155455e60",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "fde6ced21ddebd76",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "e93a61becb406836",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "tag:#通信方式",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "37bd39dada83e9bf",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "fb611aea2d1f012f",
+    "type": "split",
+    "children": [
+      {
+        "id": "0fa3428838600796",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "80432cea9526b5d1",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "面试中最常见的问题？.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "面试中最常见的问题？ 的反向链接列表"
+            }
+          },
+          {
+            "id": "5b478c0e964ebf52",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "面试中最常见的问题？.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "面试中最常见的问题？ 的出链列表"
+            }
+          },
+          {
+            "id": "9d546cef32e0db9a",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "30a4f7a89a6634c6",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "7969e299a62245a1",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "面试中最常见的问题？.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "面试中最常见的问题？ 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "eece27479506444b",
+  "lastOpenFiles": [
+    "童科强-Android.pdf",
+    "面试中最常见的问题？.md",
+    "00-学习路线.md",
+    "01-Dart基础与进阶.md",
+    "05-性能优化与内存治理.md",
+    "04-布局与适配.md",
+    "07-路由-导航-工程化.md",
+    "03-Widget体系与状态管理.md",
+    "02-Flutter核心与渲染机制.md",
+    "11-手写题与高频场景.md",
+    "10-常见面试题-速记.md",
+    "09-测试-调试-发布.md",
+    "08-平台通信与插件开发.md",
+    "自我介绍.md",
+    "未命名.base",
+    "README.md",
+    "12-源码级高频问题.md",
+    "11. setState 的工作原理是什么？.md",
+    "06-网络-数据-序列化-缓存.md",
+    "未命名.canvas"
+  ]
+}
