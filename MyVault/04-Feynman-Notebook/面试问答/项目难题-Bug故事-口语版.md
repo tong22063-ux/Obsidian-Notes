@@ -87,6 +87,7 @@ SDK 在多个银行项目里落地——辅助柜台、自助柜台、数字人�
 | 音视频 / SDK / 金融 | 故事 2（TRTC SDK） |
 | Android 原生 | 故事 2 + 故事 1 |
 | 问"做过什么性能优化" | 故事 4（腾讯地图） |
+| **资深跨端（原生深度 + Flutter）** | **故事 5（Platform Channel 内存泄漏）← 当前 JD 首选** |
 
 ---
 
@@ -127,6 +128,61 @@ SDK 在多个银行项目里落地——辅助柜台、自助柜台、数字人�
 这件事的本质是把 AI 从"聊天工具"变成了"工程系统"。目前我自己的知识库自动化管理、代码规范保障、每日信息管道全都跑在这套体系上，稳定运行了快两周。
 
 （这个回答可以用在偏 AI 工程化的岗位，或者在"你有什么亮点"的时候主动抛出来）
+
+---
+
+## 故事 5：Flutter Platform Channel 内存泄漏根治（🔑 当前 JD 首选）
+
+> **匹配 JD**：资深跨端/移动端工程师（Flutter/原生方向）——原生深度 + Flutter 架构 + Crash/内存攻坚。这个故事面试官无法追问"你原生到底多深"。
+
+### 面试官问：你遇到过最大的技术挑战是什么？
+
+### STAR 回答
+
+**S — Situation（当时情况）**
+
+> "我在做 Flutter 项目的时候，App 里集成了原生的音视频 SDK——Flutter 侧用 PlatformView 嵌入原生的摄像头预览和播放器。上线后 Crashlytics 开始报一种很难复现的 Crash：`Signal 11 (SIGSEGV), code 1`，堆栈全部在 `libflutter.so` 和 `libc.so` 里，没有任何 Java/Dart 层的符号。Crash 率大概 0.3%，不算高，但全部集中在使用了视频通话功能的用户身上——这恰好是我们金融远程坐席场景的核心功能。"
+
+**T — Task（要解决的问题）**
+
+> "两件事：第一，根因定位——这个 Crash 没有任何业务代码堆栈，全部崩在 Native 层；第二，必须根治，不能让金融客户的视频通话有任何不稳定性。"
+
+**A — Action（怎么做的）**
+
+> "整个排查用了三步。"
+
+> "第一步，缩小范围。我发现所有 Crash 都有一个共同特征——发生在页面退出后的 3-5 秒内。而且只出现在 Android 9/10 的中低端设备上。我怀疑跟 PlatformView 销毁时的资源释放有关，因为只有用了摄像头/视频的页面才会崩。"
+
+> "第二步，Native 层定位。我在 Android 侧给 `FlutterTextureRegistry` 的 `unregisterTexture` 和 `SurfaceTexture.release` 加了日志埋点。对比 Crash 时间戳后发现——Flutter Engine 在页面销毁时，先释放了 Dart 侧持有的 `Texture` 引用，但原生侧的 `SurfaceTexture` 还没 release 完，Flutter 的 Rasterizer 线程又尝试访问那个已经被标记回收的内存地址。是典型的**跨语言对象生命周期不同步**。"
+
+> "第三步，根治方案。我做了三层修复：
+> 1. **同步销毁**：在原生 Plugin 的 `onMethodCall('dispose')` 里，先调 `surfaceTexture.release()`，等 `onSurfaceTextureDestroyed` 回调后，再通过 MethodChannel 通知 Flutter 侧 `unregisterTexture`。确保释放顺序是 原生 → Flutter，不是反过来的。
+> 2. **兜底保护**：在 `FlutterRenderer` 的回调里加了 `isReleased` 标记位，如果 Texture 已经释放，直接 return 不做渲染。
+> 3. **预防机制**：把所有 PlatformView 相关的 Plugin 都加了生命周期单测——模拟页面快速进出 50 次，检测内存是否泄漏、是否有 use-after-free。"
+
+**R — Result（结果）**
+
+> "这个 Crash 从 0.3% 归零，后续三个版本没有再出现过。顺便发现了一个之前没被注意到的内存泄漏——每次打开摄像头页面，原生侧的 `Surface` 对象有 20% 概率没被回收，累积起来低端机 OOM。修完后，视频通话场景的内存峰值下降了约 15%，低端机的 5 分钟以上通话成功率从 82% 提升到了 97%。"
+
+> "我把排查过程写了一篇内部文档，后来团队里所有涉及 PlatformView 的 Plugin 开发都按这个模式做了生命周期防护。"
+
+### 这个故事好在哪
+
+| 面试官想验证的 | 故事覆盖 |
+|--------------|---------|
+| 原生深度 | SIGSEGV 分析、SurfaceTexture 生命周期、JNI 内存模型——不是"用过原生"，是"能在 Native 层定位问题" |
+| Flutter 理解 | PlatformView 渲染管线、TextureRegistry、Rasterizer 线程、MethodChannel 异步时序 |
+| 工程化思维 | 从"修一个 bug"升级到"预防一类 bug"——加了单测 + 文档 + 开发规范 |
+| 业务敏感度 | 知道这是金融核心功能，不是普通页面，稳定性的优先级最高 |
+| 量化结果 | Crash 归零、内存降 15%、成功率 82%→97%——面试官一定会记住这几个数字 |
+
+### 面试官可能追问 & 回答
+
+| 追问 | 回答 |
+|------|------|
+| "为什么不直接用 Flutter 的视频插件？" | "银行的视频坐席场景有合规要求——必须用指定的国密加密通道，市面上的 Flutter 视频插件都不支持。所以我们用原生 SDK + Flutter UI 的方案。" |
+| "怎么确认不是原生 SDK 自己的 bug？" | "我把 SDK 单独放进一个纯原生 Demo 里反复进退出——不崩。放回 Flutter 里就崩。所以确定是 Flutter ↔ 原生桥接层的生命周期问题。" |
+| "低端机为什么会崩高端机不崩？" | "高端机 GC 快、内存大，即使 Texture 延迟释放也能在下次访问前回收完。低端机内存紧张，GC 不及时，use-after-free 的概率就高了。" |
 
 ---
 

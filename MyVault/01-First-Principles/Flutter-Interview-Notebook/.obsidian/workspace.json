@@ -13,27 +13,85 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "面试中最常见的问题？.md",
+                "file": "简历&&自我介绍/自我介绍.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "面试中最常见的问题？"
+              "title": "自我介绍"
+            }
+          },
+          {
+            "id": "54c880ea2c7d3733",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "07-路由-导航-工程化.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "07-路由-导航-工程化"
+            }
+          },
+          {
+            "id": "c0d221c482a7f319",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "03-Widget体系与状态管理.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "03-Widget体系与状态管理"
             }
           },
           {
             "id": "29d06bc22bbd163a",
             "type": "leaf",
             "state": {
-              "type": "pdf",
+              "type": "markdown",
               "state": {
-                "file": "童科强-Android.pdf"
+                "file": "AI/AI-Claude Code Harness 架构详解.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-file-text",
-              "title": "童科强-Android"
+              "icon": "lucide-file",
+              "title": "AI-Claude Code Harness 架构详解"
+            }
+          },
+          {
+            "id": "f6079cc46ad681f7",
+            "type": "leaf",
+            "state": {
+              "type": "bases",
+              "state": {
+                "file": "目录.base",
+                "viewName": "表格"
+              },
+              "icon": "lucide-table",
+              "title": "目录"
+            }
+          },
+          {
+            "id": "8b10eead451ee422",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "三方库/GoRouter详解.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "GoRouter详解"
             }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -65,7 +123,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "tag:#通信方式",
+                "query": "难点",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -106,7 +164,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "面试中最常见的问题？.md",
+                "file": "01-Dart基础与进阶.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -116,7 +174,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "面试中最常见的问题？ 的反向链接列表"
+              "title": "01-Dart基础与进阶 的反向链接列表"
             }
           },
           {
@@ -125,12 +183,12 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "面试中最常见的问题？.md",
+                "file": "01-Dart基础与进阶.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
               "icon": "links-going-out",
-              "title": "面试中最常见的问题？ 的出链列表"
+              "title": "01-Dart基础与进阶 的出链列表"
             }
           },
           {
@@ -168,13 +226,13 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "面试中最常见的问题？.md",
+                "file": "01-Dart基础与进阶.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "面试中最常见的问题？ 的大纲"
+              "title": "01-Dart基础与进阶 的大纲"
             }
           }
         ]
@@ -195,27 +253,43 @@
       "bases:新建数据库": false
     }
   },
-  "active": "eece27479506444b",
+  "active": "c0d221c482a7f319",
   "lastOpenFiles": [
-    "童科强-Android.pdf",
-    "面试中最常见的问题？.md",
-    "00-学习路线.md",
-    "01-Dart基础与进阶.md",
-    "05-性能优化与内存治理.md",
     "04-布局与适配.md",
+    "05-性能优化与内存治理.md",
     "07-路由-导航-工程化.md",
-    "03-Widget体系与状态管理.md",
-    "02-Flutter核心与渲染机制.md",
-    "11-手写题与高频场景.md",
-    "10-常见面试题-速记.md",
-    "09-测试-调试-发布.md",
     "08-平台通信与插件开发.md",
-    "自我介绍.md",
-    "未命名.base",
+    "Flutter-面试中最常见的问题？.md",
+    "JD-定制面试题.md",
     "README.md",
-    "12-源码级高频问题.md",
-    "11. setState 的工作原理是什么？.md",
+    "出差伦敦.md",
+    "目录.base",
+    "09-测试-调试-发布.md",
+    "简历&&自我介绍/自我介绍.md",
+    "简历&&自我介绍/Flutter-童科强.pdf",
+    "AI/AI-高频面试问题.md",
+    "AI/JD-定制面试题.md",
+    "AI/company_brain_agent.py",
+    "AI/function_calling_from_zero.py",
+    "AI/agent_communication_channel.py",
+    "AI/sub_agent_demo.py",
+    "AI/crash_diagnosis_agent.py",
+    "AI/weekly_report_agent.py",
+    "AI/minimal_agent_demo.py",
+    "01-Dart基础与进阶.md",
+    "02-Flutter核心与渲染机制.md",
+    "03-Widget体系与状态管理.md",
+    "AI/AI-Claude Code Harness 架构详解.md",
+    "历史面试问答/项目经验-海外足球直播.md",
+    "三方库/Bloc与Riverpod详细对比.md",
     "06-网络-数据-序列化-缓存.md",
+    "历史面试问答/Flutter 面试题 0604.md",
+    "Flutter 面试完全手册.md",
+    "10-常见面试题-速记.md",
+    "历史面试问答/伦敦面试-JD-缺口应对话术.md",
+    "12-Flutter-源码级高频问题.md",
+    "Flutter 笔记.md",
+    "历史面试问答",
     "未命名.canvas"
   ]
 }
